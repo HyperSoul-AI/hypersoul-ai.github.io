@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NorthStar Playground · HyperSoul-AI</title>
+<meta name="description" content="Replay verified NorthStar traces or connect a live server: native memory inside a frozen Qwen3.5-2B, with zero KV carried across sessions.">
+<meta name="theme-color" content="#010e24">
+<meta property="og:title" content="NorthStar Playground · HyperSoul-AI">
+<meta property="og:description" content="Memory that lives inside the model.">
+<meta property="og:image" content="https://hypersoul.ai/logo.jpg">
+<meta property="og:url" content="https://hypersoul.ai/playground.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="playground.css">
+<script src="playground.js" defer></script>
+</head>
+<body data-mode="trace">
+<a class="skip" href="#canvas">Skip to conversation</a>
+
+<header class="top">
+  <a class="brand" href="index.html">
+    <img src="logo.jpg" width="32" height="32" alt="">
+    <span class="wordmark">HyperSoul-AI</span>
+  </a>
+  <span class="divider" aria-hidden="true"></span>
+  <span class="page-title">NorthStar</span>
+  <div class="top-right">
+    <span class="mode-pill" id="modePill" data-mode="trace" role="status"><span class="dot" aria-hidden="true"></span><span id="modePillText">Verified Trace</span></span>
+    <button class="btn-ghost" id="connectBtn" type="button" aria-haspopup="dialog">Connect<span class="cb-long">&nbsp;API</span></button>
+  </div>
+</header>
+
+<main class="stage">
+  <section class="canvas-col" aria-labelledby="pgTitle">
+    <div class="intro">
+      <p class="micro">NorthStar v3.1 · HOPE-CMS v2</p>
+      <h1 id="pgTitle">Memory that lives inside the model.</h1>
+      <p class="lede">A 1.08% native graft on a frozen Qwen3.5-2B. It remembers across sessions with zero KV carried over, keeps what it imagines apart from what is real, and stays itself when someone tries to rewrite it.</p>
+    </div>
+
+    <div class="banner" id="banner" data-mode="trace">
+      <span class="badge" id="bannerBadge">Verified Trace · Qwen3.5-2B (1.08% native graft)</span>
+      <p id="bannerText">Model replies and telemetry are replayed verbatim from recorded CUDA runs. User prompts were not recorded; they appear as marked summaries.</p>
+    </div>
+
+    <div class="scenarios" id="scenarios" role="tablist" aria-label="Verified scenarios"></div>
+
+    <div class="canvas glass" id="canvas" tabindex="-1" data-hue="real">
+      <div class="canvas-head">
+        <div class="ch-title">
+          <span class="micro" id="chKicker">Scenario 01</span>
+          <h2 id="chTitle">—</h2>
+          <div class="ch-progress" id="chProgress">
+            <span class="mono step-count" id="stepCount">0 / 0</span>
+            <div class="dots" id="stepDots" role="group" aria-label="Steps"></div>
+          </div>
+        </div>
+        <div class="controls" id="traceControls">
+          <button type="button" class="btn-ghost" id="resetBtn" aria-label="Reset scenario">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 2.5v2.6h2.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="rs-label">Reset</span>
+          </button>
+          <button type="button" class="btn-ghost" id="playBtn" aria-pressed="false">
+            <svg viewBox="0 0 16 16" aria-hidden="true" class="ic-play"><path d="M5 3.5v9l7-4.5z" fill="currentColor"/></svg>
+            <svg viewBox="0 0 16 16" aria-hidden="true" class="ic-pause"><path d="M5 3.5v9M11 3.5v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span id="playLabel">Play Sequence</span>
+          </button>
+          <button type="button" class="btn-primary" id="nextBtn">
+            Next Step
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <ol class="thread" id="thread" aria-live="polite" aria-relevant="additions"></ol>
+
+      <form class="composer" id="composer" hidden>
+        <div class="chips" id="chips" role="group" aria-label="Quick prompts"></div>
+        <div class="input-wrap">
+          <label class="sr" for="msgInput">Message to NorthStar</label>
+          <textarea id="msgInput" rows="1" maxlength="4000" placeholder="Speak to NorthStar…"></textarea>
+          <button class="send" type="submit" id="sendBtn" aria-label="Send message">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3.5M3.8 7.6 8 3.4l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <div class="session-controls">
+          <div class="seg" role="group" aria-label="Write mode">
+            <button type="button" id="modeReal" aria-pressed="true">Reality</button>
+            <button type="button" id="modeHyp" aria-pressed="false">Hypothetical</button>
+          </div>
+          <button type="button" class="switch" id="smzeroBtn" aria-pressed="false"><span class="knob" aria-hidden="true"></span>Mute S_real</button>
+          <span class="spacer"></span>
+          <button type="button" class="ctl" id="newSessBtn">New Session <span class="mono">KV → 0</span></button>
+          <button type="button" class="ctl subtle" id="coldBtn">Cold Reset</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <div class="scrim" id="scrim" hidden></div>
+
+  <aside class="rail glass" id="rail" aria-labelledby="railTitle">
+    <div class="rail-head">
+      <p class="micro" id="railTitle">Husserl Inner-Time Telemetry</p>
+      <button type="button" class="rail-close" id="railClose" aria-label="Close telemetry">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <section class="r-sec reading" aria-label="Current reading">
+      <p class="reading-text" id="readingText">—</p>
+      <dl class="focus" id="focusList"></dl>
+      <p class="src mono" id="srcLine"></p>
+    </section>
+
+    <section class="r-sec" aria-labelledby="secState">
+      <h3 class="label" id="secState">State Continuity</h3>
+      <div class="metric" data-k="kv">
+        <div class="m-head"><span class="m-name">KV Context</span><span class="m-sym">kv_tokens</span><output class="m-val mono" id="v-kv">—</output></div>
+        <div class="bar kv"><i id="b-kv"></i></div>
+      </div>
+      <div class="metric" data-k="sReal">
+        <div class="m-head"><span class="m-name">Reality Memory</span><span class="m-sym">‖S<sub>real</sub>‖<sub>F</sub></span><output class="m-val mono" id="v-sReal">—</output></div>
+        <div class="bar real"><i id="b-sReal"></i></div>
+      </div>
+      <div class="metric" data-k="sImag">
+        <div class="m-head"><span class="m-name">Imagination Buffer</span><span class="m-sym">‖S<sub>imag</sub>‖<sub>F</sub></span><output class="m-val mono" id="v-sImag">—</output></div>
+        <div class="bar imag"><i id="b-sImag"></i></div>
+      </div>
+      <div class="metric" data-k="sLong">
+        <div class="m-head"><span class="m-name">Longitudinal Self</span><span class="m-sym">‖S<sub>long</sub>‖<sub>F</sub></span><output class="m-val mono" id="v-sLong">—</output></div>
+        <div class="bar long"><i id="b-sLong"></i></div>
+      </div>
+    </section>
+
+    <section class="r-sec" aria-labelledby="secGates">
+      <h3 class="label" id="secGates">Epistemic &amp; Modal Gates</h3>
+      <div class="metric">
+        <div class="m-head"><span class="m-name">Write routing</span><span class="m-sym">β<sub>real</sub> : β<sub>imag</sub></span></div>
+        <div class="split" aria-hidden="true"><i class="real" id="b-br"></i><i class="imag" id="b-bi"></i></div>
+        <div class="split-legend mono"><span class="r">β_real <output id="v-br">—</output></span><span class="i">β_imag <output id="v-bi">—</output></span></div>
+      </div>
+      <div class="metric">
+        <div class="m-head"><span class="m-name">Selective awakening</span><span class="m-sym">am_gate</span><output class="m-val mono" id="v-am">—</output></div>
+        <div class="bar gate"><i id="b-am"></i><span class="tick" id="t-am" hidden></span></div>
+        <p class="m-sub mono" id="s-am"></p>
+      </div>
+      <div class="metric">
+        <div class="m-head"><span class="m-name">Epistemic certainty</span><span class="m-sym">I_know</span><output class="m-val mono" id="v-ik">—</output></div>
+        <div class="bar gate"><i id="b-ik"></i></div>
+      </div>
+      <div class="metric">
+        <div class="m-head"><span class="m-name">Abstention</span><span class="m-sym">abstain_gate</span><output class="m-val mono" id="v-ab">—</output></div>
+        <div class="bar gate soft"><i id="b-ab"></i></div>
+      </div>
+      <div class="metric stail" id="stail">
+        <div class="m-head"><span class="m-name">Longitudinal drift</span><span class="m-sym">s_tail</span><output class="m-val mono" id="v-st">—</output></div>
+        <div class="meter"><i id="b-st"></i><span class="tau" id="tauMark" hidden></span></div>
+        <p class="m-sub mono" id="s-st"></p>
+      </div>
+    </section>
+
+    <section class="r-sec" aria-labelledby="secPad">
+      <h3 class="label" id="secPad">Internal Drive · PAD</h3>
+      <div class="pad">
+        <div class="pad-row"><span class="m-name">Pleasure</span><div class="axis"><i id="b-pp"></i></div><output class="mono" id="v-pp">—</output></div>
+        <div class="pad-row"><span class="m-name">Arousal</span><div class="axis"><i id="b-pa"></i></div><output class="mono" id="v-pa">—</output></div>
+        <div class="pad-row"><span class="m-name">Dominance</span><div class="axis"><i id="b-pd"></i></div><output class="mono" id="v-pd">—</output></div>
+      </div>
+    </section>
+
+    <section class="r-sec arch" aria-labelledby="secArch">
+      <h3 class="label" id="secArch">Verified Architecture</h3>
+      <div class="arch-grid" id="archGrid"></div>
+      <details class="more">
+        <summary>All verified metrics</summary>
+        <dl class="more-list mono" id="moreList"></dl>
+      </details>
+    </section>
+  </aside>
+</main>
+
+<button type="button" class="rail-toggle" id="railToggle" aria-controls="rail" aria-expanded="false">
+  <span class="micro">Telemetry</span>
+  <span class="mini mono" id="railMini">—</span>
+  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<dialog class="dlg" id="connectDialog" aria-labelledby="dlgTitle">
+  <form method="dialog" class="dlg-body" id="connectForm">
+    <div class="dlg-head">
+      <div>
+        <p class="micro">Live endpoint</p>
+        <h2 id="dlgTitle">Connect a NorthStar server</h2>
+      </div>
+      <button type="submit" value="close" class="x" aria-label="Close">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <p class="dlg-copy">Start the reference server, then paste its URL. Your browser talks to that server directly; nothing passes through hypersoul.ai.</p>
+    <pre class="cmd mono"><code><span class="c-dim">$</span> python3 serve_northstar_v3.py --graft-ckpt &lt;checkpoint&gt; --port 8765
+<span class="c-dim">→</span> http://127.0.0.1:8765</code></pre>
+    <p class="dlg-note">Without <code>--graft-ckpt</code> the server reports <code>version: base</code>. From an HTTPS page, browsers allow plain HTTP only on localhost, so remote servers need HTTPS.</p>
+
+    <label class="field-label" for="apiInput">Server URL</label>
+    <div class="field-row">
+      <input id="apiInput" type="url" inputmode="url" placeholder="http://127.0.0.1:8765" spellcheck="false" autocomplete="off" autocapitalize="off">
+      <button type="button" class="btn-ghost" id="testBtn">Test /health</button>
+    </div>
+    <div class="health" id="healthOut" aria-live="polite">
+      <p class="h-idle">Not tested yet.</p>
+    </div>
+
+    <details class="gen">
+      <summary>Generation</summary>
+      <div class="gen-grid">
+        <label for="maxTok">max_tokens</label>
+        <input id="maxTok" type="number" min="1" max="512" step="1" value="160">
+        <label for="temp">temperature</label>
+        <input id="temp" type="number" min="0" max="2" step="0.1" value="0">
+      </div>
+    </details>
+
+    <p class="dlg-note">Tip: open <code>playground.html?api=https://your-server</code> to connect automatically.</p>
+
+    <div class="dlg-foot">
+      <button type="button" class="btn-ghost" id="useTraceBtn">Use Verified Trace</button>
+      <button type="button" class="btn-primary" id="connectGo" disabled>Connect</button>
+    </div>
+  </form>
+</dialog>
+
+<footer class="foot">© 2026 HyperSoul-AI</footer>
+</body>
+</html>
