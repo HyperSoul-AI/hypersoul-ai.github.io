@@ -884,7 +884,7 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
   const SCENARIOS = buildScenarios();
 
   /* ---------- backend transport: Gradio 5 on *.hf.space, REST on serve_northstar_v3.py ---------- */
-  const DEFAULT_LIVE_BACKEND = 'https://minami-su-northstar-2b.hf.space';
+  const DEFAULT_LIVE_BACKEND = 'https://minami-su--hypersoul-northstar-api-northstarserver-web-app.us-east.modal.run';
   const KEY_SID = 'northstar.sid';
 
   class BackendError extends Error {
@@ -902,14 +902,19 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
     return hname === 'localhost' || hname.endsWith('.localhost') || hname === '::1' || /^127(\.\d{1,3}){3}$/.test(hname);
   };
   const protoFor = (base) => {
-    try { return new URL(base).hostname.endsWith('.hf.space') ? 'gradio' : 'auto'; } catch { return 'auto'; }
+    try {
+      const host = new URL(base).hostname;
+      if (host.endsWith('.hf.space')) return 'gradio';
+      if (host.endsWith('.modal.run')) return 'rest';
+      return 'auto';
+    } catch { return 'auto'; }
   };
   const hostOf = (base) => { try { return new URL(base).host; } catch { return base; } };
 
   function normalizeBase(raw) {
     let s = String(raw || '').trim();
     if (!s) return { error: 'Enter a server URL.' };
-    if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(s)) s = `${/\.hf\.space(\/|$)/i.test(s) ? 'https' : 'http'}://${s}`;
+    if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(s)) s = `${/\.(hf\.space|modal\.run)(\/|$)/i.test(s) ? 'https' : 'http'}://${s}`;
     let u;
     try { u = new URL(s); } catch { return { error: 'That is not a valid URL.' }; }
     if (u.protocol !== 'http:' && u.protocol !== 'https:') return { error: 'Use an http:// or https:// URL.' };
@@ -1051,7 +1056,7 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
   async function resolveProto(b) {
     if (b.proto !== 'auto') return b.proto;
     try {
-      validateHealth(await fetchJSON(b.base, '/health', { timeout: 8000 }));
+      validateHealth(await fetchJSON(b.base, '/health', { timeout: 60000 }));
       b.proto = 'rest';
     } catch (e) {
       if (e.kind === 'network' || e.kind === 'timeout') throw e;
@@ -1064,7 +1069,7 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
   const api = {
     async health(b) {
       if ((await resolveProto(b)) === 'gradio') return validateHealth(await gradioCall(b.base, 'api_health', [], 45000));
-      return validateHealth(await fetchJSON(b.base, '/health', { timeout: 8000 }));
+      return validateHealth(await fetchJSON(b.base, '/health', { timeout: 60000 }));
     },
     async chat(b, p) {
       if ((await resolveProto(b)) === 'gradio') {
@@ -1080,11 +1085,11 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
     },
     async newSession(b, sid) {
       if ((await resolveProto(b)) === 'gradio') return gradioCall(b.base, 'api_new_session', [sid], 60000);
-      return fetchJSON(b.base, `/v1/sessions/${encodeURIComponent(sid)}/new_session`, { method: 'POST', body: {}, timeout: 20000 });
+      return fetchJSON(b.base, `/v1/sessions/${encodeURIComponent(sid)}/new_session`, { method: 'POST', body: {}, timeout: 45000 });
     },
     async reset(b, sid) {
       if ((await resolveProto(b)) === 'gradio') return gradioCall(b.base, 'api_reset', [sid], 60000);
-      return fetchJSON(b.base, `/v1/sessions/${encodeURIComponent(sid)}/reset_all`, { method: 'POST', body: {}, timeout: 20000 });
+      return fetchJSON(b.base, `/v1/sessions/${encodeURIComponent(sid)}/reset_all`, { method: 'POST', body: {}, timeout: 45000 });
     },
   };
 
@@ -1395,9 +1400,9 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
 
   function friendly(e) {
     switch (e && e.kind) {
-      case 'quota': return 'The free ZeroGPU quota is used up for now. It refills over time; meanwhile the verified traces are always available.';
-      case 'waking': return 'The Space is waking up from sleep. A cold start can take about a minute; please retry shortly.';
-      case 'timeout': return `${e.message} The Space may be cold-starting or busy; please retry in a moment.`;
+      case 'quota': return 'The backend GPU quota is temporarily reached. Please retry shortly; meanwhile the verified traces are always available.';
+      case 'waking': return 'The GPU container is waking up from idle. A cold start takes ~25 seconds; please retry shortly.';
+      case 'timeout': return `${e.message} The GPU container may be cold-starting or busy; please retry in a moment.`;
       case 'network': return `${e.message} Check your connection and retry.`;
       case 'protocol': return `${e.message}`;
       default: return (e && e.message) || 'Something went wrong.';
@@ -1411,7 +1416,7 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
       if (S.status === 'online') { mode = 'live'; text = S.health ? `Live · ${S.health.preset}${S.health.version !== 'v3' ? ` · ${S.health.version}` : ''}` : 'Live'; }
       else if (S.status === 'quota') { mode = 'offline'; text = 'Quota reached'; }
       else if (S.status === 'offline') { mode = 'offline'; text = 'Offline'; }
-      else { mode = 'connecting'; text = S.status === 'waking' ? 'Waking ZeroGPU…' : 'Connecting…'; }
+      else { mode = 'connecting'; text = S.status === 'waking' ? (S.backend.proto === 'gradio' ? 'Waking ZeroGPU…' : 'Waking GPU…') : 'Connecting…'; }
     }
     pill.dataset.mode = mode;
     $('modePillText').textContent = text;
@@ -1437,9 +1442,12 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
     const hd = S.health;
     $('bannerBadge').textContent = hd ? `Live · ${hd.preset} (${graftLabel(hd)})` : `Live · ${host}`;
     const zero = (hd && hd.device === 'zerogpu') || S.backend.proto === 'gradio';
+    const isDefault = S.backend.base === DEFAULT_LIVE_BACKEND;
     $('bannerText').textContent = zero
       ? 'Real replies from the live model on free ZeroGPU. The first reply after idle can take about a minute.'
-      : `Real replies from your server at ${host}.`;
+      : isDefault
+        ? 'Real replies from the live model on serverless NVIDIA L4 GPU. First reply after idle wakes in ~25 seconds.'
+        : `Real replies from your server at ${host}.`;
   }
 
   async function checkHealth() {
@@ -1462,7 +1470,7 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
       const transient = e.kind === 'waking' || e.kind === 'timeout' || (e.kind === 'network' && b.proto === 'gradio');
       if (transient && S.healthTry < 7) {
         const delay = Math.min(30000, 4000 * 2 ** (S.healthTry - 1));
-        setStatus('waking', `Waking the Space… retrying in ${Math.round(delay / 1000)} s. You can already type; the first reply wakes it too.`);
+        setStatus('waking', `Waking live GPU… retrying in ${Math.round(delay / 1000)} s. You can already type; the first reply wakes it too.`);
         S.healthTimer = setTimeout(checkHealth, delay);
         return;
       }
@@ -1484,7 +1492,7 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
   function renderHealth(state, payload) {
     const out = $('healthOut');
     if (state === 'idle') { out.replaceChildren(h('p', { class: 'h-idle' }, 'Not tested yet.')); return; }
-    if (state === 'busy') { out.replaceChildren(h('p', null, 'Checking health … (a sleeping Space can take a minute)')); return; }
+    if (state === 'busy') { out.replaceChildren(h('p', null, 'Checking health … (a cold GPU container takes ~25 seconds)')); return; }
     if (state === 'err') { out.replaceChildren(h('p', { class: 'h-err' }, payload)); return; }
     const d = payload;
     const sess = isNum(d.active_sessions) && isNum(d.max_sessions) ? `${d.active_sessions} / ${d.max_sessions}` : '—';
@@ -1544,7 +1552,7 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
     const li = renderItem({ kind: 'typing' });
     const note = h('span', { class: 'meta wake-note' }, S.backend.proto === 'gradio'
       ? 'Allocating a ZeroGPU slot… the first reply after idle can take up to a minute.'
-      : 'Still working…');
+      : 'Waking the live GPU container… the first reply after idle takes ~25 seconds.');
     note.hidden = true;
     li.querySelector('.col').append(note);
     S.typingTimer = setTimeout(() => { note.hidden = false; }, 6000);
@@ -1577,7 +1585,7 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
   function errorItem(e, retry) {
     return {
       kind: 'asst', cls: 'err',
-      tag: e.kind === 'quota' ? 'ZeroGPU quota' : e.kind === 'waking' || e.kind === 'timeout' ? 'Space waking up' : 'Request failed',
+      tag: e.kind === 'quota' ? 'Quota reached' : e.kind === 'waking' || e.kind === 'timeout' ? 'GPU waking up' : 'Request failed',
       text: friendly(e),
       meta: e.kind === 'quota' && e.message ? e.message : null,
       actions: [
@@ -1941,7 +1949,8 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
     const saved = store.get(KEY_API);
     if (saved) {
       const n = normalizeBase(saved);
-      if (n.base) return { base: n.base, proto: forced };
+      if (n.base && n.base !== 'https://minami-su-northstar-2b.hf.space') return { base: n.base, proto: forced };
+      store.del(KEY_API);
     }
     return { base: DEFAULT_LIVE_BACKEND, proto: forced };
   }

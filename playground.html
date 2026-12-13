@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="playground.css">
-<script src="playground.js" defer></script>
+<script src="playground.js?v=20261213-modal" defer></script>
 </head>
 <body data-mode="live">
 <a class="skip" href="#canvas">Skip to conversation</a>
@@ -49,7 +49,7 @@
         <button type="button" role="tab" id="viewTrace" aria-selected="false" aria-controls="canvas" tabindex="-1">Verified Traces</button>
       </div>
       <span class="badge" id="bannerBadge">Live · Qwen3.5-2B (1.08% native graft)</span>
-      <p id="bannerText">Real replies from the live model on free ZeroGPU. The first reply after idle can take about a minute.</p>
+      <p id="bannerText">Real replies from the live model on serverless NVIDIA L4 GPU. First reply after idle wakes in ~25 seconds.</p>
     </div>
 
     <div class="scenarios" id="scenarios" role="tablist" aria-label="Verified scenarios" hidden></div>
@@ -211,7 +211,7 @@
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
       </button>
     </div>
-    <p class="dlg-copy">By default this page talks to our free Hugging Face Space. To use your own GPU, start the reference server and paste its URL. Your browser talks to that server directly; nothing passes through hypersoul.ai.</p>
+    <p class="dlg-copy">By default this page talks to our live serverless L4 GPU backend. To use your own GPU, start the reference server and paste its URL. Your browser talks to that server directly; nothing passes through hypersoul.ai.</p>
     <pre class="cmd mono"><code><span class="c-dim">$</span> python3 serve_northstar_v3.py --graft-ckpt &lt;checkpoint&gt; --port 8765
 <span class="c-dim">→</span> http://127.0.0.1:8765</code></pre>
     <p class="dlg-note">Without <code>--graft-ckpt</code> the server reports <code>version: base</code>. From an HTTPS page, browsers allow plain HTTP only on localhost, so remote servers need HTTPS.</p>
@@ -238,7 +238,7 @@
     <p class="dlg-note"><code>*.hf.space</code> URLs use the Gradio API automatically; other URLs use the server’s REST API. Tip: open <code>playground.html?api=https://your-server</code> to connect automatically.</p>
 
     <div class="dlg-foot">
-      <button type="button" class="btn-ghost" id="useDefaultBtn">Use default Space</button>
+      <button type="button" class="btn-ghost" id="useDefaultBtn">Use default server</button>
       <button type="button" class="btn-primary" id="connectGo" disabled>Connect</button>
     </div>
   </form>
