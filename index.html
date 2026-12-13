@@ -34,9 +34,14 @@
   html,body{margin:0}
   body{
     min-height:100vh;
-    background:
-      radial-gradient(900px 600px at 50% 18%, var(--night-2) 0%, transparent 70%),
-      var(--night);
+    /* static horizon (no fixed or masked overlay): aura, vignette, faint data-stream lines */
+    background-color:var(--night);
+    background-image:
+      radial-gradient(900px 600px at 50% 18%, rgba(4,23,58,.82) 0%, rgba(4,23,58,0) 70%),
+      radial-gradient(70% 60% at 50% 40%, rgba(1,14,36,0) 30%, var(--night) 80%),
+      repeating-linear-gradient(180deg, rgba(53,212,255,0) 0 46px, rgba(53,212,255,.035) 46px 47px);
+    background-repeat:no-repeat;
+    background-size:100% 100vh;
     color:var(--ink);
     font-family:var(--f-body);
     font-size:17px;
@@ -44,14 +49,6 @@
     -webkit-font-smoothing:antialiased;
     padding-top:env(safe-area-inset-top,0px);
     padding-bottom:env(safe-area-inset-bottom,0px);
-  }
-  /* faint data-stream lines across the background, echoing the logo */
-  body::before{
-    content:"";position:fixed;inset:0;pointer-events:none;
-    background:
-      repeating-linear-gradient(180deg, transparent 0 46px, rgba(53,212,255,.035) 46px 47px);
-    mask-image:radial-gradient(70% 60% at 50% 40%, #000 30%, transparent 80%);
-    -webkit-mask-image:radial-gradient(70% 60% at 50% 40%, #000 30%, transparent 80%);
   }
   main{
     position:relative;
@@ -61,15 +58,21 @@
     padding-right:max(20px,env(safe-area-inset-right,0px));
     display:flex;flex-direction:column;align-items:center;text-align:center;
   }
+  /* static glow behind the logo replaces a per-frame drop-shadow on the floating image */
+  .halo{position:relative;display:block;width:min(420px,78vw);max-width:100%;isolation:isolate}
+  .halo::before{
+    content:"";position:absolute;inset:-14%;z-index:-1;pointer-events:none;
+    background:radial-gradient(closest-side, rgba(53,212,255,.16) 55%, rgba(53,212,255,.06) 75%, rgba(53,212,255,0) 100%);
+  }
   .logo{
-    width:min(420px,78vw);height:auto;aspect-ratio:1;max-width:100%;
+    width:100%;height:auto;aspect-ratio:1;max-width:100%;
     display:block;
     -webkit-mask-image:radial-gradient(closest-side, #000 84%, transparent 100%);
             mask-image:radial-gradient(closest-side, #000 84%, transparent 100%);
-    filter:drop-shadow(0 0 40px rgba(53,212,255,.18));
+    will-change:transform;
     animation:float 9s ease-in-out infinite;
   }
-  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  @keyframes float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-8px,0)}}
   h1{
     font-family:var(--f-head);font-weight:700;
     font-size:clamp(34px,6.4vw,56px);
@@ -127,7 +130,7 @@
 </head>
 <body>
 <main>
-  <img class="logo" src="logo.jpg" width="720" height="720" alt="HyperSoul-AI logo: an anime girl in profile with flowing hair turning into data streams">
+  <span class="halo"><img class="logo" src="logo.jpg" width="720" height="720" alt="HyperSoul-AI logo: an anime girl in profile with flowing hair turning into data streams"></span>
   <h1>HyperSoul-AI</h1>
   <p class="tag">Breaking the wall between AI and life</p>
 
@@ -142,7 +145,7 @@
   </section>
 
   <nav aria-label="Links">
-    <a class="primary" href="playground.html">Try NorthStar</a>
+    <a class="primary" href="playground.html">Chat with NorthStar</a>
     <a href="https://github.com/HyperSoul-AI">GitHub</a>
     <a href="https://huggingface.co/HyperSoul-AI">Hugging Face</a>
   </nav>

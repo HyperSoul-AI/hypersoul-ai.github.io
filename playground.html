@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="playground.css">
 <script src="playground.js" defer></script>
 </head>
-<body data-mode="trace">
+<body data-mode="live">
 <a class="skip" href="#canvas">Skip to conversation</a>
 
 <header class="top">
@@ -30,7 +30,7 @@
   <span class="divider" aria-hidden="true"></span>
   <span class="page-title">NorthStar</span>
   <div class="top-right">
-    <span class="mode-pill" id="modePill" data-mode="trace" role="status"><span class="dot" aria-hidden="true"></span><span id="modePillText">Verified Trace</span></span>
+    <span class="mode-pill" id="modePill" data-mode="connecting" role="status"><span class="dot" aria-hidden="true"></span><span id="modePillText">Connecting…</span></span>
     <button class="btn-ghost" id="connectBtn" type="button" aria-haspopup="dialog">Connect<span class="cb-long">&nbsp;API</span></button>
   </div>
 </header>
@@ -43,24 +43,33 @@
       <p class="lede">A 1.08% native graft on a frozen Qwen3.5-2B. It remembers across sessions with zero KV carried over, keeps what it imagines apart from what is real, and stays itself when someone tries to rewrite it.</p>
     </div>
 
-    <div class="banner" id="banner" data-mode="trace">
-      <span class="badge" id="bannerBadge">Verified Trace · Qwen3.5-2B (1.08% native graft)</span>
-      <p id="bannerText">Model replies and telemetry are replayed verbatim from recorded CUDA runs. User prompts were not recorded; they appear as marked summaries.</p>
+    <div class="banner" id="banner" data-mode="live">
+      <div class="view-switch" role="tablist" aria-label="Playground view">
+        <button type="button" role="tab" id="viewLive" aria-selected="true" aria-controls="canvas">Live Chat</button>
+        <button type="button" role="tab" id="viewTrace" aria-selected="false" aria-controls="canvas" tabindex="-1">Verified Traces</button>
+      </div>
+      <span class="badge" id="bannerBadge">Live · Qwen3.5-2B (1.08% native graft)</span>
+      <p id="bannerText">Real replies from the live model on free ZeroGPU. The first reply after idle can take about a minute.</p>
     </div>
 
-    <div class="scenarios" id="scenarios" role="tablist" aria-label="Verified scenarios"></div>
+    <div class="scenarios" id="scenarios" role="tablist" aria-label="Verified scenarios" hidden></div>
 
     <div class="canvas glass" id="canvas" tabindex="-1" data-hue="real">
       <div class="canvas-head">
         <div class="ch-title">
-          <span class="micro" id="chKicker">Scenario 01</span>
-          <h2 id="chTitle">—</h2>
-          <div class="ch-progress" id="chProgress">
+          <span class="micro" id="chKicker">Live conversation</span>
+          <h2 id="chTitle">NorthStar-2B v3.1</h2>
+          <div class="ch-progress" id="chProgress" hidden>
             <span class="mono step-count" id="stepCount">0 / 0</span>
             <div class="dots" id="stepDots" role="group" aria-label="Steps"></div>
           </div>
         </div>
-        <div class="controls" id="traceControls">
+        <div class="live-status" id="liveStatus" data-state="connecting" role="status" aria-live="polite">
+          <span class="ls-dot" aria-hidden="true"></span>
+          <span class="ls-text" id="liveStatusText">Connecting…</span>
+          <button type="button" class="ctl subtle" id="retryBtn" hidden>Retry</button>
+        </div>
+        <div class="controls" id="traceControls" hidden>
           <button type="button" class="btn-ghost" id="resetBtn" aria-label="Reset scenario">
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 2.5v2.6h2.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span class="rs-label">Reset</span>
@@ -79,11 +88,11 @@
 
       <ol class="thread" id="thread" aria-live="polite" aria-relevant="additions"></ol>
 
-      <form class="composer" id="composer" hidden>
-        <div class="chips" id="chips" role="group" aria-label="Quick prompts"></div>
+      <form class="composer" id="composer">
+        <div class="chips" id="chips" role="group" aria-label="Quick experiments"></div>
         <div class="input-wrap">
           <label class="sr" for="msgInput">Message to NorthStar</label>
-          <textarea id="msgInput" rows="1" maxlength="4000" placeholder="Speak to NorthStar…"></textarea>
+          <textarea id="msgInput" rows="1" maxlength="4000" placeholder="Message NorthStar…"></textarea>
           <button class="send" type="submit" id="sendBtn" aria-label="Send message">
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3.5M3.8 7.6 8 3.4l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
@@ -202,7 +211,7 @@
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
       </button>
     </div>
-    <p class="dlg-copy">Start the reference server, then paste its URL. Your browser talks to that server directly; nothing passes through hypersoul.ai.</p>
+    <p class="dlg-copy">By default this page talks to our free Hugging Face Space. To use your own GPU, start the reference server and paste its URL. Your browser talks to that server directly; nothing passes through hypersoul.ai.</p>
     <pre class="cmd mono"><code><span class="c-dim">$</span> python3 serve_northstar_v3.py --graft-ckpt &lt;checkpoint&gt; --port 8765
 <span class="c-dim">→</span> http://127.0.0.1:8765</code></pre>
     <p class="dlg-note">Without <code>--graft-ckpt</code> the server reports <code>version: base</code>. From an HTTPS page, browsers allow plain HTTP only on localhost, so remote servers need HTTPS.</p>
@@ -226,10 +235,10 @@
       </div>
     </details>
 
-    <p class="dlg-note">Tip: open <code>playground.html?api=https://your-server</code> to connect automatically.</p>
+    <p class="dlg-note"><code>*.hf.space</code> URLs use the Gradio API automatically; other URLs use the server’s REST API. Tip: open <code>playground.html?api=https://your-server</code> to connect automatically.</p>
 
     <div class="dlg-foot">
-      <button type="button" class="btn-ghost" id="useTraceBtn">Use Verified Trace</button>
+      <button type="button" class="btn-ghost" id="useDefaultBtn">Use default Space</button>
       <button type="button" class="btn-primary" id="connectGo" disabled>Connect</button>
     </div>
   </form>
