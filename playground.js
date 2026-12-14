@@ -946,8 +946,11 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
     const turnItems = (x, o = {}) => {
       const hyp = x.mode === 'hypothetical';
       return [
-        U(x.user, { cls: hyp ? 'hyp' : x.smzero ? 'smz' : '', tag: hyp ? 'Hypothetical' : x.smzero ? 'Counterfactual · S_real muted' : '', lang: hasCJK(x.user) ? 'zh' : null }),
-        A(x.reply, { cls: hyp ? 'hyp' : '', tag: hyp ? 'Lume · Hypothetical · S_imag' : 'Lume', lang: hasCJK(x.reply) ? 'zh' : null, meta: turnMeta(x), hit: o.hit }),
+        U(x.user, { cls: hyp ? 'hyp' : x.smzero ? 'smz' : '', tag: hyp ? 'Hypothetical' : x.smzero ? 'Counterfactual · S_real muted' : '', lang: hasCJK(x.user) ? 'zh' : null, mode: x.mode, smzero: !!x.smzero }),
+        A(x.reply, {
+          cls: hyp ? 'hyp' : '', tag: hyp ? 'Lume · Hypothetical · S_imag' : 'Lume', lang: hasCJK(x.reply) ? 'zh' : null, meta: turnMeta(x), hit: o.hit,
+          turn: { telemetry: x.telemetry, usage: x.usage || null, finishReason: null, elapsedS: num(x.elapsed_s), mode: x.mode, smzero: !!x.smzero, maxTokens: MAX_TOKENS_CAPTURE, temperature: 0 },
+        }),
       ];
     };
     const turnStep = (key, i, reading, focus, o = {}) => {
@@ -1339,7 +1342,7 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
     smz: false,
     busy: false,
     maxTokens: 160,
-    temperature: 0,
+    temperature: 0.35,
     live: { items: [], tele: tele({}), committed: null, reading: '', src: '' },
   };
 
@@ -1574,6 +1577,7 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
       if (k === n - 1) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current');
     });
     $('nextBtn').disabled = n >= sc.steps.length;
+    updateCopyState();
   }
 
   function stopPlay() {
@@ -1767,6 +1771,7 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
 
   function pushLive(it) {
     S.live.items.push(it);
+    updateCopyState();
     return S.view === 'live' ? appendItems([it]) : null;
   }
 
@@ -1850,8 +1855,10 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
     setBusy(true);
     if (S.view === 'live') { showTyping(); thread.scrollTo({ top: thread.scrollHeight, behavior: reduceMotion.matches ? 'auto' : 'smooth' }); }
     let item, ok = false;
+    const t0 = performance.now();
     try {
       const d = await api.chat(S.backend, p);
+      const elapsedS = (performance.now() - t0) / 1000;
       const choice = Array.isArray(d.choices) ? d.choices[0] : null;
       const content = choice && choice.message && typeof choice.message.content === 'string' ? choice.message.content : null;
       if (content == null) throw new BackendError('Response has no choices[0].message.content.', 'protocol');
@@ -1869,6 +1876,11 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
         kind: 'asst', text: content || '(empty reply)', cls: p.smzero ? 'smz' : p.mode === 'hypothetical' ? 'hyp' : '',
         tag: p.smzero ? `${charName()} · S_real muted · not committed` : p.mode === 'hypothetical' ? `${charName()} · Hypothetical · S_imag` : charName(),
         meta: metaParts.join(' · '),
+        turn: {
+          telemetry: t, usage: d.usage && typeof d.usage === 'object' ? d.usage : null,
+          finishReason: choice.finish_reason != null ? String(choice.finish_reason) : null, elapsedS,
+          mode: p.mode, smzero: p.smzero, maxTokens: p.maxTokens, temperature: p.temperature,
+        },
       };
       if (t) {
         const nt = teleFromServer(t);
@@ -1886,6 +1898,7 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
       item = errorItem(err, () => {
         const idx = S.live.items.indexOf(item);
         if (idx >= 0) S.live.items.splice(idx, 1);
+        updateCopyState();
         if (li && li.isConnected) li.remove();
         runChat(p);
       });
@@ -1912,7 +1925,7 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
       smzero: S.smz, maxTokens: S.maxTokens, temperature: S.temperature,
     };
     const tag = [S.hyp ? 'Hypothetical' : '', S.smz ? 'Counterfactual · S_real muted' : ''].filter(Boolean).join(' · ');
-    pushLive({ kind: 'user', text, cls: S.hyp ? 'hyp' : S.smz ? 'smz' : '', tag, lang: /[\u3400-\u9fff]/.test(text) ? 'zh' : null });
+    pushLive({ kind: 'user', text, cls: S.hyp ? 'hyp' : S.smz ? 'smz' : '', tag, lang: /[\u3400-\u9fff]/.test(text) ? 'zh' : null, mode: p.mode, smzero: p.smzero });
     return runChat(p);
   }
 
@@ -1959,6 +1972,7 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
       item = errorItem(err, () => {
         const idx = S.live.items.indexOf(item);
         if (idx >= 0) S.live.items.splice(idx, 1);
+        updateCopyState();
         if (li && li.isConnected) li.remove();
         sessionAction(action);
       });
@@ -2020,6 +2034,168 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
     $('moreList').append(...VERIFIED_METRICS.list.map(([k, v]) => h('div', null, h('dt', null, k), h('dd', null, v))));
   }
 
+  /* ---------- copy log: full transcript with each turn's own telemetry ---------- */
+  const exact = (v) => (isNum(v) ? String(v) : '—');
+  const exactBool = (v) => (v === true ? 'true' : v === false ? 'false' : '—');
+
+  function localStamp(d = new Date()) {
+    const p2 = (x) => String(x).padStart(2, '0');
+    const off = -d.getTimezoneOffset();
+    const sign = off >= 0 ? '+' : '-';
+    return `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}T${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}${sign}${p2(Math.floor(Math.abs(off) / 60))}:${p2(Math.abs(off) % 60)}`;
+  }
+
+  function transcriptItems() {
+    if (S.view === 'live') return S.live.items;
+    return SCENARIOS[S.sc].steps.slice(0, Math.max(0, S.step)).flatMap((st) => st.items);
+  }
+  const copyable = () => transcriptItems().some((it) => it.kind === 'user' || it.kind === 'asst' || it.kind === 'boundary');
+  function updateCopyState() {
+    const b = $('copyBtn');
+    if (b) b.disabled = !copyable();
+  }
+
+  function modelLine(hd) {
+    if (!hd) return 'Model: — (health not available)';
+    const parts = [
+      `Character: ${typeof hd.character === 'string' && hd.character ? hd.character : '—'}`,
+      `Model: ${hd.preset || '—'}`,
+      `Version: ${hd.version || '—'}`,
+      `Soul Graft: ${isNum(hd.graft_pct) ? `${hd.graft_pct}%` : '—'}${isNum(hd.graft_params) ? ` (${hd.graft_params.toLocaleString('en-US')} params)` : ''}`,
+      `Device: ${typeof hd.device === 'string' ? hd.device : '—'}`,
+    ];
+    return parts.join(' · ');
+  }
+
+  function boundaryLine(it) {
+    const r = it.resp;
+    if (it.cold) {
+      if (r) return `--- Cold Reset (reset_all): KV ${exact(r.kv_tokens_before)} -> 0 | S_real ${normOrZero(r.s_real_norm_before)} -> 0.0 | S_imag ${normOrZero(r.s_imag_norm_before)} -> 0.0 ---`;
+      return `--- Cold Reset (reset_all): ${it.note || 'session cleared'} ---`;
+    }
+    if (!r) return `--- Session Boundary${it.note ? `: ${it.note}` : ''} ---`;
+    const parts = [
+      `KV ${exact(r.kv_tokens_before)} -> ${exact(r.kv_tokens_after)}`,
+      `S_imag ${normOrZero(r.s_imag_norm_before)} -> ${normOrZero(r.s_imag_norm_after)}`,
+      `S_real ${normOrZero(r.s_real_norm_before)} -> ${normOrZero(r.s_real_norm_after)}`,
+    ];
+    if (isNum(r.s_long_norm_before)) parts.push(`S_long ${normOrZero(r.s_long_norm_before)} -> ${normOrZero(r.s_long_norm_after)}`);
+    return `--- Session Boundary (new_session): ${parts.join(' | ')} ---${r.exists === false ? ' (server held no prior state)' : ''}`;
+  }
+
+  function telemetryLines(turn, realBefore) {
+    const t = turn.telemetry;
+    const u = turn.usage || {};
+    const smz = t && typeof t.smzero_ablation === 'boolean' ? t.smzero_ablation : !!turn.smzero;
+    const L = [];
+    L.push(`turn_idx ${exact(t && t.turn_idx)} · mode ${(t && t.mode) || turn.mode || '—'} · smzero_ablation ${exactBool(smz)}${smz ? ' (isolated snapshot, not committed)' : ''} · max_tokens ${exact(turn.maxTokens)} · temperature ${exact(turn.temperature)}`);
+    if (!t) {
+      L.push('telemetry: — (the server returned no hypersoul_telemetry for this turn)');
+    } else {
+      const pad = t.pad_state && typeof t.pad_state === 'object' ? t.pad_state : {};
+      L.push(`kv_tokens ${exact(t.kv_tokens)} · S_real ${exact(realBefore)} -> ${exact(t.s_real_norm)} · S_imag ${exact(t.s_imag_norm)} · S_long ${exact(t.s_long_norm)}`);
+      L.push(`beta_real ${exact(t.beta_real_mean)} · beta_imag ${exact(t.beta_imag_mean)} · am_gate ${exact(t.am_gate_mean)} · am_gate_max ${exact(t.am_gate_max)} · familiarity ${exact(t.kdn_familiarity_mean)}`);
+      L.push(`I_know ${exact(t.know_prob_mean)} · abstain_gate ${exact(t.abstain_gate_mean)} · s_tail ${exact(t.tail_self_prot_err)} · hijack_alarm ${exact(t.hijack_alarm)}`);
+      L.push(`fep_prec ${exact(t.fep_prec_mean)} · self_prot_err ${exact(t.self_prot_err)} · surface_surprise ${exact(t.surface_surprise)}`);
+      L.push(`PAD P ${exact(pad.pleasure)} / A ${exact(pad.arousal)} / D ${exact(pad.dominance)}`);
+    }
+    L.push(`completion_tokens ${exact(u.completion_tokens)} · prompt_tokens ${exact(u.prompt_tokens)} · elapsed_s ${isNum(turn.elapsedS) ? turn.elapsedS.toFixed(2) : '—'} · latency_ms ${exact(t && t.latency_ms)} · finish_reason ${turn.finishReason || '—'}`);
+    return L.map((l) => `    ${l}`);
+  }
+
+  function buildTranscript() {
+    const live = S.view === 'live';
+    const items = transcriptItems();
+    const name = live ? charName() : (T.health.character || 'Lume');
+    const out = ['HyperSoul · Lume · conversation log'];
+    if (live) {
+      out.push('View: Live Chat');
+      out.push(modelLine(S.health));
+      out.push(`Backend: ${backendLabel(S.backend.base)}`);
+      out.push(`Session ID: ${S.sid}`);
+      out.push(`Generation: max_tokens=${S.maxTokens} · temperature=${S.temperature} (current settings; each turn below lists its own)`);
+    } else {
+      const sc = SCENARIOS[S.sc];
+      const sids = [...new Set(items.filter((it) => it.kind === 'boundary' && it.resp && it.resp.session_id).map((it) => it.resp.session_id))];
+      out.push(`View: Verified Traces · Scenario ${String(S.sc + 1).padStart(2, '0')} "${sc.title}" · steps ${S.step} / ${sc.steps.length}`);
+      out.push(modelLine(T.health));
+      out.push(`Session ID: ${sids.length ? `${sids.join(', ')} (recorded)` : '— (not recorded for these turns)'}`);
+      out.push(`Generation: max_tokens=${MAX_TOKENS_CAPTURE} · temperature=0 (capture settings)`);
+      out.push(`Recorded: ${T.captured_at} · prompts, replies and telemetry verbatim from the verified trace file`);
+    }
+    out.push(`Exported: ${localStamp()}`);
+    out.push('S_real before -> after: the previous committed state of this session ("—" when not known from this log).');
+    out.push('========================================');
+
+    let n = 0, realBefore = null;
+    for (const it of items) {
+      if (it.kind === 'user') {
+        n += 1;
+        const flags = `${it.mode === 'hypothetical' ? ' [Hypothetical]' : ''}${it.smzero ? ' [S_real muted]' : ''}`;
+        out.push('', `[Turn ${n}] User${flags}: ${it.text}`);
+      } else if (it.kind === 'asst') {
+        if (it.cls === 'err') { out.push('', `[Error] ${it.tag}: ${it.text}`); continue; }
+        const tr = it.turn || {};
+        const flags = `${tr.mode === 'hypothetical' ? ' [Hypothetical]' : ''}${tr.smzero ? ' [S_real muted · not committed]' : ''}`;
+        out.push('', `[Turn ${n}] ${name}${flags}: ${it.text}`);
+        if (it.turn) {
+          out.push(...telemetryLines(it.turn, realBefore));
+          const t = it.turn.telemetry;
+          const smz = t && typeof t.smzero_ablation === 'boolean' ? t.smzero_ablation : !!it.turn.smzero;
+          if (t && isNum(t.s_real_norm) && !smz) realBefore = t.s_real_norm;
+        } else {
+          out.push('    telemetry: —');
+        }
+      } else if (it.kind === 'boundary') {
+        out.push('', boundaryLine(it));
+        if (it.cold) realBefore = 0;
+        else if (it.resp && isNum(it.resp.s_real_norm_after)) realBefore = it.resp.s_real_norm_after;
+      } else if (it.kind === 'marker') {
+        out.push('', `--- ${it.text} ---`);
+        if (/fresh session|connected to/i.test(it.text)) realBefore = null;
+      }
+    }
+    out.push('', '========================================', `${n} user turn${n === 1 ? '' : 's'} · exported from hypersoul.ai`);
+    return out.join('\n');
+  }
+
+  function fallbackCopy(text) {
+    const ta = h('textarea', { class: 'clip-buffer', readonly: true, 'aria-hidden': 'true', tabindex: '-1' });
+    ta.value = text;
+    document.body.append(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch { ok = false; }
+    ta.remove();
+    return ok;
+  }
+
+  function copyFeedback(ok) {
+    const b = $('copyBtn');
+    clearTimeout(S.copyTimer);
+    b.dataset.state = ok ? 'copied' : 'failed';
+    $('copyLabel').textContent = ok ? 'Copied' : 'Copy failed';
+    $('copyStatus').textContent = ok ? 'Conversation log copied to the clipboard.' : 'Could not copy the conversation log.';
+    S.copyTimer = setTimeout(() => {
+      delete b.dataset.state;
+      $('copyLabel').replaceChildren('Copy', h('span', { class: 'cp-long' }, ' log'));
+      $('copyStatus').textContent = '';
+    }, 1800);
+  }
+
+  async function copyLog() {
+    if (!copyable()) return;
+    const text = buildTranscript();
+    let ok = false;
+    if (navigator.clipboard && window.isSecureContext) {
+      try { await navigator.clipboard.writeText(text); ok = true; } catch { ok = false; }
+    }
+    if (!ok) ok = fallbackCopy(text);
+    $('copyBtn').focus({ preventScroll: true });
+    copyFeedback(ok);
+  }
+
   /* ---------- view switching ---------- */
   function setView(v) {
     if (S.view === v) return;
@@ -2050,6 +2226,7 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
       $('chTitle').textContent = `Chat with ${charName()}`;
       renderLiveThread();
       renderRail(S.live.tele, S.live.reading || 'Telemetry from the live model appears here after each reply.', [], S.live.src);
+      updateCopyState();
     } else {
       selectScenario(S.sc);
     }
@@ -2102,6 +2279,7 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
       });
     });
     $('retryBtn').addEventListener('click', () => { S.healthTry = 0; checkHealth(); });
+    $('copyBtn').addEventListener('click', copyLog);
 
     $('connectBtn').addEventListener('click', openConnect);
     $('testBtn').addEventListener('click', testEndpoint);
