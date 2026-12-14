@@ -1,4 +1,4 @@
-/* NorthStar Playground — same ground, ink and hand as index.html; the violet comes from the logo's lower orbital arc. */
+/* HyperSoul · Lume playground — same ground, ink and hand as index.html; the violet comes from the logo's lower orbital arc. */
 :root{
   --night:#010e24;
   --night-2:#04173a;
@@ -165,7 +165,7 @@ body[data-mode="live"] .lede{display:none}
 #viewTrace[aria-selected="true"]{background:rgba(143,124,255,.15);box-shadow:inset 0 0 0 1px rgba(143,124,255,.45)}
 
 /* scenario selector */
-.scenarios{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.scenarios{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .scenarios[hidden]{display:none}
 .scn{
   text-align:left;background:transparent;
@@ -512,6 +512,9 @@ textarea::placeholder{color:var(--ink-faint)}
 .more-list div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line-soft);padding-top:6px}
 .more-list dt{color:var(--ink-faint)}
 .more-list dd{margin:0;color:var(--ink);text-align:right}
+.soul-note{margin:14px 0 0;font-size:11.5px;line-height:1.55;color:var(--ink-faint)}
+.bubble strong{font-weight:600;color:#fff}
+.bubble code{font-family:var(--f-mono);font-size:.88em;padding:1px 5px;border-radius:5px;background:rgba(120,190,255,.09)}
 
 .rail-toggle{display:none}
 .scrim{display:none}
@@ -563,7 +566,7 @@ textarea::placeholder{color:var(--ink-faint)}
 /* ---------- responsive ---------- */
 @media (max-width:1180px){
   :root{--rail-w:340px}
-  .scenarios{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .scenarios{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (max-width:1023px){
   .stage{grid-template-columns:minmax(0,1fr);padding-top:20px;padding-bottom:84px}
@@ -619,7 +622,7 @@ textarea::placeholder{color:var(--ink-faint)}
   body[data-mode="live"] .intro,body[data-mode="live"] #bannerText{display:none}
   body[data-mode="live"] .banner{border-top:0;padding-top:0}
   body[data-mode="live"] .banner .badge{display:none}
-  body[data-mode="live"] .thread{height:clamp(260px,calc(100svh - 540px),520px)}
+  body[data-mode="live"] .thread{height:clamp(240px,calc(100svh - 570px),520px)}
   .msg .col{max-width:86%}
   .bubble{font-size:15px;padding:10px 14px}
   .avatar{width:22px;height:22px}
