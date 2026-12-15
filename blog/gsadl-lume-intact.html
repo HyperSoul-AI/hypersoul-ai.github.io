@@ -21,204 +21,408 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
+  /* HyperSoul-AI research edition: the same night-blue ground, ink and cyan as index.html and the playground. */
   :root{
     --night:#010e24;
     --night-2:#04173a;
-    --card:rgba(5,24,58,.62);
-    --card-soft:rgba(4,20,48,.48);
+    --panel:#04142f;
+    --panel-2:#061b3d;
     --ink:#e8f3ff;
+    --ink-2:#cfe3f8;
     --ink-soft:#9fb7d6;
     --ink-faint:#7692b8;
     --cyan:#35d4ff;
     --azure:#4f8dff;
+    --violet:#9c8cff;
     --mint:#4ce6a6;
     --amber:#ffb27a;
     --coral:#ff7d73;
     --line:rgba(120,190,255,.18);
-    --line-soft:rgba(120,190,255,.11);
+    --line-soft:rgba(120,190,255,.10);
     --f-head:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
     --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
     --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --f-math:"STIX Two Math","Cambria Math","Latin Modern Math","Noto Sans Math",math;
+    --head-h:58px;
     color-scheme:dark;
   }
   *{box-sizing:border-box}
-  html,body{margin:0;background:var(--night);color:var(--ink)}
+  html{scroll-padding-top:calc(var(--head-h) + 18px);overflow-x:clip}
+  html,body{margin:0}
   body{
     min-height:100vh;
+    /* static horizon: aura, vignette, faint data-stream lines (no fixed or masked overlays) */
+    background-color:var(--night);
     background-image:
-      radial-gradient(960px 620px at 50% 0%, rgba(16,66,132,.36) 0%, rgba(4,23,58,0) 70%),
-      repeating-linear-gradient(180deg, rgba(53,212,255,0) 0 48px, rgba(53,212,255,.022) 48px 49px);
+      radial-gradient(1100px 680px at 50% 0%, rgba(16,66,132,.34) 0%, rgba(4,23,58,0) 70%),
+      radial-gradient(80% 70% at 50% 30%, rgba(1,14,36,0) 35%, var(--night) 85%),
+      repeating-linear-gradient(180deg, rgba(53,212,255,0) 0 48px, rgba(53,212,255,.03) 48px 49px);
     background-repeat:no-repeat;
+    background-size:100% 1200px;
+    color:var(--ink);
     font-family:var(--f-body);
-    font-size:16.5px;
-    line-height:1.72;
+    font-size:17px;
+    line-height:1.75;
     -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:clip;
   }
-  a{color:var(--cyan);text-decoration:none}
+  a{color:var(--cyan);text-decoration:none;text-underline-offset:3px}
   a:hover{text-decoration:underline}
-  code,.mono{font-family:var(--f-mono);font-size:.88em}
-  code{background:rgba(53,212,255,.10);border:1px solid rgba(53,212,255,.16);padding:1px 6px;border-radius:6px;color:#d6f4ff}
+  :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+  ::selection{background:rgba(53,212,255,.28);color:#fff}
+  code{
+    font-family:var(--f-mono);font-size:.84em;
+    background:rgba(53,212,255,.08);border:1px solid rgba(53,212,255,.14);
+    padding:1px 6px;border-radius:6px;color:#d6f4ff;
+    overflow-wrap:anywhere;
+  }
+  strong{color:#fff;font-weight:600}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-  /* Header */
+  /* ---------- header + reading progress ---------- */
   .top{
-    position:sticky;top:0;z-index:20;
-    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    background:rgba(1,14,36,.82);
+    position:sticky;top:0;z-index:40;
+    background:rgba(1,14,36,.95);
     border-bottom:1px solid var(--line-soft);
   }
   .top-in{
-    max-width:920px;margin:0 auto;padding:12px 24px;
-    display:flex;align-items:center;gap:12px;
+    max-width:1200px;margin:0 auto;height:var(--head-h);
+    padding:0 max(24px,env(safe-area-inset-left,0px));
+    display:flex;align-items:center;gap:14px;
   }
   .brand{display:inline-flex;align-items:center;gap:10px;color:#fff;font-family:var(--f-head);font-weight:600;font-size:15px}
-  .brand img{width:28px;height:28px;border-radius:50%;display:block}
+  .brand img{width:28px;height:28px;border-radius:50%;display:block;box-shadow:0 0 0 1px rgba(53,212,255,.3)}
   .brand:hover{text-decoration:none}
   .sep{width:1px;height:16px;background:var(--line)}
-  .crumb{font-family:var(--f-head);font-size:13.5px;color:var(--ink-soft)}
+  .crumb{font-family:var(--f-head);font-size:13.5px;color:var(--ink-soft);white-space:nowrap}
   .top-cta{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .progress{
+    position:absolute;left:0;right:0;bottom:-1px;height:2px;
+    background:linear-gradient(90deg,var(--azure),var(--cyan));
+    transform-origin:left center;transform:scaleX(0);
+    box-shadow:0 0 10px rgba(53,212,255,.55);
+  }
   .btn{
-    display:inline-flex;align-items:center;gap:7px;
-    font-family:var(--f-head);font-weight:500;font-size:13.5px;
-    color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 15px;
-    transition:border-color .2s,color .2s,box-shadow .2s;
+    display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
+    font-family:var(--f-head);font-weight:500;font-size:14px;
+    color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 16px;
+    transition:border-color .2s,color .2s,box-shadow .2s,background-color .2s;
   }
   .btn:hover{border-color:var(--cyan);color:#fff;box-shadow:0 0 18px rgba(53,212,255,.22);text-decoration:none}
   .btn.primary{
     color:#fff;border-color:rgba(53,212,255,.55);
-    background:linear-gradient(180deg, rgba(53,212,255,.15), rgba(53,212,255,.04));
+    background:linear-gradient(180deg, rgba(53,212,255,.16), rgba(53,212,255,.05));
+    box-shadow:inset 0 0 0 1px rgba(53,212,255,.08), 0 0 22px rgba(53,212,255,.12);
   }
+  .btn.primary:hover{box-shadow:inset 0 0 0 1px rgba(53,212,255,.16), 0 0 26px rgba(53,212,255,.3)}
+  .btn svg{width:14px;height:14px}
 
-  /* Main article */
-  main{max-width:860px;margin:0 auto;padding:44px 24px 72px}
-  .kicker{
-    display:flex;flex-wrap:wrap;align-items:center;gap:10px;
-    font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);
-    margin:0 0 14px;
-  }
+  /* ---------- hero ---------- */
+  .hero{max-width:1080px;margin:0 auto;padding:56px max(24px,env(safe-area-inset-left,0px)) 8px}
+  .eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 22px}
   .pill{
-    display:inline-block;padding:2px 10px;border-radius:999px;
-    border:1px solid rgba(53,212,255,.32);background:rgba(53,212,255,.09);color:var(--cyan);
+    display:inline-flex;align-items:center;gap:7px;
+    font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;
+    padding:3px 11px;border-radius:999px;
+    border:1px solid rgba(53,212,255,.34);background:rgba(53,212,255,.08);color:var(--cyan);
   }
-  .pill.muted{border-color:var(--line);background:rgba(120,190,255,.06);color:var(--ink-soft)}
+  .pill.muted{border-color:var(--line);background:rgba(120,190,255,.05);color:var(--ink-soft)}
+  .pill .dot{width:6px;height:6px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px rgba(255,178,122,.7)}
   h1{
     font-family:var(--f-head);font-weight:700;
-    font-size:clamp(28px,4.5vw,42px);line-height:1.15;letter-spacing:-.015em;
-    margin:0 0 16px;
-    background:linear-gradient(95deg,#ffffff 0%,#cfefff 55%,var(--cyan) 100%);
+    font-size:clamp(32px,5vw,56px);line-height:1.06;letter-spacing:-.022em;
+    margin:0 0 18px;max-width:980px;
+    color:#fff;text-wrap:balance;
+  }
+  h1 .h1-a{
+    background:linear-gradient(95deg,#ffffff 0%,#cfefff 45%,var(--cyan) 100%);
     -webkit-background-clip:text;background-clip:text;color:transparent;
   }
-  .byline{
-    display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;
-    color:var(--ink-soft);font-size:14.5px;margin:0 0 26px;
-    padding-bottom:20px;border-bottom:1px solid var(--line-soft);
+  h1 .h1-b{display:block;margin-top:10px;font-size:.56em;line-height:1.2;font-weight:600;letter-spacing:-.01em;color:var(--ink-2)}
+  .dek{max-width:820px;margin:0 0 30px;font-size:19px;line-height:1.6;color:var(--ink-soft);text-wrap:pretty}
+  .meta{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    margin:0 0 34px;
   }
-  .byline strong{color:#fff;font-weight:600}
+  .meta > div{padding:14px 18px 14px 0;min-width:0}
+  .meta > div + div{padding-left:18px;border-left:1px solid var(--line-soft)}
+  .meta dt{font-family:var(--f-head);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 4px}
+  .meta dd{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink);overflow-wrap:anywhere}
+  .meta dd small{display:block;color:var(--ink-soft);font-size:12.5px}
 
-  .hero-img{
-    width:100%;height:auto;display:block;border-radius:16px;
-    border:1px solid rgba(53,212,255,.26);
-    box-shadow:0 24px 70px rgba(0,6,22,.62), 0 0 28px rgba(53,212,255,.08);
-    margin:0 0 26px;
+  .hero-fig{margin:0 0 22px;padding:0;border:0;background:none}
+  .frame{
+    position:relative;border-radius:18px;padding:1px;
+    background:linear-gradient(140deg, rgba(53,212,255,.55), rgba(79,141,255,.18) 40%, rgba(156,140,255,.28) 100%);
+    box-shadow:0 30px 80px rgba(0,6,22,.6), 0 0 40px rgba(53,212,255,.07);
   }
+  .frame img{display:block;width:100%;height:auto;border-radius:17px;background:#06172f}
+  .hero-fig figcaption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--ink-faint)}
+  .hero-fig figcaption b{color:var(--ink-soft);font-weight:600}
 
-  .stats{
-    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;
-    margin:0 0 32px;
-  }
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 12px}
   .stat{
-    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;
+    position:relative;overflow:hidden;
+    background:linear-gradient(180deg, rgba(8,32,70,.78), rgba(4,20,47,.86));
+    border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;
   }
-  .stat b{display:block;font-family:var(--f-head);font-size:24px;font-weight:700;color:#fff;line-height:1.15}
-  .stat b.mint{color:var(--mint)}
-  .stat b.cyan{color:var(--cyan)}
-  .stat span{display:block;font-size:12px;color:var(--ink-soft);margin-top:5px;line-height:1.4}
+  .stat::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--acc,var(--cyan));opacity:.85}
+  .stat.m{--acc:var(--mint)}
+  .stat.c{--acc:var(--cyan)}
+  .stat-k{margin:0 0 10px;font-family:var(--f-head);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint)}
+  .stat b{
+    display:block;font-family:var(--f-head);font-weight:700;letter-spacing:-.02em;
+    font-size:clamp(28px,3.2vw,38px);line-height:1;color:var(--acc);
+    font-variant-numeric:tabular-nums lining-nums;
+  }
+  .stat b small{font-size:.5em;font-weight:600;margin-left:2px;letter-spacing:0}
+  .stat span{display:block;margin-top:10px;font-size:13px;line-height:1.5;color:var(--ink-soft)}
+
+  /* ---------- body layout: sticky contents + article ---------- */
+  .layout{
+    max-width:1200px;margin:0 auto;padding:40px max(24px,env(safe-area-inset-left,0px)) 40px;
+    display:grid;grid-template-columns:220px minmax(0,760px);gap:64px;justify-content:center;align-items:start;
+  }
+  .toc-side{position:sticky;top:calc(var(--head-h) + 28px);max-height:calc(100vh - var(--head-h) - 56px);overflow:auto;scrollbar-width:none}
+  .toc-side::-webkit-scrollbar{display:none}
+  .toc-label{font-family:var(--f-head);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);margin:0 0 12px}
+  .toc ol{list-style:none;margin:0;padding:0}
+  .toc li{margin:0}
+  .toc a{
+    display:grid;grid-template-columns:28px 1fr;gap:6px;align-items:baseline;
+    padding:6px 10px;border-left:1px solid var(--line-soft);
+    font-size:13.5px;line-height:1.4;color:var(--ink-soft);
+    transition:color .2s,border-color .2s,background-color .2s;
+  }
+  .toc a .n{font-family:var(--f-mono);font-size:11px;color:var(--ink-faint)}
+  .toc .sub a{padding-left:22px;font-size:12.5px;grid-template-columns:30px 1fr}
+  .toc a:hover{color:#fff;text-decoration:none;border-left-color:rgba(53,212,255,.5)}
+  .toc a[aria-current="true"]{color:#fff;border-left:2px solid var(--cyan);padding-left:9px;background:rgba(53,212,255,.06)}
+  .toc .sub a[aria-current="true"]{padding-left:21px}
+  .toc a[aria-current="true"] .n{color:var(--cyan)}
+  .toc-foot{margin-top:18px;padding-top:16px;border-top:1px solid var(--line-soft);display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+
+  .toc-inline{display:none;margin:0 0 30px;border:1px solid var(--line);border-radius:14px;background:rgba(4,20,47,.7)}
+  .toc-inline summary{
+    cursor:pointer;list-style:none;padding:12px 16px;
+    font-family:var(--f-head);font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);
+    display:flex;justify-content:space-between;align-items:center;border-radius:14px;
+  }
+  .toc-inline summary::-webkit-details-marker{display:none}
+  .toc-inline summary::after{content:"+";font-family:var(--f-mono);font-size:16px;color:var(--ink-soft)}
+  .toc-inline[open] summary::after{content:"−"}
+  .toc-inline .toc{padding:0 10px 12px}
+
+  .article{min-width:0}
+  .article > p,.article li{color:var(--ink);text-wrap:pretty}
+  .article p{margin:0 0 18px}
+  .article ul,.article ol{margin:0 0 20px;padding-left:22px}
+  .article li{margin-bottom:10px}
+  .article li::marker{color:var(--cyan);font-family:var(--f-mono);font-size:.9em}
 
   .abstract{
-    background:linear-gradient(180deg, rgba(22,110,149,.20), rgba(4,23,58,.58));
-    border:1px solid rgba(53,212,255,.28);border-left:3px solid var(--cyan);
-    border-radius:14px;padding:20px 22px;margin:0 0 36px;
+    position:relative;margin:0 0 48px;padding:24px 26px 22px;border-radius:16px;
+    background:linear-gradient(180deg, rgba(22,110,149,.16), rgba(4,23,58,.6));
+    border:1px solid rgba(53,212,255,.26);
   }
-  .abstract .ab-lbl{
-    font-family:var(--f-head);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);
-    margin:0 0 8px;font-weight:600;
-  }
-  .abstract p{margin:0;font-size:15.5px;color:#dbeeff}
+  .abstract::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(180deg,var(--cyan),var(--azure))}
+  .ab-lbl{font-family:var(--f-head);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);margin:0 0 10px;font-weight:600}
+  .abstract p{margin:0;font-size:16px;line-height:1.75;color:#dbeeff}
 
+  .sec{margin:0 0 8px}
   h2{
-    font-family:var(--f-head);font-weight:600;font-size:24px;line-height:1.25;
-    color:#fff;margin:40px 0 14px;padding-top:16px;border-top:1px solid var(--line-soft);
+    display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:baseline;
+    font-family:var(--f-head);font-weight:600;font-size:clamp(23px,2.6vw,29px);line-height:1.22;letter-spacing:-.012em;
+    color:#fff;margin:56px 0 18px;padding-top:26px;border-top:1px solid var(--line-soft);
+    text-wrap:balance;
+  }
+  h2 .sn{
+    font-family:var(--f-mono);font-size:13px;font-weight:500;letter-spacing:.04em;color:var(--cyan);
+    border:1px solid rgba(53,212,255,.35);border-radius:8px;padding:2px 8px;transform:translateY(-3px);
   }
   h3{
-    font-family:var(--f-head);font-weight:600;font-size:18px;color:#dff2ff;
-    margin:26px 0 10px;
+    display:flex;gap:12px;align-items:baseline;
+    font-family:var(--f-head);font-weight:600;font-size:19.5px;line-height:1.3;color:#e6f5ff;
+    margin:36px 0 12px;text-wrap:balance;
   }
-  p{margin:0 0 14px;color:var(--ink)}
-  ul,ol{margin:0 0 16px;padding-left:22px}
-  li{margin-bottom:8px;color:var(--ink)}
-  li strong{color:#fff}
+  h3 .sn{font-family:var(--f-mono);font-size:12.5px;font-weight:500;color:var(--ink-faint);flex:none}
 
-  .callout{
-    background:var(--card-soft);border:1px solid var(--line);border-radius:14px;
-    padding:16px 20px;margin:18px 0 22px;
+  /* theorem / proposition cards */
+  .thm{
+    margin:22px 0 26px;border-radius:16px;overflow:hidden;
+    border:1px solid rgba(53,212,255,.24);background:rgba(4,20,47,.72);
   }
-  .callout .c-title{
-    font-family:var(--f-head);font-weight:600;font-size:14px;letter-spacing:.04em;color:var(--cyan);
-    margin:0 0 8px;
+  .thm-h{
+    display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;padding:13px 20px;
+    border-bottom:1px solid var(--line-soft);background:rgba(53,212,255,.06);
   }
-  .callout.warn{border-color:rgba(255,178,122,.32);background:rgba(255,178,122,.06)}
-  .callout.warn .c-title{color:var(--amber)}
-  .callout p:last-child,.callout ol:last-child{margin-bottom:0}
+  .thm-k{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan)}
+  .thm-t{font-family:var(--f-head);font-weight:600;font-size:15.5px;color:#fff}
+  .thm-b{padding:16px 20px 4px;font-size:15.5px}
+  .thm-b ol{padding-left:20px}
+  .thm.warn{border-color:rgba(255,178,122,.32);background:rgba(255,178,122,.045)}
+  .thm.warn .thm-h{background:rgba(255,178,122,.07)}
+  .thm.warn .thm-k{color:var(--amber)}
 
+  /* display equations: native MathML, no JS */
   .eq{
-    background:rgba(1,10,28,.65);border:1px solid var(--line-soft);border-radius:12px;
-    padding:14px 18px;margin:14px 0 18px;overflow-x:auto;
-    font-family:var(--f-mono);font-size:13.5px;line-height:1.7;color:#d8f3ff;
+    display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;
+    margin:18px 0 22px;padding:18px 20px;border-radius:14px;
+    background:linear-gradient(180deg, rgba(2,14,36,.9), rgba(3,18,44,.9));
+    border:1px solid var(--line-soft);
   }
+  .eq-body{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:rgba(120,190,255,.25) transparent;padding:4px 0}
+  .eq math{font-family:var(--f-math);font-size:1.18em;color:#eef8ff;margin:0}
+  .eq math[display="block"]{display:block math}
+  .eq-no{font-family:var(--f-mono);font-size:12.5px;color:var(--ink-faint)}
+  .eq-note{grid-column:1 / -1;margin:-4px 0 0;font-size:13px;color:var(--ink-soft)}
+  .eq + .eq{margin-top:-10px}
 
-  /* Architecture figure */
-  figure{margin:24px 0 28px;padding:18px;background:var(--card-soft);border:1px solid var(--line);border-radius:16px}
-  figure svg{width:100%;height:auto;display:block}
-  figcaption{margin-top:12px;font-size:13.5px;color:var(--ink-soft);line-height:1.55}
-
-  /* Tables */
-  .tbl-wrap{overflow-x:auto;margin:18px 0 24px;border:1px solid var(--line);border-radius:14px;background:rgba(2,16,40,.72)}
-  table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:620px}
-  caption{
-    caption-side:top;text-align:left;padding:12px 16px;
-    font-size:13px;color:var(--ink-soft);border-bottom:1px solid var(--line-soft);
-    background:rgba(4,23,58,.55);
+  /* ---------- architecture figure ---------- */
+  .fig{
+    margin:30px 0 34px;padding:22px 22px 18px;border-radius:18px;
+    background:linear-gradient(180deg, rgba(5,24,56,.82), rgba(3,16,40,.9));
+    border:1px solid var(--line);
   }
-  th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line-soft);font-variant-numeric:tabular-nums}
-  th{font-family:var(--f-head);font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);background:rgba(4,23,58,.35)}
-  tr:last-child td{border-bottom:0}
-  tr.hi td{background:rgba(53,212,255,.09);color:#fff;font-weight:600}
-  tr.bad td{color:var(--coral)}
-  td.num,th.num{text-align:right;font-family:var(--f-mono)}
-  .tag-pass{color:var(--mint);font-weight:600}
-  .tag-bad{color:var(--coral);font-weight:600}
+  .fig svg{display:block;width:100%;height:auto}
+  .fig .svg-m{display:none}
+  .fig figcaption{margin-top:16px;padding-top:14px;border-top:1px solid var(--line-soft);font-size:14px;line-height:1.6;color:var(--ink-soft)}
+  .fig figcaption strong{color:#fff}
+  .fig text{font-family:var(--f-body)}
+  .fig .t-h{font-family:var(--f-head);font-size:15.5px;font-weight:700;fill:#fff}
+  .fig .t-b{font-size:13px;fill:#cfe3f8}
+  .fig .t-s{font-size:12.5px;fill:#9fb7d6}
+  .fig .t-m{font-family:var(--f-mono);font-size:12px;fill:#d8f3ff}
+  .fig .t-mint{font-family:var(--f-mono);font-size:11.5px;fill:#4ce6a6}
+  .fig .t-cy{font-family:var(--f-mono);font-size:11.5px;fill:#35d4ff}
+  .fig .t-cyb{font-size:12.5px;font-weight:600;fill:#35d4ff}
+  .fig .t-l{font-family:var(--f-mono);font-size:11px;fill:#9fb7d6}
+  .fig .t-lc{font-family:var(--f-mono);font-size:11px;fill:#35d4ff}
+  .fig .t-la{font-family:var(--f-mono);font-size:10.5px;fill:#ffb27a}
+  .fig .t-k{font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;fill:#7692b8}
+  .fig .t-leg{font-size:11.5px;fill:#9fb7d6}
 
-  .cta-box{
-    margin-top:42px;padding:24px 26px;border-radius:18px;
-    border:1px solid rgba(53,212,255,.35);
-    background:linear-gradient(135deg, rgba(53,212,255,.12), rgba(79,141,255,.06) 55%, rgba(4,23,58,.75));
-    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;
+  /* ---------- tables ---------- */
+  .legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 18px;font-size:12.5px;color:var(--ink-soft)}
+  .legend span{display:inline-flex;align-items:center;gap:8px}
+  .legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+  .legend .lw{background:rgba(53,212,255,.22);box-shadow:inset 3px 0 0 var(--cyan)}
+  .legend .lf{background:rgba(255,125,115,.16);box-shadow:inset 3px 0 0 var(--coral)}
+  .legend .lk{background:rgba(255,178,122,.12);box-shadow:inset 3px 0 0 var(--amber)}
+  .legend .lc{background:rgba(120,150,190,.12);box-shadow:inset 3px 0 0 #6d84a6}
+  .legend .lb{background:rgba(120,190,255,.05);box-shadow:inset 3px 0 0 rgba(159,183,214,.35)}
+
+  .tbl{margin:16px 0 30px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
+  .tbl-cap{margin:0;padding:14px 18px;font-size:13.5px;line-height:1.55;color:var(--ink-soft);border-bottom:1px solid var(--line-soft);background:rgba(6,27,61,.7)}
+  .tbl-cap strong{color:#fff}
+  .tbl-scroll{
+    overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(120,190,255,.28) transparent;
   }
-  .cta-box h3{margin:0 0 6px;color:#fff;font-size:20px}
-  .cta-box p{margin:0;color:var(--ink-soft);font-size:14.5px;max-width:520px}
+  table{width:100%;border-collapse:separate;border-spacing:0;font-size:12.8px;line-height:1.4;min-width:660px}
+  th,td{padding:9px 7px;text-align:left;border-bottom:1px solid var(--line-soft);font-variant-numeric:tabular-nums lining-nums}
+  td.num{white-space:nowrap}
+  td:nth-child(2){min-width:140px}
+  th.num{white-space:normal;min-width:54px}
+  th:first-child,td:first-child{padding-left:12px}
+  th:last-child,td:last-child{padding-right:12px}
+  thead th{
+    font-family:var(--f-head);font-weight:600;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--ink-soft);background:var(--panel-2);vertical-align:bottom;
+  }
+  tbody tr:last-child td{border-bottom:0}
+  td{color:var(--ink-2);background:var(--row,var(--panel))}
+  td.num,th.num{text-align:right;font-family:var(--f-mono);font-size:12px;letter-spacing:-.01em}
+  td:first-child,th:first-child{position:sticky;left:0;z-index:1;box-shadow:inset 3px 0 0 var(--edge,transparent)}
+  th:first-child{z-index:2}
+  tbody tr:hover td{--row:#071f45}
+  tr.win td{--row:#07294a;--edge:var(--cyan);color:#fff}
+  tr.win td.num{color:#fff;font-weight:500}
+  tr.win:hover td{--row:#093053}
+  tr.fail td{--row:#1b1630;--edge:var(--coral);color:#ffc4be}
+  tr.fail td.num{color:var(--coral)}
+  tr.kill td{--row:#171a2e;--edge:var(--amber)}
+  tr.ctrl td{--row:#0a1730;--edge:#6d84a6;color:var(--ink-soft)}
+  tr.base td{--edge:rgba(159,183,214,.35)}
+  tr.sub td:nth-child(2){padding-left:22px}
+  .nw{white-space:nowrap}
+  .chip{display:inline-block;white-space:nowrap;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.02em;padding:2px 6px;border-radius:999px;border:1px solid var(--line);color:var(--ink-soft)}
+  .chip.pass{color:var(--mint);border-color:rgba(76,230,166,.45);background:rgba(76,230,166,.08)}
+  .chip.ctl{color:#a9b9d3;border-color:rgba(109,132,166,.5)}
+  .tag-pass{color:var(--mint)!important;font-weight:600}
+  .tag-bad{color:var(--coral)!important;font-weight:600}
+  .scroll-hint{display:none;margin:0;padding:8px 18px;font-size:11.5px;color:var(--ink-faint);border-top:1px solid var(--line-soft)}
+
+  /* ---------- preprint status + CTA ---------- */
+  .status{
+    display:flex;gap:14px;align-items:flex-start;margin:44px 0 0;padding:16px 20px;border-radius:14px;
+    border:1px dashed rgba(120,190,255,.3);background:rgba(4,20,47,.55);font-size:14.5px;color:var(--ink-soft);
+  }
+  .status b{color:#fff;font-weight:600}
+  .status .dot{flex:none;margin-top:8px;width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px rgba(255,178,122,.7)}
+  .cta{
+    position:relative;overflow:hidden;margin:22px 0 0;padding:30px 30px 28px;border-radius:20px;
+    border:1px solid rgba(53,212,255,.38);
+    background:
+      radial-gradient(420px 220px at 100% 0%, rgba(53,212,255,.16), rgba(53,212,255,0) 70%),
+      linear-gradient(135deg, rgba(53,212,255,.10), rgba(79,141,255,.05) 55%, rgba(4,23,58,.82));
+    display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;
+  }
+  .cta img{width:72px;height:72px;border-radius:50%;box-shadow:0 0 0 1px rgba(53,212,255,.4), 0 0 28px rgba(53,212,255,.25)}
+  .cta h3{margin:0 0 6px;display:block;font-size:21px;color:#fff}
+  .cta p{margin:0 0 16px;color:var(--ink-soft);font-size:15px;max-width:560px}
+  .cta-btns{display:flex;flex-wrap:wrap;gap:10px}
 
   footer{
-    max-width:860px;margin:0 auto;padding:24px;
+    max-width:1200px;margin:56px auto 0;padding:24px max(24px,env(safe-area-inset-left,0px)) 40px;
     border-top:1px solid var(--line-soft);
     display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     font-size:13px;color:var(--ink-faint);
   }
 
-  @media (max-width:720px){
-    .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-    main{padding:28px 16px 56px}
-    .top-in{padding:10px 16px}
-    .crumb,.sep{display:none}
+  /* ---------- responsive ---------- */
+  @media (max-width:1120px){
+    .layout{grid-template-columns:minmax(0,760px)}
+    .toc-side{display:none}
+    .toc-inline{display:block}
   }
+  @media (max-width:860px){
+    .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .meta > div:nth-child(3){padding-left:0;border-left:0}
+    .meta > div:nth-child(n+3){border-top:1px solid var(--line-soft)}
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .scroll-hint{display:block}
+  }
+  @media (max-width:640px){
+    body{font-size:16px}
+    .top-in{padding:0 16px;gap:10px}
+    .crumb,.sep{display:none}
+    .btn{font-size:13px;padding:6px 13px}
+    .hero{padding:34px 16px 4px}
+    .dek{font-size:16.5px}
+    .meta > div{padding:12px 12px 12px 0}
+    .meta > div + div{padding-left:12px}
+    .meta > div:nth-child(3){padding-left:0}
+    .stats{gap:10px}
+    .stat{padding:15px 14px 14px}
+    .stat span{font-size:12.5px}
+    .layout{padding:28px 16px 28px}
+    .abstract{padding:20px 18px 18px}
+    .abstract p{font-size:15.5px}
+    h2{grid-template-columns:1fr;gap:8px;margin-top:44px}
+    h2 .sn{justify-self:start;transform:none}
+    .fig{padding:16px 12px 14px}
+    .fig .svg-d{display:none}
+    .fig .svg-m{display:block}
+    .eq{padding:14px 14px;gap:10px}
+    .eq math{font-size:1.04em}
+    .cta{grid-template-columns:1fr;padding:24px 20px 22px}
+    .cta img{width:56px;height:56px}
+    .pill{font-size:10.5px;letter-spacing:.04em;padding:3px 9px}
+    .eq math{font-size:.96em}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -234,276 +438,541 @@
       <a class="btn primary" href="../playground.html">Meet Lume (Live)</a>
     </div>
   </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
 </header>
 
-<main>
-  <p class="kicker">
+<header class="hero">
+  <p class="eyebrow">
     <span class="pill">Technical Preprint · Web Edition</span>
-    <span class="pill muted">arXiv Submitted · Announcement Pending</span>
+    <span class="pill muted"><span class="dot" aria-hidden="true"></span>arXiv Submitted · Announcement Pending</span>
     <span class="pill muted">Frozen 1.88B Lume-2B · 0% RAG</span>
   </p>
 
-  <h1>G-SADL and Lume-INTACT: Anti-Collapse World Models and Zero-Search Conserved Planning in Frozen LLMs</h1>
+  <h1><span class="h1-a">G-SADL and Lume-INTACT:</span> <span class="h1-b">Anti-Collapse World Models and <span class="nw">Zero-Search</span> Conserved Planning in Frozen LLMs</span></h1>
 
-  <div class="byline">
-    <span><strong>Hao Lu</strong> · HyperSoul-AI (次元之灵)</span>
-    <span>December 15, 2026</span>
-    <span>Correspondence: <code>haolu@hypersoul.ai</code></span>
-  </div>
+  <p class="dek">Two zero-parameter geometric fixes for RMSNorm LLMs: +17.5pp causal lift over SIGReg, 96.74% zero-search planning (4.03x faster than CEM-MPC), and 0/576 unreachable false plans at 0.076% params.</p>
 
-  <img class="hero-img" src="gsadl-lume-intact-card.png" width="1890" height="1063" alt="G-SADL and Lume-INTACT key verified results on frozen 1.88B Lume-2B: +17.5pp causal world-model lift, 96.74% zero-search planning at 4.03x speedup, and 0/576 unreachable false plans">
+  <dl class="meta">
+    <div><dt>Author</dt><dd><strong>Hao Lu</strong><small>HyperSoul-AI (次元之灵)</small></dd></div>
+    <div><dt>Published</dt><dd>December 15, 2026<small>Research Note · Web Edition</small></dd></div>
+    <div><dt>Correspondence</dt><dd><a href="mailto:haolu@hypersoul.ai">haolu@hypersoul.ai</a></dd></div>
+    <div><dt>Preprint</dt><dd>Submitted to arXiv<small>Link added upon announcement</small></dd></div>
+  </dl>
+
+  <figure class="hero-fig">
+    <div class="frame">
+      <img src="gsadl-lume-intact-card.png" width="1890" height="1063" fetchpriority="high" alt="G-SADL and Lume-INTACT key verified results on frozen 1.88B Lume-2B: +17.5pp causal world-model lift, 96.74% zero-search planning at 4.03x speedup, and 0/576 unreachable false plans">
+    </div>
+    <figcaption><span><b>Key verified results</b> · frozen 1.88B Lume-2B</span><span>Pure-stdlib rechecked · <code>MATCH []</code></span></figcaption>
+  </figure>
 
   <section class="stats" aria-label="Headline verified metrics">
-    <div class="stat">
-      <b class="cyan">+17.50pp</b>
+    <div class="stat c">
+      <p class="stat-k">World model</p>
+      <b>+17.50<small>pp</small></b>
       <span>Causal rollout lift over SIGReg (10-seed 2B) &amp; 100% causal with Dual-Cone</span>
     </div>
-    <div class="stat">
-      <b class="mint">96.74%</b>
+    <div class="stat m">
+      <p class="stat-k">Zero-search planning</p>
+      <b>96.74<small>%</small></b>
       <span>Zero-search multi-step planning (97.14% closed-loop, 99.22% peak)</span>
     </div>
-    <div class="stat">
-      <b class="cyan">4.03×</b>
+    <div class="stat c">
+      <p class="stat-k">Speed vs CEM-MPC</p>
+      <b>4.03<small>×</small></b>
       <span>H100 wall-clock speedup over CEM-MPC (2.20ms vs 8.87ms; 3 vs 960 steps)</span>
     </div>
-    <div class="stat">
-      <b class="mint">0 / 576</b>
+    <div class="stat m">
+      <p class="stat-k">Unreachable goals</p>
+      <b>0 / 576</b>
       <span>False plans (0.00% FPR, 1.0000 AUROC) on unreachable &amp; Noisy-TV goals</span>
     </div>
   </section>
+</header>
 
-  <section class="abstract" aria-label="Abstract">
-    <p class="ab-lbl">Abstract</p>
-    <p>Joint-Embedding Predictive Architectures (JEPAs) promise token-free latent world modeling and search-free planning, yet transferring recent BatchNorm supply-demand regularizers (<code>SADL</code>) and amortized inverse-dynamics planners (<code>INTACT</code>) into frozen modern Large Language Models exposes two fundamental geometric failures. First, on <code>RMSNorm</code> hyperspheres without batch mean subtraction, naive <code>SADL</code> hits a saturation dead-zone (<code>q_reg = 0</code>) and shared-cone blind spot, regressing multi-step causal rollout accuracy by <strong>−4.58pp</strong> under weak isotropy stress (<code>71.25% → 66.67%</code> across 10 seeds). Second, search-free latent planners lack a principled mechanism to refuse unreachable, out-of-entity, or stochastic Noisy-TV goals, while post-Bochner periodic features suffer <code>2π</code> phase aliasing (<code>10.07%</code> false-plan rate). We introduce <strong>G-SADL</strong> (Generalized Multi-Stream and Temporal Supply-Demand Loss) and <strong>Lume-INTACT</strong>, mounted strictly behind <code>stop_grad</code> on a 100% frozen 1.88B <code>Lume-2B</code> backbone at <strong>0.0755%</strong> combined trainable parameters (1.42M total, <code>0.0pp</code> IF-20 drift, <code>0.0</code> Step-0 logit delta). Every metric below is verified on unseen domains by independent pure-stdlib recheckers (<code>MATCH []</code>); we explicitly scope these findings to frozen-LLM latent causal spaces rather than pixel-level multimodal JEPA.</p>
-  </section>
-
-  <h2>1. Introduction: Why BatchNorm JEPA Primitives Break Inside Frozen LLMs</h2>
-  <p>Embedding an internal predictive world model and a search-free goal-directed planner directly inside a frozen autoregressive LLM allows persistent virtual companions to simulate counterfactual consequences, filter irreducible stochastic noise, and select multi-step cognitive intents in <code>O(H)</code> latent passes—without generating intermediate chain-of-thought tokens or invoking external search trees. Two recent JEPA primitives point directly toward this architecture: <strong>SADL</strong> (Sun et al., 2026) showed that projector normalization masks upstream representation collapse even when endpoint isotropy losses like <code>SIGReg</code> appear healthy, and <strong>INTACT</strong> (Sun et al., 2026) amortized multi-step world-model planning into a single-pass isomorphic intent-to-action map.</p>
-  <p>Consistent with Brooks' <em>No Silver Bullet</em> (1986), naively transplanting BatchNorm visual JEPA primitives into frozen <code>RMSNorm</code> LLMs fails along three distinct geometric axes that we diagnose and fix from first principles:</p>
-  <ol>
-    <li><strong>RMSNorm Dead-Zone &amp; Shared-Cone Masking:</strong> Unlike BatchNorm, <code>RMSNorm</code> does not subtract the batch mean. Under a collapsed constant cone <code>z_i = c</code> with <code>‖c‖_rms = 1</code>, covariance-isotropy penalties saturate above BatchNorm's reference threshold, driving vanilla <code>SADL</code>'s linear demand gate identically to <code>q_reg = 0</code> precisely when collapse is worst, while attenuating pre- and post-norm excitation equally across shared mean cones. On real 1.88B <code>Lume-2B</code>, raw single-stream <code>SADL</code> regresses causal accuracy by <strong>−4.58pp</strong> under stress.</li>
-    <li><strong>Frozen-Backbone Spectral Rank Ceiling:</strong> Deep frozen LLM layers concentrate natural-language states into a narrow ~25-dimensional linear cone. Purely linear (<code>κ = 4428</code>) and SiLU MLP (<code>κ = 1919</code>) projectors fail isotropic spectral-conditioning gates on unseen entities even with zero-collapse regularization, unless paired with a cone-damped Dual-Cone manifold.</li>
-    <li><strong>Unreachable-Goal Hallucination &amp; 2π Phase Aliasing:</strong> Search-free planners always emit an action vector <code>â = π(z_t, z_goal)</code>, even when <code>z_goal</code> belongs to an unrelated entity, an unseen transition rule, or Noisy-TV static. Measuring feasibility after dynamics rollout suffers prior drift (<code>0.9279</code> AUROC, <code>14.24%</code> FPR), whereas measuring it after periodic Bochner features <code>cos(u_c)</code> suffers <code>2π</code> phase aliasing (<code>0.9428</code> AUROC, <code>10.07%</code> FPR).</li>
-  </ol>
-
-  <figure>
-    <svg viewBox="0 0 860 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture diagram of G-SADL world model and Lume-INTACT planner grafted behind stop_grad on frozen Lume-2B">
-      <defs>
-        <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-          <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#63b8ff"/>
-        </marker>
-        <marker id="arr-c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-          <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#35d4ff"/>
-        </marker>
-      </defs>
-      <!-- Top row -->
-      <rect x="18" y="26" width="190" height="96" rx="12" fill="rgba(255,255,255,0.03)" stroke="#7692b8" stroke-width="1.5" stroke-dasharray="5 4"/>
-      <text x="113" y="54" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk,sans-serif" font-size="14" font-weight="700">Frozen Lume-2B</text>
-      <text x="113" y="75" text-anchor="middle" fill="#9fb7d6" font-family="Inter,sans-serif" font-size="12">1.88B Backbone</text>
-      <text x="113" y="94" text-anchor="middle" fill="#9fb7d6" font-family="JetBrains Mono,monospace" font-size="11.5">Layer-20 h_t</text>
-      <text x="113" y="111" text-anchor="middle" fill="#4ce6a6" font-family="JetBrains Mono,monospace" font-size="11">bb_grad = 0.0</text>
-
-      <rect x="278" y="26" width="242" height="96" rx="12" fill="rgba(53,212,255,0.11)" stroke="#35d4ff" stroke-width="2"/>
-      <text x="399" y="53" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk,sans-serif" font-size="14" font-weight="700">Dual-Cone Encoder</text>
-      <text x="399" y="74" text-anchor="middle" fill="#d8f3ff" font-family="Inter,sans-serif" font-size="12">16D Causal z_a + 112D cos(u_c)</text>
-      <text x="399" y="93" text-anchor="middle" fill="#35d4ff" font-family="Inter,sans-serif" font-size="12" font-weight="600">G-SADL + Δz Tangent-CKA</text>
-      <text x="399" y="111" text-anchor="middle" fill="#9fb7d6" font-family="JetBrains Mono,monospace" font-size="11">0 extra params · 0.0694% total</text>
-
-      <rect x="590" y="26" width="228" height="96" rx="12" fill="rgba(4,23,58,0.85)" stroke="#4f8dff" stroke-width="1.8"/>
-      <text x="704" y="53" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk,sans-serif" font-size="14" font-weight="700">K=3 Dynamics Ensemble</text>
-      <text x="704" y="74" text-anchor="middle" fill="#d8f3ff" font-family="JetBrains Mono,monospace" font-size="12">z_{t+1} = f_WM(z_t, a_t)</text>
-      <text x="704" y="93" text-anchor="middle" fill="#9fb7d6" font-family="Inter,sans-serif" font-size="12">Orthonormal Priors · I_epi</text>
-      <text x="704" y="111" text-anchor="middle" fill="#4ce6a6" font-family="JetBrains Mono,monospace" font-size="11">Noisy-TV AUROC = 1.0000</text>
-
-      <!-- Bottom row -->
-      <rect x="590" y="196" width="228" height="96" rx="12" fill="rgba(53,212,255,0.11)" stroke="#35d4ff" stroke-width="2"/>
-      <text x="704" y="223" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk,sans-serif" font-size="14" font-weight="700">Lume-INTACT Planner</text>
-      <text x="704" y="244" text-anchor="middle" fill="#d8f3ff" font-family="JetBrains Mono,monospace" font-size="12">â_t = π(z_t, z_goal)</text>
-      <text x="704" y="263" text-anchor="middle" fill="#9fb7d6" font-family="Inter,sans-serif" font-size="12">O(H) Zero-Search Rollout</text>
-      <text x="704" y="281" text-anchor="middle" fill="#4ce6a6" font-family="JetBrains Mono,monospace" font-size="11">116.5K = 0.0062% · wm_grad = 0</text>
-
-      <rect x="278" y="196" width="242" height="96" rx="12" fill="rgba(4,23,58,0.85)" stroke="#4f8dff" stroke-width="1.8"/>
-      <text x="399" y="223" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk,sans-serif" font-size="14" font-weight="700">Pre-Cosine Law (u_c)</text>
-      <text x="399" y="244" text-anchor="middle" fill="#d8f3ff" font-family="JetBrains Mono,monospace" font-size="11.5">d_ctx = 1 − u_c(s_0)^T u_c(s_g)</text>
-      <text x="399" y="263" text-anchor="middle" fill="#9fb7d6" font-family="Inter,sans-serif" font-size="12">Zero 2π Bochner Aliasing</text>
-      <text x="399" y="281" text-anchor="middle" fill="#4ce6a6" font-family="JetBrains Mono,monospace" font-size="11">AUROC 1.0000 · 0/576 FPR</text>
-
-      <rect x="18" y="196" width="190" height="96" rx="12" fill="rgba(255,255,255,0.03)" stroke="#7692b8" stroke-width="1.5" stroke-dasharray="5 4"/>
-      <text x="113" y="223" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk,sans-serif" font-size="14" font-weight="700">Layer-22 Residual</text>
-      <text x="113" y="244" text-anchor="middle" fill="#9fb7d6" font-family="JetBrains Mono,monospace" font-size="11.5">α_wm = 0 at Step-0</text>
-      <text x="113" y="263" text-anchor="middle" fill="#9fb7d6" font-family="Inter,sans-serif" font-size="12">Zero IF-20 Drift (0.0pp)</text>
-      <text x="113" y="281" text-anchor="middle" fill="#35d4ff" font-family="JetBrains Mono,monospace" font-size="11">5-Mod Unified: 1.4227%</text>
-
-      <!-- Arrows -->
-      <line x1="208" y1="74" x2="275" y2="74" stroke="#63b8ff" stroke-width="1.8" marker-end="url(#arr)"/>
-      <text x="242" y="65" text-anchor="middle" fill="#9fb7d6" font-family="JetBrains Mono,monospace" font-size="11">detach</text>
-
-      <line x1="520" y1="74" x2="587" y2="74" stroke="#63b8ff" stroke-width="1.8" marker-end="url(#arr)"/>
-      <text x="554" y="65" text-anchor="middle" fill="#9fb7d6" font-family="JetBrains Mono,monospace" font-size="11">z_t</text>
-
-      <line x1="704" y1="122" x2="704" y2="193" stroke="#63b8ff" stroke-width="1.8" marker-end="url(#arr)"/>
-      <text x="742" y="162" text-anchor="middle" fill="#9fb7d6" font-family="JetBrains Mono,monospace" font-size="11">z_t, z_goal</text>
-
-      <path d="M 818 244 L 844 244 L 844 74 L 821 74" fill="none" stroke="#35d4ff" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr-c)"/>
-      <text x="849" y="162" text-anchor="middle" fill="#35d4ff" font-family="JetBrains Mono,monospace" font-size="10.5" transform="rotate(-90 849 162)">â_t ∈ R^128</text>
-
-      <line x1="399" y1="122" x2="399" y2="193" stroke="#35d4ff" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr-c)"/>
-      <text x="444" y="162" text-anchor="middle" fill="#35d4ff" font-family="JetBrains Mono,monospace" font-size="11">u_c (pre-cos)</text>
-
-      <line x1="520" y1="244" x2="587" y2="244" stroke="#63b8ff" stroke-width="1.8" marker-end="url(#arr)"/>
-      <text x="554" y="235" text-anchor="middle" fill="#9fb7d6" font-family="Inter,sans-serif" font-size="11">gate</text>
-
-      <line x1="278" y1="244" x2="211" y2="244" stroke="#63b8ff" stroke-width="1.8" marker-end="url(#arr)"/>
-      <text x="244" y="235" text-anchor="middle" fill="#9fb7d6" font-family="Inter,sans-serif" font-size="11">abstain</text>
-    </svg>
-    <figcaption><strong>Figure 1.</strong> Architecture of <strong>G-SADL</strong> (<code>Pillar 11 v8</code>, <code>0.0694%</code>) and <strong>Lume-INTACT</strong> (<code>Pillar 11.5</code>, <code>0.0062%</code>) grafted strictly behind <code>.detach()</code> onto frozen 1.88B <code>Lume-2B</code>. All gradients stop at Layer-20 (<code>bb_grad = 0</code>); during <code>Lume-INTACT</code> training the world model is also frozen (<code>wm_grad = 0</code>). The pre-cosine context invariant <code>u_c</code> bypasses Bochner <code>2π</code> aliasing to reject impossible goals at <code>0.00%</code> FPR.</figcaption>
-  </figure>
-
-  <h2>2. Method</h2>
-
-  <h3>2.1 G-SADL: Supply-Demand Geometry on RMSNorm Hyperspheres</h3>
-  <p>Let <code>h_t ∈ R^{T × 2048}</code> denote the frozen Layer-20 hidden sequence of <code>Lume-2B</code> passed strictly through <code>stop_grad</code>. Following Sun et al. (2026), relative excitation capacity <code>F_exc(U)</code> and canonical transmission capacity <code>F_tr(H, sg(Z))</code> measure whether upstream pre-norm activations supply enough information diversity to satisfy downstream projector demand, enforced by the one-sided barrier <code>S(k, q) = [log(q + ε) − log(k + ε)]_+^2</code>.</p>
-
-  <div class="callout">
-    <p class="c-title">Theorem 1 — RMSNorm Dead-Zone &amp; Shared-Cone Blind Spot of BatchNorm-SADL</p>
-    <ol>
-      <li><strong>Demand Dead-Zone:</strong> Under total collapse <code>z_i = c</code> on the unit-RMS sphere (<code>‖c‖_rms = 1</code>), <code>Cov(Z) = 0</code> while <code>‖z̄‖^2 / d_z = 1</code>, so isotropy loss <code>D(Z)</code> reaches <code>1 + 1/d_z</code> (or <code>2.0</code> with balanced mean/covariance terms). Vanilla linear satisfaction <code>clip(1 − D(Z)/D(0), 0, 1)</code> with <code>D(0) = 1</code> clamps identically to <code>q_reg = 0</code>—shutting off <code>SADL</code> precisely under catastrophic collapse.</li>
-      <li><strong>Shared-Cone Blind Spot:</strong> Without batch mean subtraction, scaling a shared mean cone <code>μ</code> attenuates <code>F_exc(Z)</code> and <code>F_exc(H_pre)</code> by the identical factor <code>(1 + ‖μ‖^2 / tr(Cov))^{-1}</code>, making <code>q_exc ≈ k_exc</code> and hiding shared-cone collapse from the barrier.</li>
-    </ol>
-  </div>
-
-  <p><strong>Zero-Parameter G-SADL Fix:</strong> We replace the linear clamp with a smooth Boltzmann sphere readout <code>q_reg = exp(−D(sg(Z)) / D_collapse) ∈ (0, 1]</code> (<code>D_collapse = 2.0</code>), and measure endpoint rank demand via centered marginal shape capacity <code>F_marg(Z)</code>:</p>
-  <div class="eq">
-    F_marg(Z) = log det(I + snr · Cov(Z) / mean_diag(Cov(Z))) / (d_z · log(1 + snr))<br>
-    q_exc = max(F_exc(sg(Z)), F_marg(sg(Z)))   [identical to SADL whenever z̄ = 0]
-  </div>
-  <p>We then extend supply-demand geometry across streams and time at <strong>zero extra parameters</strong>:</p>
-  <ul>
-    <li><strong>Cross-Stream Conditional Supply (<code>G-SADL-Cross</code>):</strong> Using the ridge-regularized Schur complement <code>Σ_{H_a | Z_s} = Σ_{H_a} − Σ_{H_a Z_s}(Σ_{Z_s} + λ_c I)^{-1} Σ_{Z_s H_a}</code>, we enforce <code>k_cond(H_a | sg(Z_s)) ≥ 0.65 · F_marg(sg(A))</code> so action encodings cannot collapse into static entity nouns.</li>
-    <li><strong>Temporal Rollout Transmission (<code>G-SADL-Temp</code>):</strong> Along <code>H</code>-step rollouts <code>z_0 → ẑ_1 → … → ẑ_H</code> with dynamics activation <code>U_dyn</code>, we enforce <code>min(k_exc^roll, F_tr(U_dyn, sg(ẑ_1))) ≥ 0.85 · F_marg(sg(Z_next))</code>.</li>
-    <li><strong>Δz Tangent-CKA Alignment:</strong> Aligns action vectors directly with state displacements <code>CKA(a_t, sg(z_{t+1} − z_t))</code> invariant to static entity cones.</li>
-  </ul>
-
-  <h3>2.2 Dual-Cone Manifold (Pillar 11 v8) &amp; Pre-Cosine Context-Conservation Law</h3>
-  <p>At exact parameter parity (<code>1,305,095</code> params = <code>0.0694%</code> of 1.88B), our <strong>Dual-Cone</strong> projector partitions the 128D latent space into a <strong>16D learned G-SADL causal subspace</strong> and a <strong>112D training-calibrated cone-damped Bochner context manifold</strong> <code>z_c = √2 cos(u_c)</code>, paired with a <code>K = 3</code> residual dynamics ensemble with frozen zero-sum orthonormal priors whose disagreement <code>I_epi</code> cleanly isolates learnable novelty from irreducible Noisy-TV static.</p>
-  <p>Freezing both <code>Lume-2B</code> (<code>bb_grad = 0</code>) and <code>Pillar 11 v8</code> (<code>wm_grad = 0</code>), <strong>Lume-INTACT</strong> (<code>116,529</code> params = <code>0.0062%</code>) amortizes multi-step continuous planning into a single-pass policy <code>π_φ(z_t, z_goal) → (â_t ∈ R^128, p_stop)</code> trained through differentiable rollouts of frozen <code>f_WM</code>.</p>
-
-  <div class="callout">
-    <p class="c-title">Proposition 1 — Pre-Cosine Context-Conservation Law (Eliminating 2π Phase Aliasing)</p>
-    <p>Let <code>u_c(s) = normalize(W_c h̄(s)) ∈ S^{111}</code> be the pre-cosine unit context ray and <code>z_c(s) = √2 cos(W_c h̄(s))</code> its Bochner image. Under entity-preserving physical transitions <code>s_0 → … → s_g</code>, the entity ray is conserved (<code>1 − u_c(s_0)^T u_c(s_g) ≈ 0</code>), whereas unrelated entities or Noisy-TV goals occupy distinct rays. Measuring distance after <code>cos(·)</code> folds distinct angles modulo <code>2π</code>, causing <code>10.07%</code> false plans; scoring conservation directly on the zero-parameter pre-cosine ray <code>u_c</code> plus terminal causal error and <code>I_epi</code> (calibrated strictly on training domains) cleanly achieves <strong>1.0000 AUROC and 0/576 (0.00%) false plans</strong>.</p>
-  </div>
-
-  <h2>3. Verified Experiments on Frozen 1.88B Lume-2B</h2>
-  <p>All experiments run on real 1.88B <code>Lume-2B</code> backbones (production <code>v4d s6505</code> and <code>v4c.3 s6033</code>) on NVIDIA H100 GPUs with <strong>zero train/eval text overlap</strong> (<code>0/230</code>) and <strong>zero entity overlap</strong> (<code>0/44</code> unseen entities). Every number below is independently recomputed from raw per-episode JSON records by zero-dependency Python stdlib recheckers (<code>MATCH []</code>).</p>
-
-  <h3>3.1 10-Seed Real-2B Collapse Ablations: Raw SADL vs. G-SADL</h3>
-  <div class="tbl-wrap">
-    <table>
-      <caption><strong>Table 1.</strong> 10-seed real <code>Lume-2B v4d</code> pure-linear 128D ablations (zero Bochner features, zero extra parameters; unseen 44-entity evaluation). Raw <code>sadl_enc</code> regresses −4.58pp under stress; <code>G-SADL</code> yields +17.50pp over SIGReg and 4.13×–5.19× pre-norm effective rank.</caption>
-      <thead>
-        <tr>
-          <th>Regime</th><th>Mode</th><th class="num">Causal Acc</th><th class="num">CF Acc</th><th class="num">NTV AUROC</th><th class="num">Pre-Norm erank_r</th><th class="num">κ_active</th><th class="num">k_supply</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>Stress (λ=0.25)</td><td><code>none</code> (SIGReg only)</td><td class="num">71.25 ± 15.97%</td><td class="num">77.50%</td><td class="num">1.0000</td><td class="num">0.0270</td><td class="num">42,539</td><td class="num">0.0722</td></tr>
-        <tr class="bad"><td>Stress (λ=0.25)</td><td><code>sadl_enc</code> (raw SADL)</td><td class="num">66.67 ± 11.93%</td><td class="num">100.00%</td><td class="num">0.9995</td><td class="num">0.1015</td><td class="num">10,827</td><td class="num">0.2824</td></tr>
-        <tr class="hi"><td>Stress (λ=0.25)</td><td><strong>G-SADL (ours)</strong></td><td class="num">77.08 ± 10.08%</td><td class="num">100.00%</td><td class="num">0.9995</td><td class="num">0.1401 (5.19×)</td><td class="num">5,107</td><td class="num">0.3421</td></tr>
-        <tr><td>Standard (λ=2.50)</td><td><code>none</code> (SIGReg only)</td><td class="num">65.42 ± 10.38%</td><td class="num">67.50%</td><td class="num">0.9688</td><td class="num">0.0391</td><td class="num">18,887</td><td class="num">0.0854</td></tr>
-        <tr><td>Standard (λ=2.50)</td><td><code>sadl_enc</code> (raw SADL)</td><td class="num">78.75 ± 10.45%</td><td class="num">96.67%</td><td class="num">0.9531</td><td class="num">0.1318</td><td class="num">5,218</td><td class="num">0.3223</td></tr>
-        <tr class="hi"><td>Standard (λ=2.50)</td><td><strong>G-SADL (ours)</strong></td><td class="num">82.92 ± 10.94%</td><td class="num">97.50%</td><td class="num">1.0000</td><td class="num">0.1615 (4.13×)</td><td class="num">3,611</td><td class="num">0.3494</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h3>3.2 Spectral-Ceiling Progression &amp; 5-Arm Causal Verification (Pillar 11 v8)</h3>
-  <div class="tbl-wrap">
-    <table>
-      <caption><strong>Table 2.</strong> Official 5-arm causal, Noisy-TV, and strict spectral-isotropy verification (<code>MATCH [] checked=172</code>, <code>0.0pp</code> IF-20 drift). Only <strong>Dual-Cone + G-SADL + Δz CKA</strong> clears all 5/5 gates at exact <code>0.0694%</code> parameter parity.</caption>
-      <thead>
-        <tr>
-          <th>Backbone</th><th>Architecture / Arm</th><th class="num">Params</th><th class="num">Causal</th><th class="num">CF</th><th class="num">NTV AUROC</th><th class="num">False Ret.</th><th class="num">κ_active</th><th class="num">erank_r</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>Lume-2B v4d</td><td>Base-Frozen (no WM)</td><td class="num">0.0000%</td><td class="num">12.50%</td><td class="num">25.00%</td><td class="num">0.0000</td><td class="num">0.00%</td><td class="num">357.69</td><td class="num">0.2844</td></tr>
-        <tr><td>Lume-2B v4d</td><td>Linear + G-SADL (4/5 killed)</td><td class="num">0.0694%</td><td class="num">100.00%</td><td class="num">100.00%</td><td class="num">1.0000</td><td class="num">0.00%</td><td class="num">4428.14</td><td class="num">0.1906</td></tr>
-        <tr><td>Lume-2B v4d</td><td>SiLU MLP-2 + G-SADL (4/5 killed)</td><td class="num">0.0764%</td><td class="num">100.00%</td><td class="num">100.00%</td><td class="num">1.0000</td><td class="num">18.75%</td><td class="num">1919.32</td><td class="num">0.2068</td></tr>
-        <tr><td>Lume-2B v4d</td><td>SIREN + G-SADL (4/5 partial)</td><td class="num">0.0764%</td><td class="num">95.83%</td><td class="num">100.00%</td><td class="num">1.0000</td><td class="num">0.00%</td><td class="num">90.15</td><td class="num">0.4446</td></tr>
-        <tr class="hi"><td>Lume-2B v4d</td><td><strong>P11 v8 Dual-Cone + G-SADL (5/5)</strong></td><td class="num">0.0694%</td><td class="num">87.50%</td><td class="num">100.00%</td><td class="num">1.0000</td><td class="num">0.00%</td><td class="num">18.51</td><td class="num">0.6393</td></tr>
-        <tr class="hi"><td>Lume-2B v4d</td><td>↳ 3-Seed Mean ± SD (s15/16/17)</td><td class="num">0.0694%</td><td class="num">94.44 ± 6.36%</td><td class="num">100.00%</td><td class="num">0.9965</td><td class="num">0.00%</td><td class="num">19.08</td><td class="num">0.6432</td></tr>
-        <tr><td>Lume-2B v4d</td><td>↳ NC-W1 Action-Shuffled</td><td class="num">0.0694%</td><td class="num">29.17%</td><td class="num">41.67%</td><td class="num">0.7344</td><td class="num">0.00%</td><td class="num">18.68</td><td class="num">0.6366</td></tr>
-        <tr><td>Lume-2B v4d</td><td>↳ NC-W2 Naive Total-PE Gate</td><td class="num">0.0694%</td><td class="num">87.50%</td><td class="num">100.00%</td><td class="num">0.5260</td><td class="num">93.75%</td><td class="num">18.51</td><td class="num">0.6393</td></tr>
-        <tr><td>Lume-2B v4d</td><td>↳ NC-W3 No-Rollout (H=0)</td><td class="num">0.0694%</td><td class="num">12.50%</td><td class="num">25.00%</td><td class="num">1.0000</td><td class="num">0.00%</td><td class="num">18.75</td><td class="num">0.6404</td></tr>
-        <tr class="hi"><td>Lume-2B v4c.3</td><td><strong>P11 v8 Dual-Cone + G-SADL (5/5)</strong></td><td class="num">0.0694%</td><td class="num">100.00%</td><td class="num">100.00%</td><td class="num">1.0000</td><td class="num">0.00%</td><td class="num">17.03</td><td class="num">0.6519</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h3>3.3 Lume-INTACT Zero-Search Multi-Step Planning (Pillar 11.5)</h3>
-  <div class="tbl-wrap">
-    <table>
-      <caption><strong>Table 3.</strong> 3-seed zero-search planning (<code>256</code> unseen episodes/seed, <code>116.5K = 0.0062%</code> params, <code>MATCH [] checked=251 × 2</code>). Firewalls on both backbones: <code>bb_grad = 0.0</code>, <code>wm_grad = 0.0</code>, Step-0 delta = <code>0.0</code>, P11 causal drift = <code>0.0pp</code>.</caption>
-      <thead>
-        <tr>
-          <th>Backbone</th><th>Arm</th><th class="num">Imag. Acc</th><th class="num">Closed-Loop</th><th class="num">d=2,3 Imag.</th><th class="num">WM Steps</th><th class="num">H100 ms/ep</th><th class="num">Speedup</th><th>Status</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr class="hi"><td>Lume-2B v4d</td><td><strong>Lume-INTACT (ours)</strong></td><td class="num">96.74 ± 1.37%</td><td class="num">97.14%</td><td class="num">92.71%</td><td class="num">3</td><td class="num">2.20</td><td class="num">4.03×</td><td class="tag-pass">6/6 PASS</td></tr>
-        <tr><td>Lume-2B v4d</td><td>Continuous CEM-MPC</td><td class="num">100.00%</td><td class="num">—</td><td class="num">100.00%</td><td class="num">960</td><td class="num">8.87</td><td class="num">1.00×</td><td>Baseline</td></tr>
-        <tr><td>Lume-2B v4d</td><td>Discrete Tree-MPC</td><td class="num">100.00%</td><td class="num">—</td><td class="num">100.00%</td><td class="num">39</td><td class="num">4.08</td><td class="num">1.85×</td><td>Baseline</td></tr>
-        <tr><td>Lume-2B v4d</td><td>NC-I1 GoalOnly / NC-I3 OpenLoop</td><td class="num">—</td><td class="num">—</td><td class="num">0.00% / 0.00%</td><td class="num">3</td><td class="num">—</td><td class="num">—</td><td>Control</td></tr>
-        <tr><td>Lume-2B v4d</td><td>NC-I2 BrokenWM</td><td class="num">66.80%</td><td class="num">—</td><td class="num">—</td><td class="num">3</td><td class="num">—</td><td class="num">—</td><td>Control</td></tr>
-        <tr class="hi"><td>Lume-2B v4c.3</td><td><strong>Lume-INTACT (ours)</strong></td><td class="num">94.01 ± 1.26%</td><td class="num">92.45%</td><td class="num">86.46%</td><td class="num">3</td><td class="num">2.22</td><td class="num">4.10×</td><td class="tag-pass">6/6 PASS</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h3>3.4 Pre-Cosine Context-Conservation Ablation on Unreachable Goals</h3>
-  <div class="tbl-wrap">
-    <table>
-      <caption><strong>Table 4.</strong> Zero-parameter unreachable-goal abstention ablation (3 seeds × 96 unreachable + 192 reachable goals per backbone; threshold calibrated strictly on training domains).</caption>
-      <thead>
-        <tr>
-          <th>Backbone</th><th>Conservation Feature (0 Extra Params)</th><th class="num">Overall AUROC</th><th class="num">Reachable TPR</th><th class="num">Unreachable FPR</th><th class="num">Noisy-TV</th><th class="num">Novel-Rule</th><th class="num">Cross-Entity</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>v4c.3</td><td>v1: Post-Rollout Terminal Energy</td><td class="num">0.9279</td><td class="num">78.30%</td><td class="num tag-bad">14.24%</td><td class="num">1.0000</td><td class="num">1.0000</td><td class="num">0.7838</td></tr>
-        <tr><td>v4c.3</td><td>v2: Post-Bochner <code>cos(u_c)</code></td><td class="num">0.9428</td><td class="num">79.69%</td><td class="num tag-bad">10.07%</td><td class="num">1.0000</td><td class="num">0.9985</td><td class="num">0.8300</td></tr>
-        <tr class="hi"><td>v4c.3</td><td><strong>v4: Pre-Cosine Linear u_c (ours)</strong></td><td class="num">1.0000</td><td class="num">100.00%</td><td class="num tag-pass">0.00% (0/288)</td><td class="num">1.0000</td><td class="num">1.0000</td><td class="num">1.0000</td></tr>
-        <tr class="hi"><td>v4d</td><td><strong>v4: Pre-Cosine Linear u_c (ours)</strong></td><td class="num">1.0000</td><td class="num">100.00%</td><td class="num tag-pass">0.00% (0/288)</td><td class="num">1.0000</td><td class="num">1.0000</td><td class="num">1.0000</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h2>4. Cross-Module AM-Key Transfer &amp; Unified 5-Module Composition</h2>
-  <p><strong>AM-Key G-SADL Transfer:</strong> Auditing the Delta-Rule associative memory keys <code>W_k(x)</code> (rank 256) of production <code>Lume-2B v4d</code> revealed severe normalization-masked cone crowding: Layer 8 uses only <code>13.3/256</code> effective dimensions (<code>erank_r = 0.052</code>, condition number masked <code>3.27×</code> by unit normalization) and Layer 12 uses <code>17.4/256</code> (<code>erank_r = 0.068</code>, <code>66.0%</code> shared-cone energy). Adding zero-parameter AM-Key <code>G-SADL</code> expands post-norm effective key rank by <strong>+15.7% to +21.3%</strong>, cuts pre-norm condition number by 17.2%–21.4%, and lifts unseen late-turn recall by <strong>+12.50pp</strong> (<code>62.5% → 75.0%</code>).</p>
-  <p><strong>Unified Sub-1.5% Composition:</strong> Mounting <code>Pillar 11 v8</code> (<code>0.0694%</code>) and <code>Lume-INTACT</code> (<code>0.0062%</code>) simultaneously with <code>Lume-2B</code> awake memory (<code>1.1051%</code>), <code>HOPE-CMS</code> sleep consolidation (<code>0.1048%</code>), and prospective autonomy (<code>0.1372%</code>) totals <code>26,772,447 / 1,881,825,088</code> trainable parameters (<strong>1.4227% &lt; 1.50%</strong>). Across 3 independent seeds (<code>s6705/6706/6707</code>, <code>8/8 × 3 PASS</code>), 10 full sleep cycles induce exact <code>0.0pp</code> causal world-model drift (<code>100.0% → 100.0%</code>) and <code>0.0pp</code> <code>IF-20</code> degradation.</p>
-
-  <h2>5. Limitations &amp; Explicit Scope Boundaries</h2>
-  <div class="callout warn">
-    <p class="c-title">What This Work Explicitly Does Not Claim (Brooks' No Silver Bullet)</p>
-    <ol>
-      <li><strong>Not Pixel-Level Multimodal JEPA:</strong> All experiments operate on hidden representations of a frozen 1.88B text LLM (<code>Lume-2B</code>) over structured causal text domains (horizons <code>H ≤ 3</code>). We make no claim of solving pixel-level video, audio, or robotic JEPA.</li>
-      <li><strong>Dual-Cone Spectral Trade-Off:</strong> Purely linear/MLP/SIREN projectors remain spectrally bounded by frozen Layer-20 rank; achieving <code>κ ≤ 20</code> alongside 95%–100% causal fidelity currently relies on the Dual-Cone split combining learned G-SADL causal coordinates with cone-damped Bochner context features.</li>
-      <li><strong>Open-Domain Long-Horizon Scaling:</strong> Extending zero-search planning to open-ended, continuous-time multi-session virtual life requires coupling latent world models with continuous-time semigroup dynamics and real-time epistemic/empowerment guards—which are now live inside Lume's chat core.</li>
-    </ol>
-  </div>
-
-  <section class="cta-box" aria-label="Try Lume live">
-    <div>
-      <h3>Talk to Lume Live (Zero-KV Native Memory + Affect &amp; Autonomy)</h3>
-      <p>Experience HyperSoul Soul #01 running live on a serverless NVIDIA L4 GPU—zero external RAG, continuous native memory across KV resets, real-time Affect &amp; Empowerment telemetry, and continuous-time autonomous Idle Tick.</p>
+<div class="layout">
+  <aside class="toc-side" aria-label="Contents">
+    <p class="toc-label">Contents</p>
+    <nav class="toc" id="tocSide">
+      <ol>
+        <li><a href="#abstract"><span class="n">—</span>Abstract</a></li>
+        <li><a href="#s1"><span class="n">01</span>Introduction</a></li>
+        <li><a href="#fig1"><span class="n">F1</span>Architecture</a></li>
+        <li><a href="#s2"><span class="n">02</span>Method</a></li>
+        <li class="sub"><a href="#s2-1"><span class="n">2.1</span>G-SADL geometry</a></li>
+        <li class="sub"><a href="#s2-2"><span class="n">2.2</span>Dual-Cone &amp; pre-cosine law</a></li>
+        <li><a href="#s3"><span class="n">03</span>Verified experiments</a></li>
+        <li class="sub"><a href="#s3-1"><span class="n">3.1</span>Raw SADL vs G-SADL</a></li>
+        <li class="sub"><a href="#s3-2"><span class="n">3.2</span>5-arm verification</a></li>
+        <li class="sub"><a href="#s3-3"><span class="n">3.3</span>Zero-search planning</a></li>
+        <li class="sub"><a href="#s3-4"><span class="n">3.4</span>Unreachable goals</a></li>
+        <li><a href="#s4"><span class="n">04</span>Unified composition</a></li>
+        <li><a href="#s5"><span class="n">05</span>Limitations &amp; scope</a></li>
+        <li><a href="#live"><span class="n">→</span>Talk to Lume live</a></li>
+      </ol>
+    </nav>
+    <div class="toc-foot">
+      <a class="btn primary" href="../playground.html">Meet Lume (Live)</a>
+      <a class="btn" href="../index.html">HyperSoul-AI home</a>
     </div>
-    <a class="btn primary" href="../playground.html">Launch Live Chat →</a>
-  </section>
-</main>
+  </aside>
+
+  <main class="article" id="article">
+    <details class="toc-inline">
+      <summary>Contents</summary>
+      <nav class="toc" aria-label="Contents">
+        <ol>
+          <li><a href="#abstract"><span class="n">—</span>Abstract</a></li>
+          <li><a href="#s1"><span class="n">01</span>Introduction</a></li>
+          <li><a href="#fig1"><span class="n">F1</span>Architecture</a></li>
+          <li><a href="#s2"><span class="n">02</span>Method</a></li>
+          <li><a href="#s3"><span class="n">03</span>Verified experiments</a></li>
+          <li><a href="#s4"><span class="n">04</span>Unified composition</a></li>
+          <li><a href="#s5"><span class="n">05</span>Limitations &amp; scope</a></li>
+          <li><a href="#live"><span class="n">→</span>Talk to Lume live</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <section class="abstract" id="abstract" aria-label="Abstract">
+      <p class="ab-lbl">Abstract</p>
+      <p>Joint-Embedding Predictive Architectures (JEPAs) promise token-free latent world modeling and search-free planning, yet transferring recent BatchNorm supply-demand regularizers (<code>SADL</code>) and amortized inverse-dynamics planners (<code>INTACT</code>) into frozen modern Large Language Models exposes two fundamental geometric failures. First, on <code>RMSNorm</code> hyperspheres without batch mean subtraction, naive <code>SADL</code> hits a saturation dead-zone (<code>q_reg = 0</code>) and shared-cone blind spot, regressing multi-step causal rollout accuracy by <strong>−4.58pp</strong> under weak isotropy stress (<code>71.25% → 66.67%</code> across 10 seeds). Second, search-free latent planners lack a principled mechanism to refuse unreachable, out-of-entity, or stochastic Noisy-TV goals, while post-Bochner periodic features suffer <code>2π</code> phase aliasing (<code>10.07%</code> false-plan rate). We introduce <strong>G-SADL</strong> (Generalized Multi-Stream and Temporal Supply-Demand Loss) and <strong>Lume-INTACT</strong>, mounted strictly behind <code>stop_grad</code> on a 100% frozen 1.88B <code>Lume-2B</code> backbone at <strong>0.0755%</strong> combined trainable parameters (1.42M total, <code>0.0pp</code> IF-20 drift, <code>0.0</code> Step-0 logit delta). Every metric below is verified on unseen domains by independent pure-stdlib recheckers (<code>MATCH []</code>); we explicitly scope these findings to frozen-LLM latent causal spaces rather than pixel-level multimodal JEPA.</p>
+    </section>
+
+    <section class="sec" id="s1" aria-labelledby="h-s1">
+      <h2 id="h-s1"><span class="sn">01</span><span>Introduction: Why BatchNorm JEPA Primitives Break Inside Frozen LLMs</span></h2>
+      <p>Embedding an internal predictive world model and a search-free goal-directed planner directly inside a frozen autoregressive LLM allows persistent virtual companions to simulate counterfactual consequences, filter irreducible stochastic noise, and select multi-step cognitive intents in <code>O(H)</code> latent passes—without generating intermediate chain-of-thought tokens or invoking external search trees. Two recent JEPA primitives point directly toward this architecture: <strong>SADL</strong> (Sun et al., 2026) showed that projector normalization masks upstream representation collapse even when endpoint isotropy losses like <code>SIGReg</code> appear healthy, and <strong>INTACT</strong> (Sun et al., 2026) amortized multi-step world-model planning into a single-pass isomorphic intent-to-action map.</p>
+      <p>Consistent with Brooks' <em>No Silver Bullet</em> (1986), naively transplanting BatchNorm visual JEPA primitives into frozen <code>RMSNorm</code> LLMs fails along three distinct geometric axes that we diagnose and fix from first principles:</p>
+      <ol>
+        <li><strong>RMSNorm Dead-Zone &amp; Shared-Cone Masking:</strong> Unlike BatchNorm, <code>RMSNorm</code> does not subtract the batch mean. Under a collapsed constant cone <code>z_i = c</code> with <code>‖c‖_rms = 1</code>, covariance-isotropy penalties saturate above BatchNorm's reference threshold, driving vanilla <code>SADL</code>'s linear demand gate identically to <code>q_reg = 0</code> precisely when collapse is worst, while attenuating pre- and post-norm excitation equally across shared mean cones. On real 1.88B <code>Lume-2B</code>, raw single-stream <code>SADL</code> regresses causal accuracy by <strong>−4.58pp</strong> under stress.</li>
+        <li><strong>Frozen-Backbone Spectral Rank Ceiling:</strong> Deep frozen LLM layers concentrate natural-language states into a narrow ~25-dimensional linear cone. Purely linear (<code>κ = 4428</code>) and SiLU MLP (<code>κ = 1919</code>) projectors fail isotropic spectral-conditioning gates on unseen entities even with zero-collapse regularization, unless paired with a cone-damped Dual-Cone manifold.</li>
+        <li><strong>Unreachable-Goal Hallucination &amp; 2π Phase Aliasing:</strong> Search-free planners always emit an action vector <code>â = π(z_t, z_goal)</code>, even when <code>z_goal</code> belongs to an unrelated entity, an unseen transition rule, or Noisy-TV static. Measuring feasibility after dynamics rollout suffers prior drift (<code>0.9279</code> AUROC, <code>14.24%</code> FPR), whereas measuring it after periodic Bochner features <code>cos(u_c)</code> suffers <code>2π</code> phase aliasing (<code>0.9428</code> AUROC, <code>10.07%</code> FPR).</li>
+      </ol>
+
+      <figure class="fig" id="fig1">
+        <!-- desktop: two columns x three rows, drawn at ~1:1 scale in the article column -->
+        <svg class="svg-d" viewBox="0 0 740 610" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture diagram of G-SADL world model and Lume-INTACT planner grafted behind stop_grad on frozen Lume-2B">
+          <defs>
+            <marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#63b8ff"/></marker>
+            <marker id="adc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#35d4ff"/></marker>
+            <linearGradient id="gHot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b3a5e"/><stop offset="1" stop-color="#072640"/></linearGradient>
+            <linearGradient id="gCool" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#08214a"/><stop offset="1" stop-color="#051735"/></linearGradient>
+          </defs>
+
+          <!-- r1c1 frozen backbone -->
+          <rect x="16" y="20" width="300" height="120" rx="14" fill="rgba(255,255,255,0.025)" stroke="#7692b8" stroke-width="1.4" stroke-dasharray="6 5"/>
+          <text class="t-h" x="166" y="52" text-anchor="middle">Frozen Lume-2B</text>
+          <text class="t-b" x="166" y="77" text-anchor="middle">1.88B Backbone</text>
+          <text class="t-m" x="166" y="100" text-anchor="middle">Layer-20 h<tspan dy="4" font-size="9.5">t</tspan></text>
+          <text class="t-mint" x="166" y="123" text-anchor="middle">bb_grad = 0.0</text>
+
+          <!-- r1c2 dual-cone encoder -->
+          <rect x="380" y="20" width="300" height="120" rx="14" fill="url(#gHot)" stroke="#35d4ff" stroke-width="1.8"/>
+          <text class="t-h" x="530" y="52" text-anchor="middle">Dual-Cone Encoder</text>
+          <text class="t-b" x="530" y="77" text-anchor="middle">16D Causal z<tspan dy="4" font-size="9.5">a</tspan><tspan dy="-4"> + 112D cos(u</tspan><tspan dy="4" font-size="9.5">c</tspan><tspan dy="-4">)</tspan></text>
+          <text class="t-cyb" x="530" y="100" text-anchor="middle">G-SADL + Δz Tangent-CKA</text>
+          <text class="t-l" x="530" y="123" text-anchor="middle">0 extra params · 0.0694% total</text>
+
+          <!-- r2c1 pre-cosine law -->
+          <rect x="16" y="216" width="300" height="120" rx="14" fill="url(#gCool)" stroke="#4f8dff" stroke-width="1.6"/>
+          <text class="t-h" x="166" y="246" text-anchor="middle">Pre-Cosine Law (u<tspan dy="4" font-size="10.5">c</tspan><tspan dy="-4">)</tspan></text>
+          <text class="t-m" x="166" y="274" text-anchor="middle">d<tspan dy="4" font-size="9.5">ctx</tspan><tspan dy="-4"> = 1 − u</tspan><tspan dy="4" font-size="9.5">c</tspan><tspan dy="-4">(s</tspan><tspan dy="4" font-size="9.5">0</tspan><tspan dy="-4">)</tspan><tspan dy="-6" font-size="9.5">T</tspan><tspan dy="6"> u</tspan><tspan dy="4" font-size="9.5">c</tspan><tspan dy="-4">(s</tspan><tspan dy="4" font-size="9.5">g</tspan><tspan dy="-4">)</tspan></text>
+          <text class="t-s" x="166" y="297" text-anchor="middle">Zero 2π Bochner Aliasing</text>
+          <text class="t-mint" x="166" y="320" text-anchor="middle">AUROC 1.0000 · 0/576 FPR</text>
+
+          <!-- r2c2 dynamics ensemble -->
+          <rect x="380" y="216" width="300" height="120" rx="14" fill="url(#gCool)" stroke="#4f8dff" stroke-width="1.6"/>
+          <text class="t-h" x="530" y="248" text-anchor="middle">K=3 Dynamics Ensemble</text>
+          <text class="t-m" x="530" y="273" text-anchor="middle">z<tspan dy="4" font-size="9.5">t+1</tspan><tspan dy="-4"> = f</tspan><tspan dy="4" font-size="9.5">WM</tspan><tspan dy="-4">(z</tspan><tspan dy="4" font-size="9.5">t</tspan><tspan dy="-4">, a</tspan><tspan dy="4" font-size="9.5">t</tspan><tspan dy="-4">)</tspan></text>
+          <text class="t-s" x="530" y="296" text-anchor="middle">Orthonormal Priors · I<tspan dy="4" font-size="9.5">epi</tspan></text>
+          <text class="t-mint" x="530" y="319" text-anchor="middle">Noisy-TV AUROC = 1.0000</text>
+
+          <!-- r3c1 layer-22 residual -->
+          <rect x="16" y="412" width="300" height="120" rx="14" fill="rgba(255,255,255,0.025)" stroke="#7692b8" stroke-width="1.4" stroke-dasharray="6 5"/>
+          <text class="t-h" x="166" y="444" text-anchor="middle">Layer-22 Residual</text>
+          <text class="t-m" x="166" y="469" text-anchor="middle">α<tspan dy="4" font-size="9.5">wm</tspan><tspan dy="-4"> = 0 at Step-0</tspan></text>
+          <text class="t-s" x="166" y="492" text-anchor="middle">Zero IF-20 Drift (0.0pp)</text>
+          <text class="t-cy" x="166" y="515" text-anchor="middle">5-Mod Unified: 1.4227%</text>
+
+          <!-- r3c2 lume-intact planner -->
+          <rect x="380" y="412" width="300" height="120" rx="14" fill="url(#gHot)" stroke="#35d4ff" stroke-width="1.8"/>
+          <text class="t-h" x="530" y="444" text-anchor="middle">Lume-INTACT Planner</text>
+          <text class="t-m" x="530" y="469" text-anchor="middle">â<tspan dy="4" font-size="9.5">t</tspan><tspan dy="-4"> = π(z</tspan><tspan dy="4" font-size="9.5">t</tspan><tspan dy="-4">, z</tspan><tspan dy="4" font-size="9.5">goal</tspan><tspan dy="-4">)</tspan></text>
+          <text class="t-s" x="530" y="492" text-anchor="middle">O(H) Zero-Search Rollout</text>
+          <text class="t-mint" x="530" y="515" text-anchor="middle">116.5K = 0.0062% · wm_grad = 0</text>
+
+          <!-- flows -->
+          <line x1="316" y1="70" x2="376" y2="70" stroke="#63b8ff" stroke-width="1.8" marker-end="url(#ad)"/>
+          <text class="t-l" x="346" y="60" text-anchor="middle">detach</text>
+          <line x1="343" y1="78" x2="343" y2="92" stroke="#ffb27a" stroke-width="1.6"/>
+          <line x1="349" y1="78" x2="349" y2="92" stroke="#ffb27a" stroke-width="1.6"/>
+          <text class="t-la" x="346" y="108" text-anchor="middle" font-size="9.5" letter-spacing="-0.2">stop_grad</text>
+
+          <line x1="530" y1="140" x2="530" y2="212" stroke="#63b8ff" stroke-width="1.8" marker-end="url(#ad)"/>
+          <text class="t-l" x="540" y="186">z<tspan dy="3" font-size="9">t</tspan></text>
+
+          <path d="M 420 140 L 420 178 L 166 178 L 166 212" fill="none" stroke="#35d4ff" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#adc)"/>
+          <text class="t-lc" x="293" y="170" text-anchor="middle">u<tspan dy="3" font-size="9">c</tspan><tspan dy="-3"> (pre-cos)</tspan></text>
+
+          <line x1="530" y1="336" x2="530" y2="408" stroke="#63b8ff" stroke-width="1.8" marker-end="url(#ad)"/>
+          <text class="t-l" x="540" y="378">z<tspan dy="3" font-size="9">t</tspan><tspan dy="-3">, z</tspan><tspan dy="3" font-size="9">goal</tspan></text>
+
+          <path d="M 680 472 L 706 472 L 706 276 L 684 276" fill="none" stroke="#35d4ff" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#adc)"/>
+          <text class="t-lc" x="724" y="374" text-anchor="middle" transform="rotate(-90 724 374)">â_t ∈ R^128</text>
+
+          <path d="M 316 300 L 348 300 L 348 472 L 376 472" fill="none" stroke="#63b8ff" stroke-width="1.8" marker-end="url(#ad)"/>
+          <text class="t-l" x="340" y="392" text-anchor="end">gate</text>
+
+          <line x1="166" y1="336" x2="166" y2="408" stroke="#63b8ff" stroke-width="1.8" marker-end="url(#ad)"/>
+          <text class="t-l" x="176" y="378">abstain</text>
+
+          <!-- legend -->
+          <line x1="16" y1="562" x2="680" y2="562" stroke="rgba(120,190,255,0.12)" stroke-width="1"/>
+          <line x1="16" y1="588" x2="46" y2="588" stroke="#63b8ff" stroke-width="1.8" marker-end="url(#ad)"/>
+          <text class="t-leg" x="56" y="592">latent flow</text>
+          <line x1="146" y1="588" x2="176" y2="588" stroke="#35d4ff" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#adc)"/>
+          <text class="t-leg" x="186" y="592">action / invariant</text>
+          <rect x="318" y="579" width="28" height="18" rx="5" fill="none" stroke="#7692b8" stroke-width="1.3" stroke-dasharray="4 3"/>
+          <text class="t-leg" x="354" y="592">frozen</text>
+          <line x1="418" y1="580" x2="418" y2="596" stroke="#ffb27a" stroke-width="1.6"/>
+          <line x1="424" y1="580" x2="424" y2="596" stroke="#ffb27a" stroke-width="1.6"/>
+          <text class="t-leg" x="434" y="592">gradient barrier</text>
+          <rect x="554" y="579" width="28" height="18" rx="5" fill="url(#gHot)" stroke="#35d4ff" stroke-width="1.4"/>
+          <text class="t-leg" x="590" y="592">trainable graft</text>
+        </svg>
+
+        <!-- mobile: single-column flow -->
+        <svg class="svg-m" viewBox="0 0 360 1000" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture diagram of G-SADL world model and Lume-INTACT planner grafted behind stop_grad on frozen Lume-2B">
+          <defs>
+            <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#63b8ff"/></marker>
+            <marker id="amc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#35d4ff"/></marker>
+            <linearGradient id="mHot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b3a5e"/><stop offset="1" stop-color="#072640"/></linearGradient>
+            <linearGradient id="mCool" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#08214a"/><stop offset="1" stop-color="#051735"/></linearGradient>
+          </defs>
+
+          <rect x="40" y="20" width="276" height="108" rx="14" fill="rgba(255,255,255,0.025)" stroke="#7692b8" stroke-width="1.4" stroke-dasharray="6 5"/>
+          <text class="t-h" x="178" y="48" text-anchor="middle">Frozen Lume-2B</text>
+          <text class="t-b" x="178" y="70" text-anchor="middle">1.88B Backbone</text>
+          <text class="t-m" x="178" y="91" text-anchor="middle">Layer-20 h<tspan dy="4" font-size="9.5">t</tspan></text>
+          <text class="t-mint" x="178" y="112" text-anchor="middle">bb_grad = 0.0</text>
+
+          <line x1="178" y1="128" x2="178" y2="164" stroke="#63b8ff" stroke-width="1.8" marker-end="url(#am)"/>
+          <text class="t-l" x="190" y="146">detach</text>
+          <line x1="138" y1="143" x2="160" y2="143" stroke="#ffb27a" stroke-width="1.6"/>
+          <line x1="138" y1="149" x2="160" y2="149" stroke="#ffb27a" stroke-width="1.6"/>
+          <text class="t-la" x="132" y="150" text-anchor="end">stop_grad</text>
+
+          <rect x="40" y="168" width="276" height="108" rx="14" fill="url(#mHot)" stroke="#35d4ff" stroke-width="1.8"/>
+          <text class="t-h" x="178" y="196" text-anchor="middle">Dual-Cone Encoder</text>
+          <text class="t-b" x="178" y="218" text-anchor="middle">16D Causal z<tspan dy="4" font-size="9.5">a</tspan><tspan dy="-4"> + 112D cos(u</tspan><tspan dy="4" font-size="9.5">c</tspan><tspan dy="-4">)</tspan></text>
+          <text class="t-cyb" x="178" y="239" text-anchor="middle">G-SADL + Δz Tangent-CKA</text>
+          <text class="t-l" x="178" y="260" text-anchor="middle">0 extra params · 0.0694% total</text>
+
+          <line x1="178" y1="276" x2="178" y2="312" stroke="#63b8ff" stroke-width="1.8" marker-end="url(#am)"/>
+          <text class="t-l" x="190" y="298">z<tspan dy="3" font-size="9">t</tspan></text>
+
+          <rect x="40" y="316" width="276" height="108" rx="14" fill="url(#mCool)" stroke="#4f8dff" stroke-width="1.6"/>
+          <text class="t-h" x="178" y="344" text-anchor="middle">K=3 Dynamics Ensemble</text>
+          <text class="t-m" x="178" y="366" text-anchor="middle">z<tspan dy="4" font-size="9.5">t+1</tspan><tspan dy="-4"> = f</tspan><tspan dy="4" font-size="9.5">WM</tspan><tspan dy="-4">(z</tspan><tspan dy="4" font-size="9.5">t</tspan><tspan dy="-4">, a</tspan><tspan dy="4" font-size="9.5">t</tspan><tspan dy="-4">)</tspan></text>
+          <text class="t-s" x="178" y="387" text-anchor="middle">Orthonormal Priors · I<tspan dy="4" font-size="9.5">epi</tspan></text>
+          <text class="t-mint" x="178" y="408" text-anchor="middle">Noisy-TV AUROC = 1.0000</text>
+
+          <line x1="178" y1="424" x2="178" y2="460" stroke="#63b8ff" stroke-width="1.8" marker-end="url(#am)"/>
+          <text class="t-l" x="190" y="446">z<tspan dy="3" font-size="9">t</tspan><tspan dy="-3">, z</tspan><tspan dy="3" font-size="9">goal</tspan></text>
+
+          <rect x="40" y="464" width="276" height="108" rx="14" fill="url(#mHot)" stroke="#35d4ff" stroke-width="1.8"/>
+          <text class="t-h" x="178" y="492" text-anchor="middle">Lume-INTACT Planner</text>
+          <text class="t-m" x="178" y="514" text-anchor="middle">â<tspan dy="4" font-size="9.5">t</tspan><tspan dy="-4"> = π(z</tspan><tspan dy="4" font-size="9.5">t</tspan><tspan dy="-4">, z</tspan><tspan dy="4" font-size="9.5">goal</tspan><tspan dy="-4">)</tspan></text>
+          <text class="t-s" x="178" y="535" text-anchor="middle">O(H) Zero-Search Rollout</text>
+          <text class="t-mint" x="178" y="556" text-anchor="middle">116.5K = 0.0062% · wm_grad = 0</text>
+
+          <path d="M 316 518 L 334 518 L 334 370 L 320 370" fill="none" stroke="#35d4ff" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#amc)"/>
+          <text class="t-lc" x="348" y="444" text-anchor="middle" transform="rotate(-90 348 444)">â_t ∈ R^128</text>
+
+          <line x1="178" y1="612" x2="178" y2="576" stroke="#63b8ff" stroke-width="1.8" marker-end="url(#am)"/>
+          <text class="t-l" x="190" y="598">gate</text>
+
+          <rect x="40" y="612" width="276" height="108" rx="14" fill="url(#mCool)" stroke="#4f8dff" stroke-width="1.6"/>
+          <text class="t-h" x="178" y="640" text-anchor="middle">Pre-Cosine Law (u<tspan dy="4" font-size="10.5">c</tspan><tspan dy="-4">)</tspan></text>
+          <text class="t-m" x="178" y="665" text-anchor="middle">d<tspan dy="4" font-size="9.5">ctx</tspan><tspan dy="-4"> = 1 − u</tspan><tspan dy="4" font-size="9.5">c</tspan><tspan dy="-4">(s</tspan><tspan dy="4" font-size="9.5">0</tspan><tspan dy="-4">)</tspan><tspan dy="-6" font-size="9.5">T</tspan><tspan dy="6"> u</tspan><tspan dy="4" font-size="9.5">c</tspan><tspan dy="-4">(s</tspan><tspan dy="4" font-size="9.5">g</tspan><tspan dy="-4">)</tspan></text>
+          <text class="t-s" x="178" y="685" text-anchor="middle">Zero 2π Bochner Aliasing</text>
+          <text class="t-mint" x="178" y="704" text-anchor="middle">AUROC 1.0000 · 0/576 FPR</text>
+
+          <path d="M 40 222 L 24 222 L 24 666 L 36 666" fill="none" stroke="#35d4ff" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#amc)"/>
+          <text class="t-lc" x="13" y="444" text-anchor="middle" transform="rotate(-90 13 444)">u_c (pre-cos)</text>
+
+          <line x1="178" y1="720" x2="178" y2="756" stroke="#63b8ff" stroke-width="1.8" marker-end="url(#am)"/>
+          <text class="t-l" x="190" y="742">abstain</text>
+
+          <rect x="40" y="760" width="276" height="108" rx="14" fill="rgba(255,255,255,0.025)" stroke="#7692b8" stroke-width="1.4" stroke-dasharray="6 5"/>
+          <text class="t-h" x="178" y="788" text-anchor="middle">Layer-22 Residual</text>
+          <text class="t-m" x="178" y="810" text-anchor="middle">α<tspan dy="4" font-size="9.5">wm</tspan><tspan dy="-4"> = 0 at Step-0</tspan></text>
+          <text class="t-s" x="178" y="831" text-anchor="middle">Zero IF-20 Drift (0.0pp)</text>
+          <text class="t-cy" x="178" y="852" text-anchor="middle">5-Mod Unified: 1.4227%</text>
+
+          <line x1="40" y1="900" x2="316" y2="900" stroke="rgba(120,190,255,0.14)" stroke-width="1"/>
+          <line x1="40" y1="926" x2="72" y2="926" stroke="#63b8ff" stroke-width="1.8" marker-end="url(#am)"/>
+          <text class="t-leg" x="82" y="930">latent flow</text>
+          <line x1="176" y1="926" x2="208" y2="926" stroke="#35d4ff" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#amc)"/>
+          <text class="t-leg" x="218" y="930">action / invariant</text>
+          <rect x="40" y="948" width="30" height="18" rx="5" fill="none" stroke="#7692b8" stroke-width="1.3" stroke-dasharray="4 3"/>
+          <text class="t-leg" x="80" y="961">frozen</text>
+          <line x1="176" y1="949" x2="176" y2="965" stroke="#ffb27a" stroke-width="1.6"/>
+          <line x1="182" y1="949" x2="182" y2="965" stroke="#ffb27a" stroke-width="1.6"/>
+          <text class="t-leg" x="194" y="961">gradient barrier</text>
+          <rect x="40" y="974" width="30" height="18" rx="5" fill="url(#mHot)" stroke="#35d4ff" stroke-width="1.4"/>
+          <text class="t-leg" x="80" y="987">trainable graft</text>
+        </svg>
+        <figcaption><strong>Figure 1.</strong> Architecture of <strong>G-SADL</strong> (<code>Pillar 11 v8</code>, <code>0.0694%</code>) and <strong>Lume-INTACT</strong> (<code>Pillar 11.5</code>, <code>0.0062%</code>) grafted strictly behind <code>.detach()</code> onto frozen 1.88B <code>Lume-2B</code>. All gradients stop at Layer-20 (<code>bb_grad = 0</code>); during <code>Lume-INTACT</code> training the world model is also frozen (<code>wm_grad = 0</code>). The pre-cosine context invariant <code>u_c</code> bypasses Bochner <code>2π</code> aliasing to reject impossible goals at <code>0.00%</code> FPR.</figcaption>
+      </figure>
+    </section>
+
+    <section class="sec" id="s2" aria-labelledby="h-s2">
+      <h2 id="h-s2"><span class="sn">02</span><span>Method</span></h2>
+
+      <h3 id="s2-1"><span class="sn">2.1</span><span>G-SADL: Supply-Demand Geometry on RMSNorm Hyperspheres</span></h3>
+      <p>Let <code>h_t ∈ R^{T × 2048}</code> denote the frozen Layer-20 hidden sequence of <code>Lume-2B</code> passed strictly through <code>stop_grad</code>. Following Sun et al. (2026), relative excitation capacity <code>F_exc(U)</code> and canonical transmission capacity <code>F_tr(H, sg(Z))</code> measure whether upstream pre-norm activations supply enough information diversity to satisfy downstream projector demand, enforced by the one-sided barrier <code>S(k, q) = [log(q + ε) − log(k + ε)]_+^2</code>.</p>
+      <div class="eq" role="group" aria-label="Equation 1">
+        <div class="eq-body">
+          <math display="block"><mrow><mi>S</mi><mo stretchy="false">(</mo><mi>k</mi><mo>,</mo><mi>q</mi><mo stretchy="false">)</mo><mo>=</mo><msubsup><mrow><mo>[</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>q</mi><mo>+</mo><mi>ε</mi><mo stretchy="false">)</mo><mo>−</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>k</mi><mo>+</mo><mi>ε</mi><mo stretchy="false">)</mo><mo>]</mo></mrow><mo>+</mo><mn>2</mn></msubsup></mrow></math>
+        </div>
+        <span class="eq-no">(1)</span>
+      </div>
+
+      <div class="thm">
+        <div class="thm-h"><span class="thm-k">Theorem 1</span><span class="thm-t">RMSNorm Dead-Zone &amp; Shared-Cone Blind Spot of BatchNorm-SADL</span></div>
+        <div class="thm-b">
+          <ol>
+            <li><strong>Demand Dead-Zone:</strong> Under total collapse <code>z_i = c</code> on the unit-RMS sphere (<code>‖c‖_rms = 1</code>), <code>Cov(Z) = 0</code> while <code>‖z̄‖^2 / d_z = 1</code>, so isotropy loss <code>D(Z)</code> reaches <code>1 + 1/d_z</code> (or <code>2.0</code> with balanced mean/covariance terms). Vanilla linear satisfaction <code>clip(1 − D(Z)/D(0), 0, 1)</code> with <code>D(0) = 1</code> clamps identically to <code>q_reg = 0</code>—shutting off <code>SADL</code> precisely under catastrophic collapse.</li>
+            <li><strong>Shared-Cone Blind Spot:</strong> Without batch mean subtraction, scaling a shared mean cone <code>μ</code> attenuates <code>F_exc(Z)</code> and <code>F_exc(H_pre)</code> by the identical factor <code>(1 + ‖μ‖^2 / tr(Cov))^{-1}</code>, making <code>q_exc ≈ k_exc</code> and hiding shared-cone collapse from the barrier.</li>
+          </ol>
+        </div>
+      </div>
+
+      <p><strong>Zero-Parameter G-SADL Fix:</strong> We replace the linear clamp with a smooth Boltzmann sphere readout <code>q_reg = exp(−D(sg(Z)) / D_collapse) ∈ (0, 1]</code> (<code>D_collapse = 2.0</code>), and measure endpoint rank demand via centered marginal shape capacity <code>F_marg(Z)</code>:</p>
+      <div class="eq" role="group" aria-label="Equation 2">
+        <div class="eq-body">
+          <math display="block"><mrow><msub><mi>q</mi><mtext>reg</mtext></msub><mo>=</mo><mi>exp</mi><mo>⁡</mo><mrow><mo>(</mo><mo>−</mo><mfrac><mrow><mi>D</mi><mo stretchy="false">(</mo><mtext>sg</mtext><mo stretchy="false">(</mo><mi>Z</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><msub><mi>D</mi><mtext>collapse</mtext></msub></mfrac><mo>)</mo></mrow><mo>∈</mo><mo stretchy="false">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false">]</mo><mo separator="true">,</mo><mspace width="1em"></mspace><msub><mi>D</mi><mtext>collapse</mtext></msub><mo>=</mo><mn>2.0</mn></mrow></math>
+        </div>
+        <span class="eq-no">(2)</span>
+      </div>
+      <div class="eq" role="group" aria-label="Equation 3">
+        <div class="eq-body">
+          <math display="block"><mrow><msub><mi>F</mi><mtext>marg</mtext></msub><mo stretchy="false">(</mo><mi>Z</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>log</mi><mo>⁡</mo><mi>det</mi><mo>⁡</mo><mrow><mo>(</mo><mi>I</mi><mo>+</mo><mtext>snr</mtext><mo>·</mo><mfrac><mrow><mtext>Cov</mtext><mo stretchy="false">(</mo><mi>Z</mi><mo stretchy="false">)</mo></mrow><mrow><mtext>mean_diag</mtext><mo stretchy="false">(</mo><mtext>Cov</mtext><mo stretchy="false">(</mo><mi>Z</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow></mfrac><mo>)</mo></mrow></mrow><mrow><msub><mi>d</mi><mi>z</mi></msub><mo>·</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mtext>snr</mtext><mo stretchy="false">)</mo></mrow></mfrac></mrow></math>
+        </div>
+        <span class="eq-no">(3)</span>
+      </div>
+      <div class="eq" role="group" aria-label="Equation 4">
+        <div class="eq-body">
+          <math display="block"><mrow><msub><mi>q</mi><mtext>exc</mtext></msub><mo>=</mo><mi>max</mi><mo>⁡</mo><mrow><mo>(</mo><msub><mi>F</mi><mtext>exc</mtext></msub><mo stretchy="false">(</mo><mtext>sg</mtext><mo stretchy="false">(</mo><mi>Z</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>,</mo><msub><mi>F</mi><mtext>marg</mtext></msub><mo stretchy="false">(</mo><mtext>sg</mtext><mo stretchy="false">(</mo><mi>Z</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>)</mo></mrow></mrow></math>
+        </div>
+        <span class="eq-no">(4)</span>
+        <p class="eq-note">[identical to SADL whenever <code>z̄ = 0</code>]</p>
+      </div>
+
+      <p>We then extend supply-demand geometry across streams and time at <strong>zero extra parameters</strong>:</p>
+      <ul>
+        <li><strong>Cross-Stream Conditional Supply (<code>G-SADL-Cross</code>):</strong> Using the ridge-regularized Schur complement <code>Σ_{H_a | Z_s} = Σ_{H_a} − Σ_{H_a Z_s}(Σ_{Z_s} + λ_c I)^{-1} Σ_{Z_s H_a}</code>, we enforce <code>k_cond(H_a | sg(Z_s)) ≥ 0.65 · F_marg(sg(A))</code> so action encodings cannot collapse into static entity nouns.</li>
+        <li><strong>Temporal Rollout Transmission (<code>G-SADL-Temp</code>):</strong> Along <code>H</code>-step rollouts <code>z_0 → ẑ_1 → … → ẑ_H</code> with dynamics activation <code>U_dyn</code>, we enforce <code>min(k_exc^roll, F_tr(U_dyn, sg(ẑ_1))) ≥ 0.85 · F_marg(sg(Z_next))</code>.</li>
+        <li><strong>Δz Tangent-CKA Alignment:</strong> Aligns action vectors directly with state displacements <code>CKA(a_t, sg(z_{t+1} − z_t))</code> invariant to static entity cones.</li>
+      </ul>
+
+      <h3 id="s2-2"><span class="sn">2.2</span><span>Dual-Cone Manifold (Pillar 11 v8) &amp; Pre-Cosine Context-Conservation Law</span></h3>
+      <p>At exact parameter parity (<code>1,305,095</code> params = <code>0.0694%</code> of 1.88B), our <strong>Dual-Cone</strong> projector partitions the 128D latent space into a <strong>16D learned G-SADL causal subspace</strong> and a <strong>112D training-calibrated cone-damped Bochner context manifold</strong> <code>z_c = √2 cos(u_c)</code>, paired with a <code>K = 3</code> residual dynamics ensemble with frozen zero-sum orthonormal priors whose disagreement <code>I_epi</code> cleanly isolates learnable novelty from irreducible Noisy-TV static.</p>
+      <p>Freezing both <code>Lume-2B</code> (<code>bb_grad = 0</code>) and <code>Pillar 11 v8</code> (<code>wm_grad = 0</code>), <strong>Lume-INTACT</strong> (<code>116,529</code> params = <code>0.0062%</code>) amortizes multi-step continuous planning into a single-pass policy <code>π_φ(z_t, z_goal) → (â_t ∈ R^128, p_stop)</code> trained through differentiable rollouts of frozen <code>f_WM</code>.</p>
+
+      <div class="thm">
+        <div class="thm-h"><span class="thm-k">Proposition 1</span><span class="thm-t">Pre-Cosine Context-Conservation Law (Eliminating 2π Phase Aliasing)</span></div>
+        <div class="thm-b">
+          <p>Let <code>u_c(s) = normalize(W_c h̄(s)) ∈ S^{111}</code> be the pre-cosine unit context ray and <code>z_c(s) = √2 cos(W_c h̄(s))</code> its Bochner image. Under entity-preserving physical transitions <code>s_0 → … → s_g</code>, the entity ray is conserved (<code>1 − u_c(s_0)^T u_c(s_g) ≈ 0</code>), whereas unrelated entities or Noisy-TV goals occupy distinct rays. Measuring distance after <code>cos(·)</code> folds distinct angles modulo <code>2π</code>, causing <code>10.07%</code> false plans; scoring conservation directly on the zero-parameter pre-cosine ray <code>u_c</code> plus terminal causal error and <code>I_epi</code> (calibrated strictly on training domains) cleanly achieves <strong>1.0000 AUROC and 0/576 (0.00%) false plans</strong>.</p>
+          <div class="eq" role="group" aria-label="Context conservation distance">
+            <div class="eq-body">
+              <math display="block"><mrow><msub><mi>d</mi><mtext>ctx</mtext></msub><mo>=</mo><mn>1</mn><mo>−</mo><msub><mi>u</mi><mi>c</mi></msub><msup><mrow><mo stretchy="false">(</mo><msub><mi>s</mi><mn>0</mn></msub><mo stretchy="false">)</mo></mrow><mi>T</mi></msup><msub><mi>u</mi><mi>c</mi></msub><mo stretchy="false">(</mo><msub><mi>s</mi><mi>g</mi></msub><mo stretchy="false">)</mo><mspace width="0.6em"></mspace><mo>≈</mo><mspace width="0.6em"></mspace><mn>0</mn></mrow></math>
+            </div>
+            <span class="eq-no">(5)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="s3" aria-labelledby="h-s3">
+      <h2 id="h-s3"><span class="sn">03</span><span>Verified Experiments on Frozen 1.88B Lume-2B</span></h2>
+      <p>All experiments run on real 1.88B <code>Lume-2B</code> backbones (production <code>v4d s6505</code> and <code>v4c.3 s6033</code>) on NVIDIA H100 GPUs with <strong>zero train/eval text overlap</strong> (<code>0/230</code>) and <strong>zero entity overlap</strong> (<code>0/44</code> unseen entities). Every number below is independently recomputed from raw per-episode JSON records by zero-dependency Python stdlib recheckers (<code>MATCH []</code>).</p>
+      <p class="legend" aria-label="Row legend">
+        <span><i class="lw"></i>Ours · verified</span>
+        <span><i class="lf"></i>Raw baseline failure</span>
+        <span><i class="lk"></i>Arm failing gates</span>
+        <span><i class="lc"></i>Negative control</span>
+        <span><i class="lb"></i>Reference baseline</span>
+      </p>
+
+      <h3 id="s3-1"><span class="sn">3.1</span><span>10-Seed Real-2B Collapse Ablations: Raw SADL vs. G-SADL</span></h3>
+      <figure class="tbl">
+        <figcaption class="tbl-cap"><strong>Table 1.</strong> 10-seed real <code>Lume-2B v4d</code> pure-linear 128D ablations (zero Bochner features, zero extra parameters; unseen 44-entity evaluation). Raw <code>sadl_enc</code> regresses −4.58pp under stress; <code>G-SADL</code> yields +17.50pp over SIGReg and 4.13×–5.19× pre-norm effective rank.</figcaption>
+        <div class="tbl-scroll" tabindex="0" role="region" aria-label="Table 1, scrollable">
+          <table>
+            <thead>
+              <tr>
+                <th>Regime</th><th>Mode</th><th class="num">Causal Acc</th><th class="num">CF Acc</th><th class="num">NTV AUROC</th><th class="num">Pre-Norm erank_r</th><th class="num">κ_active</th><th class="num">k_supply</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="base"><td>Stress (λ=0.25)</td><td><code>none</code> (SIGReg only)</td><td class="num">71.25 ± 15.97%</td><td class="num">77.50%</td><td class="num">1.0000</td><td class="num">0.0270</td><td class="num">42,539</td><td class="num">0.0722</td></tr>
+              <tr class="fail"><td>Stress (λ=0.25)</td><td><code>sadl_enc</code> (raw SADL)</td><td class="num">66.67 ± 11.93%</td><td class="num">100.00%</td><td class="num">0.9995</td><td class="num">0.1015</td><td class="num">10,827</td><td class="num">0.2824</td></tr>
+              <tr class="win"><td>Stress (λ=0.25)</td><td><strong>G-SADL (ours)</strong></td><td class="num">77.08 ± 10.08%</td><td class="num">100.00%</td><td class="num">0.9995</td><td class="num">0.1401 (5.19×)</td><td class="num">5,107</td><td class="num">0.3421</td></tr>
+              <tr class="base"><td>Standard (λ=2.50)</td><td><code>none</code> (SIGReg only)</td><td class="num">65.42 ± 10.38%</td><td class="num">67.50%</td><td class="num">0.9688</td><td class="num">0.0391</td><td class="num">18,887</td><td class="num">0.0854</td></tr>
+              <tr class="base"><td>Standard (λ=2.50)</td><td><code>sadl_enc</code> (raw SADL)</td><td class="num">78.75 ± 10.45%</td><td class="num">96.67%</td><td class="num">0.9531</td><td class="num">0.1318</td><td class="num">5,218</td><td class="num">0.3223</td></tr>
+              <tr class="win"><td>Standard (λ=2.50)</td><td><strong>G-SADL (ours)</strong></td><td class="num">82.92 ± 10.94%</td><td class="num">97.50%</td><td class="num">1.0000</td><td class="num">0.1615 (4.13×)</td><td class="num">3,611</td><td class="num">0.3494</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="scroll-hint">Swipe horizontally to see all columns →</p>
+      </figure>
+
+      <h3 id="s3-2"><span class="sn">3.2</span><span>Spectral-Ceiling Progression &amp; 5-Arm Causal Verification (Pillar 11 v8)</span></h3>
+      <figure class="tbl">
+        <figcaption class="tbl-cap"><strong>Table 2.</strong> Official 5-arm causal, Noisy-TV, and strict spectral-isotropy verification (<code>MATCH [] checked=172</code>, <code>0.0pp</code> IF-20 drift). Only <strong>Dual-Cone + G-SADL + Δz CKA</strong> clears all 5/5 gates at exact <code>0.0694%</code> parameter parity.</figcaption>
+        <div class="tbl-scroll" tabindex="0" role="region" aria-label="Table 2, scrollable">
+          <table>
+            <thead>
+              <tr>
+                <th>Backbone</th><th>Architecture / Arm</th><th class="num">Params</th><th class="num">Causal</th><th class="num">CF</th><th class="num">NTV AUROC</th><th class="num">False Ret.</th><th class="num">κ_active</th><th class="num">erank_r</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="base"><td>Lume-2B v4d</td><td>Base-Frozen (no WM)</td><td class="num">0.0000%</td><td class="num">12.50%</td><td class="num">25.00%</td><td class="num">0.0000</td><td class="num">0.00%</td><td class="num">357.69</td><td class="num">0.2844</td></tr>
+              <tr class="kill"><td>Lume-2B v4d</td><td>Linear + G-SADL (4/5 killed)</td><td class="num">0.0694%</td><td class="num">100.00%</td><td class="num">100.00%</td><td class="num">1.0000</td><td class="num">0.00%</td><td class="num tag-bad">4428.14</td><td class="num">0.1906</td></tr>
+              <tr class="kill"><td>Lume-2B v4d</td><td>SiLU MLP-2 + G-SADL (4/5 killed)</td><td class="num">0.0764%</td><td class="num">100.00%</td><td class="num">100.00%</td><td class="num">1.0000</td><td class="num tag-bad">18.75%</td><td class="num tag-bad">1919.32</td><td class="num">0.2068</td></tr>
+              <tr class="kill"><td>Lume-2B v4d</td><td>SIREN + G-SADL (4/5 partial)</td><td class="num">0.0764%</td><td class="num">95.83%</td><td class="num">100.00%</td><td class="num">1.0000</td><td class="num">0.00%</td><td class="num">90.15</td><td class="num">0.4446</td></tr>
+              <tr class="win"><td>Lume-2B v4d</td><td><strong>P11 v8 Dual-Cone + G-SADL (5/5)</strong></td><td class="num">0.0694%</td><td class="num">87.50%</td><td class="num">100.00%</td><td class="num">1.0000</td><td class="num">0.00%</td><td class="num">18.51</td><td class="num">0.6393</td></tr>
+              <tr class="win sub"><td>Lume-2B v4d</td><td>↳ 3-Seed Mean ± SD (s15/16/17)</td><td class="num">0.0694%</td><td class="num">94.44 ± 6.36%</td><td class="num">100.00%</td><td class="num">0.9965</td><td class="num">0.00%</td><td class="num">19.08</td><td class="num">0.6432</td></tr>
+              <tr class="ctrl sub"><td>Lume-2B v4d</td><td>↳ NC-W1 Action-Shuffled</td><td class="num">0.0694%</td><td class="num">29.17%</td><td class="num">41.67%</td><td class="num">0.7344</td><td class="num">0.00%</td><td class="num">18.68</td><td class="num">0.6366</td></tr>
+              <tr class="ctrl sub"><td>Lume-2B v4d</td><td>↳ NC-W2 Naive Total-PE Gate</td><td class="num">0.0694%</td><td class="num">87.50%</td><td class="num">100.00%</td><td class="num">0.5260</td><td class="num">93.75%</td><td class="num">18.51</td><td class="num">0.6393</td></tr>
+              <tr class="ctrl sub"><td>Lume-2B v4d</td><td>↳ NC-W3 No-Rollout (H=0)</td><td class="num">0.0694%</td><td class="num">12.50%</td><td class="num">25.00%</td><td class="num">1.0000</td><td class="num">0.00%</td><td class="num">18.75</td><td class="num">0.6404</td></tr>
+              <tr class="win"><td>Lume-2B v4c.3</td><td><strong>P11 v8 Dual-Cone + G-SADL (5/5)</strong></td><td class="num">0.0694%</td><td class="num">100.00%</td><td class="num">100.00%</td><td class="num">1.0000</td><td class="num">0.00%</td><td class="num">17.03</td><td class="num">0.6519</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="scroll-hint">Swipe horizontally to see all columns →</p>
+      </figure>
+
+      <h3 id="s3-3"><span class="sn">3.3</span><span>Lume-INTACT Zero-Search Multi-Step Planning (Pillar 11.5)</span></h3>
+      <figure class="tbl">
+        <figcaption class="tbl-cap"><strong>Table 3.</strong> 3-seed zero-search planning (<code>256</code> unseen episodes/seed, <code>116.5K = 0.0062%</code> params, <code>MATCH [] checked=251 × 2</code>). Firewalls on both backbones: <code>bb_grad = 0.0</code>, <code>wm_grad = 0.0</code>, Step-0 delta = <code>0.0</code>, P11 causal drift = <code>0.0pp</code>.</figcaption>
+        <div class="tbl-scroll" tabindex="0" role="region" aria-label="Table 3, scrollable">
+          <table>
+            <thead>
+              <tr>
+                <th>Backbone</th><th>Arm</th><th class="num">Imag. Acc</th><th class="num">Closed-Loop</th><th class="num">d=2,3 Imag.</th><th class="num">WM Steps</th><th class="num">H100 ms/ep</th><th class="num">Speedup</th><th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="win"><td>Lume-2B v4d</td><td><strong>Lume-INTACT (ours)</strong></td><td class="num">96.74 ± 1.37%</td><td class="num">97.14%</td><td class="num">92.71%</td><td class="num">3</td><td class="num">2.20</td><td class="num">4.03×</td><td><span class="chip pass">6/6 PASS</span></td></tr>
+              <tr class="base"><td>Lume-2B v4d</td><td>Continuous CEM-MPC</td><td class="num">100.00%</td><td class="num">—</td><td class="num">100.00%</td><td class="num">960</td><td class="num">8.87</td><td class="num">1.00×</td><td><span class="chip">Baseline</span></td></tr>
+              <tr class="base"><td>Lume-2B v4d</td><td>Discrete Tree-MPC</td><td class="num">100.00%</td><td class="num">—</td><td class="num">100.00%</td><td class="num">39</td><td class="num">4.08</td><td class="num">1.85×</td><td><span class="chip">Baseline</span></td></tr>
+              <tr class="ctrl"><td>Lume-2B v4d</td><td>NC-I1 GoalOnly / NC-I3 OpenLoop</td><td class="num">—</td><td class="num">—</td><td class="num">0.00% / 0.00%</td><td class="num">3</td><td class="num">—</td><td class="num">—</td><td><span class="chip ctl">Control</span></td></tr>
+              <tr class="ctrl"><td>Lume-2B v4d</td><td>NC-I2 BrokenWM</td><td class="num">66.80%</td><td class="num">—</td><td class="num">—</td><td class="num">3</td><td class="num">—</td><td class="num">—</td><td><span class="chip ctl">Control</span></td></tr>
+              <tr class="win"><td>Lume-2B v4c.3</td><td><strong>Lume-INTACT (ours)</strong></td><td class="num">94.01 ± 1.26%</td><td class="num">92.45%</td><td class="num">86.46%</td><td class="num">3</td><td class="num">2.22</td><td class="num">4.10×</td><td><span class="chip pass">6/6 PASS</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="scroll-hint">Swipe horizontally to see all columns →</p>
+      </figure>
+
+      <h3 id="s3-4"><span class="sn">3.4</span><span>Pre-Cosine Context-Conservation Ablation on Unreachable Goals</span></h3>
+      <figure class="tbl">
+        <figcaption class="tbl-cap"><strong>Table 4.</strong> Zero-parameter unreachable-goal abstention ablation (3 seeds × 96 unreachable + 192 reachable goals per backbone; threshold calibrated strictly on training domains).</figcaption>
+        <div class="tbl-scroll" tabindex="0" role="region" aria-label="Table 4, scrollable">
+          <table>
+            <thead>
+              <tr>
+                <th>Backbone</th><th>Conservation Feature (0 Extra Params)</th><th class="num">Overall AUROC</th><th class="num">Reachable TPR</th><th class="num">Unreachable FPR</th><th class="num">Noisy-TV</th><th class="num">Novel-Rule</th><th class="num">Cross-Entity</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="fail"><td>v4c.3</td><td>v1: Post-Rollout Terminal Energy</td><td class="num">0.9279</td><td class="num">78.30%</td><td class="num tag-bad">14.24%</td><td class="num">1.0000</td><td class="num">1.0000</td><td class="num">0.7838</td></tr>
+              <tr class="fail"><td>v4c.3</td><td>v2: Post-Bochner <code>cos(u_c)</code></td><td class="num">0.9428</td><td class="num">79.69%</td><td class="num tag-bad">10.07%</td><td class="num">1.0000</td><td class="num">0.9985</td><td class="num">0.8300</td></tr>
+              <tr class="win"><td>v4c.3</td><td><strong>v4: Pre-Cosine Linear u_c (ours)</strong></td><td class="num">1.0000</td><td class="num">100.00%</td><td class="num tag-pass">0.00% (0/288)</td><td class="num">1.0000</td><td class="num">1.0000</td><td class="num">1.0000</td></tr>
+              <tr class="win"><td>v4d</td><td><strong>v4: Pre-Cosine Linear u_c (ours)</strong></td><td class="num">1.0000</td><td class="num">100.00%</td><td class="num tag-pass">0.00% (0/288)</td><td class="num">1.0000</td><td class="num">1.0000</td><td class="num">1.0000</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="scroll-hint">Swipe horizontally to see all columns →</p>
+      </figure>
+    </section>
+
+    <section class="sec" id="s4" aria-labelledby="h-s4">
+      <h2 id="h-s4"><span class="sn">04</span><span>Cross-Module AM-Key Transfer &amp; Unified 5-Module Composition</span></h2>
+      <p><strong>AM-Key G-SADL Transfer:</strong> Auditing the Delta-Rule associative memory keys <code>W_k(x)</code> (rank 256) of production <code>Lume-2B v4d</code> revealed severe normalization-masked cone crowding: Layer 8 uses only <code>13.3/256</code> effective dimensions (<code>erank_r = 0.052</code>, condition number masked <code>3.27×</code> by unit normalization) and Layer 12 uses <code>17.4/256</code> (<code>erank_r = 0.068</code>, <code>66.0%</code> shared-cone energy). Adding zero-parameter AM-Key <code>G-SADL</code> expands post-norm effective key rank by <strong>+15.7% to +21.3%</strong>, cuts pre-norm condition number by 17.2%–21.4%, and lifts unseen late-turn recall by <strong>+12.50pp</strong> (<code>62.5% → 75.0%</code>).</p>
+      <p><strong>Unified Sub-1.5% Composition:</strong> Mounting <code>Pillar 11 v8</code> (<code>0.0694%</code>) and <code>Lume-INTACT</code> (<code>0.0062%</code>) simultaneously with <code>Lume-2B</code> awake memory (<code>1.1051%</code>), <code>HOPE-CMS</code> sleep consolidation (<code>0.1048%</code>), and prospective autonomy (<code>0.1372%</code>) totals <code>26,772,447 / 1,881,825,088</code> trainable parameters (<strong>1.4227% &lt; 1.50%</strong>). Across 3 independent seeds (<code>s6705/6706/6707</code>, <code>8/8 × 3 PASS</code>), 10 full sleep cycles induce exact <code>0.0pp</code> causal world-model drift (<code>100.0% → 100.0%</code>) and <code>0.0pp</code> <code>IF-20</code> degradation.</p>
+    </section>
+
+    <section class="sec" id="s5" aria-labelledby="h-s5">
+      <h2 id="h-s5"><span class="sn">05</span><span>Limitations &amp; Explicit Scope Boundaries</span></h2>
+      <div class="thm warn">
+        <div class="thm-h"><span class="thm-k">Scope</span><span class="thm-t">What This Work Explicitly Does Not Claim (Brooks' No Silver Bullet)</span></div>
+        <div class="thm-b">
+          <ol>
+            <li><strong>Not Pixel-Level Multimodal JEPA:</strong> All experiments operate on hidden representations of a frozen 1.88B text LLM (<code>Lume-2B</code>) over structured causal text domains (horizons <code>H ≤ 3</code>). We make no claim of solving pixel-level video, audio, or robotic JEPA.</li>
+            <li><strong>Dual-Cone Spectral Trade-Off:</strong> Purely linear/MLP/SIREN projectors remain spectrally bounded by frozen Layer-20 rank; achieving <code>κ ≤ 20</code> alongside 95%–100% causal fidelity currently relies on the Dual-Cone split combining learned G-SADL causal coordinates with cone-damped Bochner context features.</li>
+            <li><strong>Open-Domain Long-Horizon Scaling:</strong> Extending zero-search planning to open-ended, continuous-time multi-session virtual life requires coupling latent world models with continuous-time semigroup dynamics and real-time epistemic/empowerment guards—which are now live inside Lume's chat core.</li>
+          </ol>
+        </div>
+      </div>
+
+      <p class="status"><span class="dot" aria-hidden="true"></span><span><b>Preprint status.</b> The full preprint has been submitted to arXiv. The arXiv URL will be linked here upon announcement.</span></p>
+
+      <section class="cta" id="live" aria-label="Try Lume live">
+        <img src="../logo.jpg" width="72" height="72" alt="">
+        <div>
+          <h3>Try Unified Lume Live (Chat + G-SADL &amp; Lume-INTACT GPU Planner)</h3>
+          <p>Experience HyperSoul Soul #01 running live on a serverless NVIDIA L4 GPU (<code>1.22%</code> unified native graft on frozen <code>Lume-2B</code>)—zero external RAG, continuous memory across KV resets, autonomous Idle Tick, plus a live <strong>World Model &amp; Planner</strong> tab to test arbitrary states, <code>2π</code> aliasing traps, and live <code>CEM-MPC</code> speedup.</p>
+          <div class="cta-btns">
+            <a class="btn primary" href="../playground.html">Launch Live Chat &amp; GPU Planner →</a>
+            <a class="btn" href="../index.html">HyperSoul-AI home</a>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+</div>
 
 <footer>
   <span>© 2026 HyperSoul-AI (次元之灵) · Author: Hao Lu</span>
   <span><a href="../index.html">Home</a> · <a href="../playground.html">Meet Lume</a> · <a href="https://github.com/HyperSoul-AI">GitHub</a></span>
 </footer>
+
+<script>
+  /* Reading progress and the active contents entry, both computed in one rAF-throttled scroll tick (transform only). */
+  (() => {
+    const bar = document.getElementById('progress');
+    const art = document.getElementById('article');
+    const links = [...document.querySelectorAll('#tocSide a')];
+    const targets = links.map((a) => document.getElementById(a.getAttribute('href').slice(1)));
+    let queued = false, current = -1;
+    const paint = () => {
+      queued = false;
+      const r = art.getBoundingClientRect();
+      const span = r.height - window.innerHeight * 0.6;
+      const p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 1;
+      bar.style.transform = `scaleX(${p.toFixed(4)})`;
+      if (!links.length || getComputedStyle(links[0].closest('aside')).display === 'none') return;
+      const line = Math.min(window.innerHeight * 0.35, 280);
+      let idx = 0;
+      targets.forEach((t, i) => { if (t && t.getBoundingClientRect().top - line <= 0) idx = i; });
+      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (atEnd) targets.forEach((t, i) => { if (t && t.getBoundingClientRect().top < window.innerHeight) idx = Math.max(idx, i); });
+      if (idx !== current) {
+        current = idx;
+        links.forEach((a, i) => a.setAttribute('aria-current', String(i === idx)));
+      }
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    paint();
+    document.querySelectorAll('.toc-inline a').forEach((a) => a.addEventListener('click', () => { a.closest('details').open = false; }));
+  })();
+</script>
 </body>
 </html>

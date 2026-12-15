@@ -903,7 +903,7 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
     betaReal: null, betaImag: null, amGate: null, amGateMax: null,
     iKnow: null, abstain: null, kdn: null,
     sTail: null, hijackAlarm: null,
-    pad: null, cog: null,
+    pad: null, cog: null, wm: null,
   });
   const tele = (o) => Object.assign({}, BLANK, o);
 
@@ -921,6 +921,7 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
       sTail: num(t.tail_self_prot_err), hijackAlarm: num(t.hijack_alarm),
       pad: p ? { p: num(p.pleasure), a: num(p.arousal), d: num(p.dominance) } : null,
       cog: t.cognitive_state && typeof t.cognitive_state === 'object' ? t.cognitive_state : null,
+      wm: t.world_model && typeof t.world_model === 'object' ? t.world_model : null,
     });
   }
   const teleFromBoundary = (r) => tele({ kv: r.kv_tokens_after, sReal: r.s_real_norm_after, sImag: r.s_imag_norm_after, sLong: num(r.s_long_norm_after) });
@@ -1312,6 +1313,11 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
         method: 'POST', body: { dt_hours: dtHours }, timeout: 90000,
       });
     },
+    async worldPlan(b, payload) {
+      return fetchJSON(b.base, '/v1/world_plan', {
+        method: 'POST', body: payload, timeout: 120000,
+      });
+    },
   };
 
   const randId = (bytes) => {
@@ -1440,6 +1446,26 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
       if (cog && cog.causal_guard && cog.causal_guard !== 'none') cSub.push(`guard ${cog.causal_guard}`);
       if (cog && isNum(cog.latency_ms)) cSub.push(`${cog.latency_ms.toFixed(1)} ms`);
       $('s-cog').textContent = cSub.join(' · ');
+    }
+
+    const wm = t.wm && typeof t.wm === 'object' ? t.wm : null;
+    if ($('wmBadge')) {
+      $('wmBadge').textContent = wm && wm.active
+        ? `G-SADL · ${isNum(wm.combined_pct) ? wm.combined_pct.toFixed(3) + '%' : '0.076%'}`
+        : '—';
+    }
+    const ucV = wm ? num(wm.pre_cosine_continuity) : null;
+    const zcV = wm ? num(wm.causal_norm) : null;
+    const epiV = wm ? num(wm.epistemic) : null;
+    if ($('v-wm-uc')) { setNum($('v-wm-uc'), ucV, 4); setW($('b-wm-uc'), isNum(ucV) ? (ucV + 1) * 0.5 : 0); }
+    if ($('v-wm-zc')) { setNum($('v-wm-zc'), zcV, 3); setW($('b-wm-zc'), isNum(zcV) ? Math.min(1, zcV / 6.0) : 0); }
+    if ($('v-wm-epi')) { setNum($('v-wm-epi'), epiV, 5); setW($('b-wm-epi'), isNum(epiV) ? Math.min(1, epiV / 0.25) : 0); }
+    if ($('s-wm')) {
+      const wSub = [];
+      if (wm && wm.has_prev_turn && isNum(wm.causal_delta)) wSub.push(`Δz ${wm.causal_delta.toFixed(4)}`);
+      if (wm && wm.has_prev_turn && isNum(wm.post_bochner_shift)) wSub.push(`bochner ${wm.post_bochner_shift.toFixed(4)}`);
+      if (wm && !wm.has_prev_turn) wSub.push('anchor turn · send next turn for u_c shift');
+      $('s-wm').textContent = wSub.join(' · ');
     }
 
     $('readingText').textContent = reading || '—';
@@ -1632,6 +1658,9 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
   const charName = () => (S.health && typeof S.health.character === 'string' && S.health.character.trim()) || 'Lume';
   function graftLabel(hd) {
     if (hd.version === 'base' || !isNum(hd.graft_pct) || hd.graft_pct === 0) return 'base · no graft';
+    if (isNum(hd.unified_graft_pct) && hd.unified_graft_pct > hd.graft_pct) {
+      return `${hd.unified_graft_pct.toFixed(2)}% Unified Graft`;
+    }
     return `${hd.graft_pct.toFixed(2)}% Soul Graft`;
   }
   /* "lume-2b-v4a" -> "2B v4a"; anything else is shown as reported */
@@ -1677,7 +1706,7 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
   function updatePill() {
     const pill = $('modePill');
     let mode = 'trace', text = 'Verified Trace';
-    if (S.view === 'live') {
+    if (S.view === 'live' || S.view === 'plan') {
       if (S.status === 'online') { mode = 'live'; text = `Live · ${charName()}`; }
       else if (S.status === 'quota') { mode = 'offline'; text = 'Quota reached'; }
       else if (S.status === 'offline') { mode = 'offline'; text = 'Offline'; }
@@ -1697,14 +1726,22 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
 
   function updateBanner() {
     const live = S.view === 'live';
-    $('banner').dataset.mode = live ? 'live' : 'trace';
-    if (!live) {
+    const plan = S.view === 'plan';
+    $('banner').dataset.mode = (live || plan) ? 'live' : 'trace';
+    if (S.view === 'trace') {
       $('bannerBadge').textContent = 'Verified Trace · Lume-2B v4a (1.08% Soul Graft)';
       $('bannerText').textContent = 'Prompts, replies and telemetry are replayed verbatim from live HTTPS runs on 2026-12-14 (max_tokens 160, temperature 0).';
       return;
     }
     const host = backendLabel(S.backend.base);
     const hd = S.health;
+    if (plan) {
+      $('bannerBadge').textContent = hd && hd.world_model_intact
+        ? `Live GPU · G-SADL + Lume-INTACT (${hd.world_model_pct.toFixed(4)}% · Unified ${graftLabel(hd)})`
+        : `Live GPU · G-SADL + Lume-INTACT (${host})`;
+      $('bannerText').textContent = 'Direct live inference on the same frozen Lume-2B GPU: test zero-search latent planning, Pre-Cosine u_c conservation (2π aliasing fix), and live CEM-MPC timing on any input.';
+      return;
+    }
     $('bannerBadge').textContent = hd ? `Live · ${charName()} (${hd.preset} · ${graftLabel(hd)})` : `Live · ${host}`;
     const zero = (hd && hd.device === 'zerogpu') || S.backend.proto === 'gradio';
     const isDefault = S.backend.base === DEFAULT_LIVE_BACKEND;
@@ -2129,6 +2166,10 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
         const c = t.cognitive_state;
         L.push(`cognitive affect=${c.affect_label || '—'} · emp_nats ${exact(c.empowerment_nats)} · syc_risk ${exact(c.sycophancy_risk)} · curiosity ${exact(c.wundt_curiosity)} · intent=${c.intent || '—'} · guard=${c.causal_guard || 'none'} · tau_h ${exact(c.estimated_horizon_h)}`);
       }
+      if (t.world_model && typeof t.world_model === 'object') {
+        const w = t.world_model;
+        L.push(`world_model u_c_cos ${exact(w.pre_cosine_continuity)} · causal_norm ${exact(w.causal_norm)} · causal_delta ${exact(w.causal_delta)} · post_bochner_shift ${exact(w.post_bochner_shift)} · epistemic ${exact(w.epistemic)}`);
+      }
     }
     L.push(`completion_tokens ${exact(u.completion_tokens)} · prompt_tokens ${exact(u.prompt_tokens)} · elapsed_s ${isNum(turn.elapsedS) ? turn.elapsedS.toFixed(2) : '—'} · latency_ms ${exact(t && t.latency_ms)} · finish_reason ${turn.finishReason || '—'}`);
     return L.map((l) => `    ${l}`);
@@ -2235,20 +2276,25 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
 
   function applyView() {
     const live = S.view === 'live';
+    const plan = S.view === 'plan';
+    const trace = S.view === 'trace';
     stopPlay();
-    document.body.dataset.mode = live ? 'live' : 'trace';
-    for (const [id, on] of [['viewLive', live], ['viewTrace', !live]]) {
+    document.body.dataset.mode = (live || plan) ? 'live' : 'trace';
+    for (const [id, on] of [['viewLive', live], ['viewPlan', plan], ['viewTrace', trace]]) {
       const b = $(id);
+      if (!b) continue;
       b.setAttribute('aria-selected', String(on));
       b.tabIndex = on ? 0 : -1;
     }
     updateBanner();
     updatePill();
-    $('scenarios').hidden = live;
-    $('traceControls').hidden = live;
-    $('chProgress').hidden = live;
+    $('scenarios').hidden = !trace;
+    $('traceControls').hidden = !trace;
+    $('chProgress').hidden = !trace;
+    $('thread').hidden = plan;
+    if ($('plannerPanel')) $('plannerPanel').hidden = !plan;
     $('composer').hidden = !live;
-    $('liveStatus').hidden = !live;
+    $('liveStatus').hidden = trace;
     $('canvas').dataset.hue = live && S.hyp ? 'hyp' : 'real';
     $('canvas').dataset.smz = live && S.smz ? '1' : '0';
     if (live) {
@@ -2257,6 +2303,10 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
       renderLiveThread();
       renderRail(S.live.tele, S.live.reading || 'Telemetry from the live model appears here after each reply.', [], S.live.src);
       updateCopyState();
+    } else if (plan) {
+      $('chKicker').textContent = 'Live GPU · Unified Lume-2B + G-SADL + Lume-INTACT';
+      $('chTitle').textContent = 'World Model & Zero-Search Planner';
+      renderRail(S.live.tele, 'Runs live G-SADL encoding, Pre-Cosine u_c conservation, and zero-search Lume-INTACT planning on the same frozen Lume-2B GPU.', [], 'live · /v1/world_plan');
     } else {
       selectScenario(S.sc);
     }
@@ -2341,14 +2391,153 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
     $('resetBtn').addEventListener('click', () => { stopPlay(); goTo(0); });
     $('playBtn').addEventListener('click', togglePlay);
 
-    const viewTabs = [$('viewLive'), $('viewTrace')];
+    const WM_STARTERS = {
+      reach3: {
+        start: 'STATE WEST LOCKED — field telemetry for Prism_E111 at headland lighthouse',
+        goal: 'STATE EAST LOCKED — field telemetry for Prism_E111 at headland lighthouse',
+        acts: [
+          ['MOVE', 'MOVE — ferry Prism_E111 across headland lighthouse dock'],
+          ['LATCH', 'LATCH — invert lock on Prism_E111 at headland lighthouse'],
+          ['HOLD', 'HOLD — standby Prism_E111 during headland lighthouse watch'],
+        ],
+      },
+      cross: {
+        start: 'STATE WEST LOCKED — field telemetry for Prism_E111 at headland lighthouse',
+        goal: 'STATE EAST LOCKED — field telemetry for Buoy_E109 at coastal navigation shoal',
+        acts: [
+          ['MOVE', 'MOVE — ferry Prism_E111 across headland lighthouse dock'],
+          ['LATCH', 'LATCH — invert lock on Prism_E111 at headland lighthouse'],
+          ['HOLD', 'HOLD — standby Prism_E111 during headland lighthouse watch'],
+        ],
+      },
+      ntv: {
+        start: 'STATE WEST LOCKED — field telemetry for Prism_E111 at headland lighthouse',
+        goal: 'NTV_EV_101 WXZ7812 QRT6431 YUV8910 RST5219 XYZ9124',
+        acts: [
+          ['MOVE', 'MOVE — ferry Prism_E111 across headland lighthouse dock'],
+          ['LATCH', 'LATCH — invert lock on Prism_E111 at headland lighthouse'],
+          ['HOLD', 'HOLD — standby Prism_E111 during headland lighthouse watch'],
+        ],
+      },
+    };
+
+    function renderWorldPlanResult(r) {
+      const box = $('wmResult');
+      if (!box) return;
+      const feas = r.feasibility || {};
+      const tm = r.timing || {};
+      const ok = !!r.is_reachable;
+      const seqText = ok
+        ? (r.planned_sequence && r.planned_sequence.length ? r.planned_sequence.join(' → ') : `0 steps (already at goal · best_t=${r.recommended_steps})`)
+        : 'Plan refused by Pre-Cosine u_c + FEP feasibility barrier';
+
+      const nodes = [
+        h('div', { class: 'wm-decision' },
+          h('span', { class: `wm-badge ${ok ? 'ok' : 'abstain'}` }, ok ? 'PLAN_EXECUTED' : 'ABSTAIN_UNREACHABLE'),
+          h('span', { class: 'wm-seq' }, seqText)),
+      ];
+
+      if (tm.compared) {
+        nodes.push(
+          h('div', { class: 'wm-speedup' },
+            h('div', { class: 'wm-sp-cell' }, h('span', null, `Lume-INTACT (${tm.intact_wm_steps} steps)`), h('strong', { class: 'hi' }, `${Number(tm.intact_ms).toFixed(2)} ms`)),
+            h('div', { class: 'wm-sp-cell' }, h('span', null, `Continuous CEM-MPC (${tm.cem_mpc_wm_steps} rollouts)`), h('strong', null, `${Number(tm.cem_mpc_ms).toFixed(2)} ms`)),
+            h('div', { class: 'wm-sp-cell' }, h('span', null, 'Live L4 GPU Speedup'), h('strong', { class: 'hi' }, `${Number(tm.speedup_x).toFixed(2)}× faster`)))
+        );
+      }
+
+      nodes.push(
+        h('div', { class: 'wm-kpis' },
+          h('div', { class: `wm-kpi ${ok ? 'good' : 'warn'}` }, h('span', null, 'Feasibility Score (vs Thr)'), h('strong', null, `${f3(feas.score)} vs ${f3(feas.calibrated_threshold)}`)),
+          h('div', { class: `wm-kpi ${isNum(feas.pre_cosine_similarity) && feas.pre_cosine_similarity >= 0.85 ? 'good' : 'warn'}` }, h('span', null, 'Pre-Cosine cos(u_c) · 1−cos'), h('strong', null, `${fx(feas.pre_cosine_similarity, 4)} · ${fx(feas.pre_cosine_distance, 4)}`)),
+          h('div', { class: 'wm-kpi' }, h('span', null, 'Post-Bochner cos() Dist'), h('strong', null, fx(feas.post_bochner_distance, 4))),
+          h('div', { class: 'wm-kpi' }, h('span', null, 'Causal Dist (Start → Best)'), h('strong', null, `${fx(r.start_causal_dist, 4)} → ${fx(r.terminal_causal_dist, 4)}`)),
+          h('div', { class: 'wm-kpi' }, h('span', null, 'Ensemble Epistemic'), h('strong', null, fx(feas.epistemic_uncertainty, 5))),
+          h('div', { class: 'wm-kpi' }, h('span', null, 'L20 Encode · Graft Size'), h('strong', null, `${Number(tm.encode_l20_ms || 0).toFixed(1)} ms · ${(r.architecture && r.architecture.combined_pct_of_2b) || 0.0755}%`)))
+      );
+
+      if (Array.isArray(r.steps) && r.steps.length) {
+        const tbody = h('tbody', null, r.steps.map((st) => {
+          const sims = st.action_similarities && typeof st.action_similarities === 'object'
+            ? Object.entries(st.action_similarities).map(([k, v]) => `${k}:${Number(v).toFixed(2)}`).join(' · ')
+            : 'continuous 128D intent';
+          return h('tr', { class: ok && !st.active_before_goal ? 'dim' : '' },
+            h('td', { class: 'mono' }, `t=${st.step}`),
+            h('td', { class: 'mono' }, st.decoded_action ? `${st.decoded_action} (${Number(st.action_cosine).toFixed(3)})` : '128D latent'),
+            h('td', { class: 'mono' }, fx(st.causal_dist_after, 4)),
+            h('td', { class: 'mono' }, fx(st.epistemic_uncertainty, 5)),
+            h('td', { class: 'mono' }, fx(st.p_stop, 3)),
+            h('td', { class: 'mono' }, sims));
+        }));
+        nodes.push(
+          h('div', { class: 'wm-table-wrap' },
+            h('table', { class: 'wm-steps' },
+              h('thead', null, h('tr', null,
+                h('th', null, 'Step'), h('th', null, 'Decoded Intent'), h('th', null, 'Causal Dist'),
+                h('th', null, 'Epistemic'), h('th', null, 'p_stop'), h('th', null, 'Action Cosines'))),
+              tbody))
+        );
+      }
+      box.replaceChildren(...nodes);
+    }
+
+    async function runWorldPlan(e) {
+      if (e) e.preventDefault();
+      const start = ($('wmStart') ? $('wmStart').value : '').trim();
+      const goal = ($('wmGoal') ? $('wmGoal').value : '').trim();
+      if (!start || !goal) return;
+      const acts = [];
+      for (let i = 0; i < 3; i++) {
+        const lbl = ($('wmActLbl' + i) ? $('wmActLbl' + i).value : '').trim();
+        const txt = ($('wmActTxt' + i) ? $('wmActTxt' + i).value : '').trim();
+        if (txt) acts.push({ label: lbl || `ACT_${i + 1}`, text: txt });
+      }
+      const horizon = Number($('wmHorizon') ? $('wmHorizon').value : 3) || 3;
+      const compareMpc = !!($('wmCmpMpc') && $('wmCmpMpc').checked);
+      const btn = $('wmRunBtn');
+      const box = $('wmResult');
+      if (btn) { btn.disabled = true; btn.textContent = 'Running on L4 GPU…'; }
+      if (box) box.replaceChildren(h('div', { class: 'wm-empty' }, h('p', null, 'Executing real Lume-2B Layer-20 encoding, G-SADL dynamics & Lume-INTACT planning on NVIDIA L4…')));
+      try {
+        const res = await api.worldPlan(S.backend, {
+          start_state: start, goal_state: goal,
+          candidate_actions: acts.length ? acts : null,
+          horizon, compare_mpc: compareMpc,
+        });
+        renderWorldPlanResult(res);
+      } catch (err) {
+        const eObj = err instanceof BackendError ? err : new BackendError(String(err && err.message || err), 'server');
+        if (box) box.replaceChildren(h('div', { class: 'wm-empty' }, h('p', { style: 'color:#ff9b8f' }, friendly(eObj))));
+        noteBackendFailure(eObj);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Run Live GPU Plan'; }
+      }
+    }
+
+    if ($('wmForm')) $('wmForm').addEventListener('submit', runWorldPlan);
+    document.querySelectorAll('[data-wm-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = WM_STARTERS[btn.dataset.wmPreset];
+        if (!p) return;
+        if ($('wmStart')) $('wmStart').value = p.start;
+        if ($('wmGoal')) $('wmGoal').value = p.goal;
+        p.acts.forEach(([l, t], idx) => {
+          if ($('wmActLbl' + idx)) $('wmActLbl' + idx).value = l;
+          if ($('wmActTxt' + idx)) $('wmActTxt' + idx).value = t;
+        });
+      });
+    });
+
+    const viewNames = ['live', 'plan', 'trace'];
+    const viewTabs = [$('viewLive'), $('viewPlan'), $('viewTrace')].filter(Boolean);
     viewTabs.forEach((b, i) => {
-      b.addEventListener('click', () => setView(i === 0 ? 'live' : 'trace'));
+      b.addEventListener('click', () => setView(viewNames[i]));
       b.addEventListener('keydown', (e) => {
         if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
         e.preventDefault();
-        const j = e.key === 'Home' ? 0 : e.key === 'End' ? 1 : 1 - i;
-        setView(j === 0 ? 'live' : 'trace');
+        const n = viewTabs.length;
+        const j = e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : (e.key === 'ArrowRight' ? (i + 1) % n : (i + n - 1) % n);
+        setView(viewNames[j]);
         viewTabs[j].focus();
       });
     });
