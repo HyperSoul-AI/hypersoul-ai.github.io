@@ -1341,7 +1341,7 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
     hyp: false,
     smz: false,
     busy: false,
-    maxTokens: 160,
+    maxTokens: 512,
     temperature: 0.35,
     live: { items: [], tele: tele({}), committed: null, reading: '', src: '' },
   };
@@ -2050,9 +2050,10 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
     return SCENARIOS[S.sc].steps.slice(0, Math.max(0, S.step)).flatMap((st) => st.items);
   }
   const copyable = () => transcriptItems().some((it) => it.kind === 'user' || it.kind === 'asst' || it.kind === 'boundary');
+  const copyButtons = () => document.querySelectorAll('[data-copy]');
   function updateCopyState() {
-    const b = $('copyBtn');
-    if (b) b.disabled = !copyable();
+    const off = !copyable();
+    copyButtons().forEach((b) => { b.disabled = off; });
   }
 
   function modelLine(hd) {
@@ -2171,20 +2172,19 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
     return ok;
   }
 
+  /* both Copy log buttons share one state; labels are stacked in one grid cell, so the width never changes */
   function copyFeedback(ok) {
-    const b = $('copyBtn');
     clearTimeout(S.copyTimer);
-    b.dataset.state = ok ? 'copied' : 'failed';
-    $('copyLabel').textContent = ok ? 'Copied' : 'Copy failed';
+    copyButtons().forEach((b) => { b.dataset.state = ok ? 'copied' : 'failed'; });
     $('copyStatus').textContent = ok ? 'Conversation log copied to the clipboard.' : 'Could not copy the conversation log.';
     S.copyTimer = setTimeout(() => {
-      delete b.dataset.state;
-      $('copyLabel').replaceChildren('Copy', h('span', { class: 'cp-long' }, ' log'));
+      copyButtons().forEach((b) => { delete b.dataset.state; });
       $('copyStatus').textContent = '';
     }, 1800);
   }
 
-  async function copyLog() {
+  async function copyLog(e) {
+    const origin = e && e.currentTarget instanceof HTMLElement ? e.currentTarget : $('copyBtn');
     if (!copyable()) return;
     const text = buildTranscript();
     let ok = false;
@@ -2192,7 +2192,7 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
       try { await navigator.clipboard.writeText(text); ok = true; } catch { ok = false; }
     }
     if (!ok) ok = fallbackCopy(text);
-    $('copyBtn').focus({ preventScroll: true });
+    origin.focus({ preventScroll: true });
     copyFeedback(ok);
   }
 
@@ -2279,7 +2279,7 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
       });
     });
     $('retryBtn').addEventListener('click', () => { S.healthTry = 0; checkHealth(); });
-    $('copyBtn').addEventListener('click', copyLog);
+    copyButtons().forEach((b) => b.addEventListener('click', copyLog));
 
     $('connectBtn').addEventListener('click', openConnect);
     $('testBtn').addEventListener('click', testEndpoint);
@@ -2305,7 +2305,7 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
     $('connectDialog').addEventListener('click', (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
     $('maxTok').addEventListener('change', (e) => {
       const v = Math.round(Number(e.target.value));
-      S.maxTokens = Number.isFinite(v) ? Math.min(512, Math.max(1, v)) : 160;
+      S.maxTokens = Number.isFinite(v) ? Math.min(1024, Math.max(1, v)) : 512;
       e.target.value = S.maxTokens;
     });
     $('temp').addEventListener('change', (e) => {

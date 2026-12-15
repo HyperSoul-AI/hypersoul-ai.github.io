@@ -210,19 +210,27 @@ body[data-mode="live"] .lede{display:none}
 .ch-row{display:flex;align-items:center;gap:10px;min-width:0}
 .ch-row h2{min-width:0;flex:0 1 auto;overflow-wrap:anywhere}
 .copy-btn{
-  flex:none;display:inline-flex;align-items:center;gap:6px;margin-top:2px;
-  font-family:var(--f-head);font-weight:500;font-size:12px;letter-spacing:.02em;white-space:nowrap;
-  color:var(--ink-soft);background:transparent;border:1px solid var(--line-soft);border-radius:999px;padding:3px 10px 3px 8px;
-  transition:border-color .2s,color .2s,box-shadow .2s;
+  flex:none;display:inline-flex;align-items:center;gap:7px;
+  font-family:var(--f-head);font-weight:500;font-size:12.5px;letter-spacing:.02em;line-height:1.2;white-space:nowrap;
+  color:var(--ink);background:rgba(53,212,255,.07);border:1px solid rgba(53,212,255,.42);border-radius:999px;
+  padding:5px 12px 5px 10px;
+  transition:border-color .2s,color .2s,box-shadow .2s,background-color .2s;
 }
-.copy-btn svg{width:13px;height:13px;flex:none}
-.copy-btn .ic-ok{display:none}
-.copy-btn:hover:not(:disabled),.copy-btn:focus-visible{border-color:var(--cyan);color:#fff;box-shadow:0 0 14px rgba(53,212,255,.18)}
-.copy-btn:disabled{opacity:.35}
-.copy-btn[data-state="copied"]{color:var(--cyan);border-color:rgba(53,212,255,.55)}
-.copy-btn[data-state="copied"] .ic-copy{display:none}
-.copy-btn[data-state="copied"] .ic-ok{display:inline}
-.copy-btn[data-state="failed"]{color:var(--amber);border-color:rgba(255,178,122,.45)}
+.copy-btn--head{margin-top:2px;padding:4px 12px 4px 9px}
+.copy-btn--dock{background:rgba(53,212,255,.12);border-color:rgba(53,212,255,.55);color:#fff}
+.cp-ic,.cp-text{display:inline-grid}
+.cp-ic > *,.cp-text > *{grid-area:1 / 1}
+.cp-ic svg{width:14px;height:14px;color:var(--cyan)}
+.cp-ic .ic-ok,.cp-done,.cp-fail{visibility:hidden}
+.copy-btn:hover:not(:disabled),.copy-btn:focus-visible{border-color:var(--cyan);color:#fff;background:rgba(53,212,255,.16);box-shadow:0 0 16px rgba(53,212,255,.26)}
+.copy-btn:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.copy-btn:disabled{opacity:.4;box-shadow:none}
+.copy-btn[data-state="copied"]{border-color:var(--cyan);color:var(--cyan);background:rgba(53,212,255,.14)}
+.copy-btn[data-state="copied"] .ic-copy,.copy-btn[data-state="copied"] .cp-idle,.copy-btn[data-state="failed"] .cp-idle{visibility:hidden}
+.copy-btn[data-state="copied"] .ic-ok,.copy-btn[data-state="copied"] .cp-done{visibility:visible}
+.copy-btn[data-state="failed"]{border-color:rgba(255,178,122,.6);color:var(--amber);background:rgba(255,178,122,.08)}
+.copy-btn[data-state="failed"] .cp-fail{visibility:visible}
+.copy-btn[data-state="failed"] .cp-ic svg{color:var(--amber)}
 .clip-buffer{position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none}
 .ch-progress{display:flex;align-items:center;gap:12px;margin-top:9px}
 .step-count{font-size:12px;color:var(--ink-soft)}
@@ -639,7 +647,7 @@ textarea::placeholder{color:var(--ink-faint)}
   body[data-mode="live"] .intro,body[data-mode="live"] #bannerText{display:none}
   body[data-mode="live"] .banner{border-top:0;padding-top:0}
   body[data-mode="live"] .banner .badge{display:none}
-  body[data-mode="live"] .thread{height:clamp(240px,calc(100svh - 570px),520px)}
+  body[data-mode="live"] .thread{height:clamp(220px,calc(100svh - 604px),520px)}
   .msg .col{max-width:86%}
   .bubble{font-size:15px;padding:10px 14px}
   .avatar{width:22px;height:22px}
