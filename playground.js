@@ -903,7 +903,7 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
     betaReal: null, betaImag: null, amGate: null, amGateMax: null,
     iKnow: null, abstain: null, kdn: null,
     sTail: null, hijackAlarm: null,
-    pad: null,
+    pad: null, cog: null,
   });
   const tele = (o) => Object.assign({}, BLANK, o);
 
@@ -920,6 +920,7 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
       iKnow: num(t.know_prob_mean), abstain: num(t.abstain_gate_mean), kdn: num(t.kdn_familiarity_mean),
       sTail: num(t.tail_self_prot_err), hijackAlarm: num(t.hijack_alarm),
       pad: p ? { p: num(p.pleasure), a: num(p.arousal), d: num(p.dominance) } : null,
+      cog: t.cognitive_state && typeof t.cognitive_state === 'object' ? t.cognitive_state : null,
     });
   }
   const teleFromBoundary = (r) => tele({ kv: r.kv_tokens_after, sReal: r.s_real_norm_after, sImag: r.s_imag_norm_after, sLong: num(r.s_long_norm_after) });
@@ -1306,6 +1307,11 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
       if ((await resolveProto(b)) === 'gradio') return gradioCall(b.base, 'api_reset', [sid], 60000);
       return fetchJSON(b.base, `/v1/sessions/${encodeURIComponent(sid)}/reset_all`, { method: 'POST', body: {}, timeout: 45000 });
     },
+    async tickIdle(b, sid, dtHours) {
+      return fetchJSON(b.base, `/v1/sessions/${encodeURIComponent(sid)}/tick_idle`, {
+        method: 'POST', body: { dt_hours: dtHours }, timeout: 90000,
+      });
+    },
   };
 
   const randId = (bytes) => {
@@ -1409,13 +1415,31 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
     $('s-st').textContent = stSub.join(' · ');
 
     const pad = t.pad || {};
+    const cog = t.cog && typeof t.cog === 'object' ? t.cog : null;
+    const padScale = cog ? 1.0 : 5.0;
     for (const [k, v] of [['pp', pad.p], ['pa', pad.a], ['pd', pad.d]]) {
       setNum($(`v-${k}`), num(v), 3);
       const bar = $(`b-${k}`);
       const val = isNum(v) ? v : 0;
-      const half = Math.min(1, Math.abs(val) / Math.max(5, Math.abs(val))) * 0.5;
+      const half = Math.min(1, Math.abs(val) / Math.max(padScale, Math.abs(val))) * 0.5;
       bar.classList.toggle('neg', val < 0);
       bar.style.transform = `translateX(${((val < 0 ? 0.5 - half : 0.5) * 100).toFixed(2)}%) scaleX(${half.toFixed(4)})`;
+    }
+    const cb = $('cogBadge');
+    if (cb) cb.textContent = cog ? [cog.affect_label, cog.intent].filter(Boolean).join(' · ') || '—' : '—';
+    const empV = cog ? num(cog.empowerment_nats) : null;
+    const sycV = cog ? num(cog.sycophancy_risk) : null;
+    const curV = cog ? num(cog.wundt_curiosity) : null;
+    if ($('v-emp')) { setNum($('v-emp'), empV, 3); setW($('b-emp'), isNum(empV) ? empV / 1.61 : 0); }
+    if ($('v-syc')) { setNum($('v-syc'), sycV, 3); setW($('b-syc'), sycV || 0); $('sycRow').classList.toggle('alarm', isNum(sycV) && sycV >= 0.5); }
+    if ($('v-cur')) { setNum($('v-cur'), curV, 3); setW($('b-cur'), curV || 0); }
+    if ($('s-cog')) {
+      const cSub = [];
+      if (cog && isNum(cog.va_angle_deg)) cSub.push(`θ ${cog.va_angle_deg.toFixed(0)}°`);
+      if (cog && isNum(cog.estimated_horizon_h)) cSub.push(`τ ${cog.estimated_horizon_h.toFixed(1)}h`);
+      if (cog && cog.causal_guard && cog.causal_guard !== 'none') cSub.push(`guard ${cog.causal_guard}`);
+      if (cog && isNum(cog.latency_ms)) cSub.push(`${cog.latency_ms.toFixed(1)} ms`);
+      $('s-cog').textContent = cSub.join(' · ');
     }
 
     $('readingText').textContent = reading || '—';
@@ -1818,7 +1842,9 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
 
   function setBusy(b) {
     S.busy = b;
-    for (const id of ['sendBtn', 'newSessBtn', 'coldBtn', 'modeReal', 'modeHyp', 'smzeroBtn']) $(id).disabled = b;
+    for (const id of ['sendBtn', 'newSessBtn', 'coldBtn', 'modeReal', 'modeHyp', 'smzeroBtn', 'idleTickBtn', 'idleDt']) {
+      if ($(id)) $(id).disabled = b;
+    }
     $('chips').querySelectorAll('button').forEach((c) => { c.disabled = b; });
   }
 
@@ -2099,6 +2125,10 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
       L.push(`I_know ${exact(t.know_prob_mean)} · abstain_gate ${exact(t.abstain_gate_mean)} · s_tail ${exact(t.tail_self_prot_err)} · hijack_alarm ${exact(t.hijack_alarm)}`);
       L.push(`fep_prec ${exact(t.fep_prec_mean)} · self_prot_err ${exact(t.self_prot_err)} · surface_surprise ${exact(t.surface_surprise)}`);
       L.push(`PAD P ${exact(pad.pleasure)} / A ${exact(pad.arousal)} / D ${exact(pad.dominance)}`);
+      if (t.cognitive_state && typeof t.cognitive_state === 'object') {
+        const c = t.cognitive_state;
+        L.push(`cognitive affect=${c.affect_label || '—'} · emp_nats ${exact(c.empowerment_nats)} · syc_risk ${exact(c.sycophancy_risk)} · curiosity ${exact(c.wundt_curiosity)} · intent=${c.intent || '—'} · guard=${c.causal_guard || 'none'} · tau_h ${exact(c.estimated_horizon_h)}`);
+      }
     }
     L.push(`completion_tokens ${exact(u.completion_tokens)} · prompt_tokens ${exact(u.prompt_tokens)} · elapsed_s ${isNum(turn.elapsedS) ? turn.elapsedS.toFixed(2) : '—'} · latency_ms ${exact(t && t.latency_ms)} · finish_reason ${turn.finishReason || '—'}`);
     return L.map((l) => `    ${l}`);
@@ -2262,6 +2292,50 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
   }
 
   /* ---------- wiring ---------- */
+  async function runIdleTick() {
+    if (S.busy || S.view !== 'live') return false;
+    const dtHours = Number($('idleDt') ? $('idleDt').value : 2.5) || 2.5;
+    setBusy(true);
+    let item = null;
+    try {
+      const r = await api.tickIdle(S.backend, S.sid, dtHours);
+      if (r.intent === 'PROACTIVE_CHECKIN' && r.proactive_message) {
+        const g = r.generation || {};
+        item = {
+          kind: 'asst', cls: 'proactive',
+          tag: `${charName()} · Autonomous Check-In (+${dtHours}h · KV 0)`,
+          text: r.proactive_message,
+          lang: hasCJK(r.proactive_message) ? 'zh' : null,
+          meta: `TIDES ξ=${isNum(r.maturity_xi) ? r.maturity_xi.toFixed(2) : '—'} · τ=${isNum(r.estimated_horizon_h) ? r.estimated_horizon_h.toFixed(1) : '—'}h · S_real ${fx(r.s_real_norm, 2)} · KV 0`,
+        };
+        S.live.reading = `Autonomous check-in fired at Δt=+${dtHours}h (TIDES ξ=${r.maturity_xi}, τ=${r.estimated_horizon_h}h) grounded strictly in S_real with KV=0.`;
+      } else if (r.intent === 'SLEEP_CONSOLIDATE') {
+        item = { kind: 'marker', text: `Idle +${dtHours}h · Lume-Alive TIDES → SLEEP_CONSOLIDATE (S_real load ${(r.s_real_load * 100).toFixed(0)}%, sleep_drive ${r.sleep_drive})` };
+        S.live.reading = `Homeostatic sleep pressure active at Δt=+${dtHours}h (S_real load ${(r.s_real_load * 100).toFixed(0)}%).`;
+      } else {
+        const why = !r.has_memory_event
+          ? 'no prior user turn in session yet'
+          : (r.origin_trust < 0.5
+            ? 'origin firewall (S_imag hypothetical cannot trigger autonomous ping)'
+            : `TIDES maturity ξ=${isNum(r.maturity_xi) ? r.maturity_xi.toFixed(2) : '—'} (τ=${isNum(r.estimated_horizon_h) ? r.estimated_horizon_h.toFixed(1) : '—'}h) · anti-spam quiet presence`);
+        item = { kind: 'marker', text: `Idle +${dtHours}h · Lume stayed silent (${r.intent || 'SILENT_WAIT'}) — ${why}` };
+        S.live.reading = `Quiet presence at Δt=+${dtHours}h (${why}).`;
+      }
+    } catch (e) {
+      const err = e instanceof BackendError ? e : new BackendError(String(e && e.message || e), 'server');
+      item = errorItem(err, () => runIdleTick());
+      noteBackendFailure(err);
+    } finally {
+      setBusy(false);
+    }
+    if (item) pushLive(item);
+    if (S.view === 'live') {
+      renderRail(S.live.tele, S.live.reading, [], S.live.src);
+      thread.scrollTo({ top: thread.scrollHeight, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    }
+    return true;
+  }
+
   function wire() {
     $('nextBtn').addEventListener('click', () => { stopPlay(); goTo(S.step + 1, true); });
     $('resetBtn').addEventListener('click', () => { stopPlay(); goTo(0); });
@@ -2336,6 +2410,7 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
     $('smzeroBtn').addEventListener('click', () => setSmz(!S.smz));
     $('newSessBtn').addEventListener('click', () => sessionAction('new_session'));
     $('coldBtn').addEventListener('click', () => sessionAction('reset_all'));
+    if ($('idleTickBtn')) $('idleTickBtn').addEventListener('click', () => runIdleTick());
 
     $('railToggle').addEventListener('click', () => setRail(true));
     $('railClose').addEventListener('click', () => setRail(false));

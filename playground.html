@@ -16,8 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="playground.css?v=20261215-cleanbase">
-<script src="playground.js?v=20261215-cleanbase" defer></script>
+<link rel="stylesheet" href="playground.css?v=20261215-alive-va">
+<script src="playground.js?v=20261215-alive-va" defer></script>
 </head>
 <body data-mode="live">
 <a class="skip" href="#canvas">Skip to conversation</a>
@@ -111,6 +111,14 @@
           </div>
           <button type="button" class="switch" id="smzeroBtn" aria-pressed="false"><span class="knob" aria-hidden="true"></span>Mute S_real</button>
           <span class="spacer"></span>
+          <div class="idle-ctl" role="group" aria-label="Autonomous idle time">
+            <select id="idleDt" aria-label="Idle elapsed hours">
+              <option value="0.3">+0.3h</option>
+              <option value="2.5" selected>+2.5h</option>
+              <option value="6.0">+6h</option>
+            </select>
+            <button type="button" class="ctl" id="idleTickBtn" title="Advance Lume's internal continuous clock Δt (zero-KV autonomous check-in)">Idle Tick</button>
+          </div>
           <button type="button" class="ctl" id="newSessBtn">New Session <span class="mono">KV → 0</span></button>
           <button type="button" class="ctl subtle" id="coldBtn">Cold Reset</button>
           <button type="button" class="copy-btn copy-btn--dock" id="copyBtnBar" data-copy disabled title="Copy the full conversation with each turn’s telemetry">
@@ -186,11 +194,29 @@
     </section>
 
     <section class="r-sec" aria-labelledby="secPad">
-      <h3 class="label" id="secPad">Internal Drive · PAD</h3>
+      <div class="m-head" style="margin-bottom:10px">
+        <h3 class="label" id="secPad" style="margin:0">Affect &amp; Empowerment</h3>
+        <span class="cog-badge mono" id="cogBadge">—</span>
+      </div>
       <div class="pad">
-        <div class="pad-row"><span class="m-name">Pleasure</span><div class="axis"><i id="b-pp"></i></div><output class="mono" id="v-pp">—</output></div>
+        <div class="pad-row"><span class="m-name">Valence</span><div class="axis"><i id="b-pp"></i></div><output class="mono" id="v-pp">—</output></div>
         <div class="pad-row"><span class="m-name">Arousal</span><div class="axis"><i id="b-pa"></i></div><output class="mono" id="v-pa">—</output></div>
-        <div class="pad-row"><span class="m-name">Dominance</span><div class="axis"><i id="b-pd"></i></div><output class="mono" id="v-pd">—</output></div>
+        <div class="pad-row"><span class="m-name">Empowerment</span><div class="axis"><i id="b-pd"></i></div><output class="mono" id="v-pd">—</output></div>
+      </div>
+      <div class="cog-metrics" id="cogMetrics">
+        <div class="metric">
+          <div class="m-head"><span class="m-name">Agency MI</span><span class="m-sym">I(A;Z'|Z)</span><output class="m-val mono" id="v-emp">—</output></div>
+          <div class="bar gate"><i id="b-emp"></i></div>
+        </div>
+        <div class="metric" id="sycRow">
+          <div class="m-head"><span class="m-name">Sycophancy trap</span><span class="m-sym">wirehead</span><output class="m-val mono" id="v-syc">—</output></div>
+          <div class="bar gate soft"><i id="b-syc"></i></div>
+        </div>
+        <div class="metric">
+          <div class="m-head"><span class="m-name">Wundt curiosity</span><span class="m-sym">reducible</span><output class="m-val mono" id="v-cur">—</output></div>
+          <div class="bar gate"><i id="b-cur"></i></div>
+        </div>
+        <p class="m-sub mono" id="s-cog"></p>
       </div>
     </section>
 
