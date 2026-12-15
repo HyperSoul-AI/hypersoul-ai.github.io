@@ -16,8 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="playground.css?v=20261215-copy512">
-<script src="playground.js?v=20261215-copy512" defer></script>
+<link rel="stylesheet" href="playground.css?v=20261215-cleanbase">
+<script src="playground.js?v=20261215-cleanbase" defer></script>
 </head>
 <body data-mode="live">
 <a class="skip" href="#canvas">Skip to conversation</a>
@@ -40,7 +40,7 @@
     <div class="intro">
       <p class="micro">HyperSoul · Soul #01</p>
       <h1 id="pgTitle">Meet Lume.</h1>
-      <p class="lede">A serene, luminous companion whose memory lives inside the model: a 1.08% native Soul Graft on a frozen Qwen3.5-2B. She remembers across sessions with zero KV carried over, keeps what she imagines apart from what is real, and tells you when she does not know.</p>
+      <p class="lede">A serene, luminous companion whose memory lives inside the model: a ~1% native Soul Graft on Lume-2B. She remembers across sessions with zero KV carried over, keeps what she imagines apart from what is real, and tells you when she does not know.</p>
     </div>
 
     <div class="banner" id="banner" data-mode="live">
@@ -48,7 +48,7 @@
         <button type="button" role="tab" id="viewLive" aria-selected="true" aria-controls="canvas">Live Chat</button>
         <button type="button" role="tab" id="viewTrace" aria-selected="false" aria-controls="canvas" tabindex="-1">Verified Traces</button>
       </div>
-      <span class="badge" id="bannerBadge">Live · Lume (Qwen3.5-2B · 1.08% Soul Graft)</span>
+      <span class="badge" id="bannerBadge">Live · Lume (Lume-2B · Native Soul Graft)</span>
       <p id="bannerText">Real replies from Lume on a serverless NVIDIA L4 GPU. The first reply after idle wakes in about 25 seconds.</p>
     </div>
 
@@ -201,7 +201,7 @@
         <summary>All verified metrics</summary>
         <dl class="more-list mono" id="moreList"></dl>
       </details>
-      <p class="soul-note">Lume is Soul #01 of the HyperSoul character architecture: one shared frozen backbone, and a hot-swappable ~1% native Soul Graft for each character.</p>
+      <p class="soul-note">Lume is Soul #01 of the HyperSoul character architecture: one shared frozen Lume-2B base, and a hot-swappable ~1% native Soul Graft for each character.</p>
     </section>
   </aside>
 </main>

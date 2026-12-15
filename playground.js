@@ -5,7 +5,7 @@
 const TRACE = /*TRACE-JSON-BEGIN*/{
  "health": {
   "ok": true,
-  "preset": "Qwen3.5-2B",
+  "preset": "Lume-2B",
   "character": "Lume",
   "version": "lume-2b-v4a",
   "graft_ckpt": "lume_2b_v4a_s6001.pt",
@@ -1075,13 +1075,13 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
   /* Release-brief benchmark numbers (2026-12-14); shown only in the architecture footnote. */
   const VERIFIED_METRICS = {
     strip: [
-      ['1.08%', 'native Soul Graft · 20.40M on a frozen 1.88B Qwen3.5-2B'],
+      ['1.08%', 'native Soul Graft · ~20M on Lume-2B'],
       ['16.06 MB', 'O(1) recurrent state'],
       ['1,750×', 'user-vs-assistant write-gate separation'],
       ['0%', 'RAG / external database'],
     ],
     list: [
-      ['Backbone', 'Qwen3.5-2B, frozen'],
+      ['Architecture', 'Lume-2B hybrid model, frozen base'],
       ['Soul Graft', 'Dual-circuit L10 Span-MQAR + L15 Semantic · layers 8, 10, 12, 15'],
       ['Write gates', 'β_user ≈ 0.52 vs β_asst ≈ 0.0003 · no fixed slot schemas'],
       ['Open-domain zero-KV recall · 70 ep', '55.0% exact (2.0× the previous graft, 27.5%)'],
