@@ -1083,7 +1083,8 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
       ['0%', 'RAG / external database · 16.06 MB O(1) state'],
     ],
     list: [
-      ['Unified Architecture', 'Lume-2B v5-Unified (0 LoRA, all 24 world-knowledge MLPs frozen, 0 prompt scaffolds, 0 Python if)'],
+      ['Unified Architecture', 'Single-file Lume-2B v5-Unified (lume_2b_v5_unified_all.pt · 0 LoRA, all 24 factual MLPs frozen, 0 prompt scaffolds, 0 Python if)'],
+      ['Live Single-Model V4-Omni (BW+Mystery)', 'ONE shared-weight head (0.1611%, Within-Domain G-SADL) on live Lume-2B v5-Unified: 93.33% Blocksworld (140/150 · 4-blk 100.0%, 5-blk 41.2% @ 11.13 ms) & 90.00% anti-mem Mystery (135/150 · 4-blk 96.2%, 5-blk 41.2% @ 11.38 ms), erank 40.7/41.3, NC2 0.67%/1.33%'],
       ['Zero-KV Soul Graft (S_real)', 'Dual-circuit L10 Span-MQAR + L15 Semantic · 79.17% unseen 48-ep recall (2.71× prior 29.2%), 90.0% empty abstention, LongMemEval-150 19.17% (4.60× Base)'],
       ['Zero-Prompt Autonomous Voice (DMN)', '6/6 MATCH [] · 0 user/sys tokens · 100.0% short-Δt native <|im_end|> silence · 77.08% unseen S_real recall · 0.0% S_imag/smzero bleed'],
       ['Zero-Prompt Intrinsic Drive', 'Unseen ambiguity clarification 20.0% → 95.0% (+75.0pp, 0.0% Noisy-TV bleed) · zero-prompt honesty 41.7% → 58.3% (100% true-agree) · cross-turn Zero-KV mood carry +0.630 vs 0.000 · clear KL 0.0508'],
@@ -1313,6 +1314,16 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
     },
     async worldPlan(b, payload) {
       return fetchJSON(b.base, '/v1/world_plan', {
+        method: 'POST', body: payload, timeout: 120000,
+      });
+    },
+    async planbenchProblems(b) {
+      return fetchJSON(b.base, '/v1/planbench/problems', {
+        method: 'GET', timeout: 60000,
+      });
+    },
+    async planbenchPlan(b, payload) {
+      return fetchJSON(b.base, '/v1/planbench_plan', {
         method: 'POST', body: payload, timeout: 120000,
       });
     },
@@ -1926,7 +1937,9 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
   function graftLabel(hd) {
     if (hd.version === 'base' || !isNum(hd.graft_pct) || hd.graft_pct === 0) return 'base · no graft';
     if (hd.v5_unified && hd.scaffold_free) {
-      return `v5-Unified · 0 LoRA · 0 Prompt Scaffold`;
+      return hd.single_unified_ckpt
+        ? 'v5-Unified (Single-File · 0 LoRA · 0 Scaffold)'
+        : 'v5-Unified · 0 LoRA · 0 Scaffold';
     }
     if (isNum(hd.unified_graft_pct) && hd.unified_graft_pct > hd.graft_pct) {
       return `${hd.unified_graft_pct.toFixed(2)}% Unified Graft`;
@@ -2006,10 +2019,11 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
     const host = backendLabel(S.backend.base);
     const hd = S.health;
     if (plan) {
-      $('bannerBadge').textContent = hd && hd.world_model_intact
-        ? `Live GPU · G-SADL + Lume-INTACT (${hd.world_model_pct.toFixed(4)}% · Unified ${graftLabel(hd)})`
-        : `Live GPU · G-SADL + Lume-INTACT (${host})`;
-      $('bannerText').textContent = 'Direct live inference on the same frozen Lume-2B GPU: test zero-search latent planning, Pre-Cosine u_c conservation (2π aliasing fix), and live CEM-MPC timing on any input.';
+      const omniPct = hd && isNum(hd.v4_omni_pct) && hd.v4_omni_pct > 0 ? hd.v4_omni_pct.toFixed(4) : (hd && isNum(hd.world_model_pct) ? hd.world_model_pct.toFixed(4) : '0.1611');
+      $('bannerBadge').textContent = hd && (hd.v4_omni || hd.world_model_intact)
+        ? `Live GPU · Lume-2B ${graftLabel(hd)} · V4-Omni ${omniPct}%`
+        : `Live GPU · HyperSoul-V4-Omni + Lume-INTACT (${host})`;
+      $('bannerText').textContent = 'Direct live inference on ONE single unified Lume-2B v5-Unified checkpoint: solve official held-out PlanBench Blocksworld & anti-memorization Mystery (~13 ms, 0 tree search) or test continuous Dual-Cone 2π conservation & CEM-MPC.';
       return;
     }
     $('bannerBadge').textContent = hd ? `Live · ${charName()} (${hd.preset} · ${graftLabel(hd)})` : `Live · ${host}`;
@@ -2795,9 +2809,10 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
       renderRail(S.live.tele, S.live.reading || 'Telemetry from the live model appears here after each reply.', [], S.live.src);
       updateCopyState();
     } else if (plan) {
-      $('chKicker').textContent = 'Live GPU · Unified Lume-2B + G-SADL + Lume-INTACT';
-      $('chTitle').textContent = 'Latent Planner · World Model & Zero-Search Planning';
-      renderRail(S.live.tele, 'Runs live G-SADL encoding, Pre-Cosine u_c conservation, and zero-search Lume-INTACT planning on the same frozen Lume-2B GPU.', [], 'live · /v1/world_plan');
+      $('chKicker').textContent = 'Live GPU · Single Unified Lume-2B v5-Unified · HyperSoul-V4-Omni';
+      $('chTitle').textContent = 'Latent Planner · Official PlanBench V4-Omni & Dual-Cone World Model';
+      renderRail(S.live.tele, 'Runs live HyperSoul-V4-Omni (Blocksworld + anti-memorization Mystery) and Dual-Cone G-SADL + Lume-INTACT on the exact same unified Lume-2B GPU.', [], 'live · /v1/planbench_plan');
+      if (typeof window.__ensurePbBank === 'function') window.__ensurePbBank();
     } else {
       selectScenario(S.sc);
     }
@@ -3017,6 +3032,257 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
     }
 
     if ($('wmForm')) $('wmForm').addEventListener('submit', runWorldPlan);
+
+    /* ---------- PlanBench V4-Omni Live GPU Solver (Single Unified Model) ---------- */
+    const PB_FALLBACK = {
+      blocksworld: {
+        instance_id: null, optimal_depth: null,
+        init_text: 'Current state: the blue block is on top of the orange block, the blue block is clear, the hand is empty, the orange block is on the table, the red block is clear, the red block is on top of the yellow block, the yellow block is on the table.',
+        goal_text: 'Goal state: the orange block is on top of the blue block, the red block is on top of the orange block, the yellow block is on top of the red block.',
+      },
+      mystery_blocksworld: {
+        instance_id: null, optimal_depth: null,
+        init_text: 'Current state: harmony, object a craves object b, object c craves object d, planet object b, planet object d, province object a, province object c.',
+        goal_text: 'Goal state: object b craves object a, object d craves object b, object c craves object d.',
+      },
+    };
+    const pbState = { domain: 'blocksworld', bank: null, idx: { blocksworld: 0, mystery_blocksworld: 0 }, curItem: null, playTimer: null };
+
+    function setPlannerSubtab(which) {
+      const isOmni = which !== 'dual';
+      if ($('planTabOmni')) $('planTabOmni').setAttribute('aria-selected', String(isOmni));
+      if ($('planTabDual')) $('planTabDual').setAttribute('aria-selected', String(!isOmni));
+      if ($('pbOmniPane')) $('pbOmniPane').hidden = !isOmni;
+      if ($('wmDualPane')) $('wmDualPane').hidden = isOmni;
+    }
+    if ($('planTabOmni')) $('planTabOmni').addEventListener('click', () => setPlannerSubtab('omni'));
+    if ($('planTabDual')) $('planTabDual').addEventListener('click', () => setPlannerSubtab('dual'));
+
+    function loadPbProblem(item) {
+      pbState.curItem = item || null;
+      if ($('pbStart') && item && item.init_text) $('pbStart').value = item.init_text;
+      if ($('pbGoal') && item && item.goal_text) $('pbGoal').value = item.goal_text;
+      if ($('pbMetaLbl')) {
+        $('pbMetaLbl').textContent = (item && item.instance_id != null)
+          ? `Official Held-Out #${item.instance_id} · ${item.n_objects} obj · opt depth ${item.optimal_depth}`
+          : `Live ${pbState.domain === 'mystery_blocksworld' ? 'Mystery' : 'Blocksworld'} Problem`;
+      }
+    }
+
+    async function ensurePbBank() {
+      if (pbState.bank || S.backend.proto === 'gradio') return;
+      try {
+        const resp = await api.planbenchProblems(S.backend);
+        if (resp && resp.ok && resp.bank) {
+          pbState.bank = resp.bank;
+          const list = pbState.bank[pbState.domain];
+          if (Array.isArray(list) && list.length && !pbState.curItem) {
+            pbState.idx[pbState.domain] = 0;
+            loadPbProblem(list[0]);
+          }
+        }
+      } catch { /* backend waking or legacy endpoint */ }
+    }
+    window.__ensurePbBank = ensurePbBank;
+
+    document.querySelectorAll('[data-pb-dom]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const d = btn.dataset.pbDom;
+        pbState.domain = d;
+        document.querySelectorAll('[data-pb-dom]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pbDom === d)));
+        const list = pbState.bank && pbState.bank[d];
+        if (Array.isArray(list) && list.length) {
+          const i = pbState.idx[d] % list.length;
+          loadPbProblem(list[i]);
+        } else {
+          loadPbProblem(PB_FALLBACK[d]);
+          ensurePbBank();
+        }
+      });
+    });
+
+    if ($('pbNextBtn')) {
+      $('pbNextBtn').addEventListener('click', async () => {
+        if (!pbState.bank) await ensurePbBank();
+        const list = pbState.bank && pbState.bank[pbState.domain];
+        if (Array.isArray(list) && list.length) {
+          pbState.idx[pbState.domain] = (pbState.idx[pbState.domain] + 1) % list.length;
+          loadPbProblem(list[pbState.idx[pbState.domain]]);
+        } else {
+          loadPbProblem(PB_FALLBACK[pbState.domain]);
+        }
+      });
+    }
+    if ($('pbCycleBtn')) {
+      $('pbCycleBtn').addEventListener('click', () => {
+        pbState.curItem = null;
+        if ($('pbGoal')) {
+          $('pbGoal').value = pbState.domain === 'mystery_blocksworld'
+            ? 'Goal state: object a craves object b, object b craves object a.'
+            : 'Goal state: the red block is on top of the blue block, the blue block is on top of the red block.';
+        }
+        if ($('pbMetaLbl')) $('pbMetaLbl').textContent = 'Impossible Mutual-Cycle Trap';
+      });
+    }
+    if ($('pbNoiseBtn')) {
+      $('pbNoiseBtn').addEventListener('click', () => {
+        pbState.curItem = null;
+        if ($('pbGoal')) $('pbGoal').value = 'Goal state: quantum rainbow static x9981 zzp04 teleport flamingo.';
+        if ($('pbMetaLbl')) $('pbMetaLbl').textContent = 'Noisy-TV OOD Goal Trap';
+      });
+    }
+
+    function blkClass(name) {
+      const k = String(name || '').toLowerCase();
+      return /^(red|blue|orange|yellow|white|a|b|c|d|e)$/.test(k) ? `c-${k}` : 'c-other';
+    }
+    function renderTowerBoard(title, layout, extraCls, badgeText) {
+      const towers = (layout && Array.isArray(layout.towers)) ? layout.towers : [];
+      const holding = layout && layout.holding ? String(layout.holding) : null;
+      const hand = h('div', { class: 'pb-hand' },
+        holding
+          ? [h('span', null, 'holding:'), h('span', { class: `pb-blk ${blkClass(holding)}` }, holding)]
+          : [h('span', null, 'hand empty')]
+      );
+      const tbl = h('div', { class: 'pb-table' },
+        towers.length
+          ? towers.map((tw) => h('div', { class: 'pb-tower' }, tw.map((b) => h('div', { class: `pb-blk ${blkClass(b)}` }, b))))
+          : [h('span', { class: 'mono', style: 'font-size:11px;color:var(--ink-faint)' }, '—')]
+      );
+      return h('div', { class: `pb-board ${extraCls || ''}` },
+        h('div', { class: 'pb-board-head' }, h('span', null, title), badgeText ? h('span', { class: 'mono' }, badgeText) : null),
+        hand,
+        tbl
+      );
+    }
+
+    function renderPlanBenchResult(r) {
+      const box = $('pbResult');
+      if (!box) return;
+      if (pbState.playTimer) { clearInterval(pbState.playTimer); pbState.playTimer = null; }
+      const solved = !!r.solved;
+      const abst = r.decision === 'ABSTAIN_UNREACHABLE';
+      const tm = r.timing || {};
+      const feas = r.feasibility || {};
+      const arch = r.architecture || {};
+      const steps = Array.isArray(r.steps) ? r.steps : [];
+
+      const frames = [{ step: 0, label: 'Initial state', layout: r.init_layout, iqe: r.start_iqe_dist, p_sat: null }].concat(
+        steps.map((s) => ({ step: s.step, label: s.action_text, layout: s.layout_after, iqe: s.iqe_dist_after, p_sat: s.p_sat }))
+      );
+      let curIdx = frames.length - 1;
+
+      const verdictCls = solved ? 'ok' : (abst ? 'abstain' : 'abstain');
+      const headline = solved
+        ? `SOLVED in ${r.n_steps} steps${r.optimal_depth ? ` (opt ${r.optimal_depth})` : ''} · ${Number(tm.plan_ms || 0).toFixed(2)} ms pure INTACT-v4 + IQE`
+        : abst
+          ? `ABSTAIN_UNREACHABLE · ${r.reason || 'Zero-label goal manifold refused impossible/OOD target'}`
+          : `STEP_LIMIT (${r.n_steps} steps executed · IQE ${fx(r.start_iqe_dist, 2)} → ${fx(r.end_iqe_dist, 2)})`;
+
+      const stageWrap = h('div', { class: 'pb-stage' });
+      const range = h('input', { type: 'range', min: '0', max: String(Math.max(0, frames.length - 1)), value: String(curIdx), 'aria-label': 'Playback step' });
+      const stepInfo = h('span', { class: 'mono', style: 'font-size:12px;color:var(--ink)' });
+      const playBtn = h('button', { type: 'button', class: 'ctl subtle' }, '▶ Replay');
+      const rowEls = [];
+
+      function showFrame(idx) {
+        curIdx = Math.max(0, Math.min(frames.length - 1, idx));
+        range.value = String(curIdx);
+        const f = frames[curIdx];
+        stepInfo.textContent = `Step ${f.step}/${frames.length - 1} · ${f.label}${isNum(f.iqe) ? ` · d_IQE=${f.iqe.toFixed(2)}` : ''}`;
+        stageWrap.replaceChildren(
+          renderTowerBoard('Start State', r.init_layout, '', r.domain === 'mystery_blocksworld' ? 'mystery' : 'bw'),
+          renderTowerBoard(`Playback · t=${f.step}`, f.layout, 'live', f.step === frames.length - 1 && solved ? 'SOLVED' : `d_IQE ${fx(f.iqe, 2)}`),
+          renderTowerBoard('Target Goal', r.goal_layout, '', r.instance_id != null ? `#${r.instance_id}` : 'custom')
+        );
+        rowEls.forEach((tr, i) => tr.classList.toggle('cur', i + 1 === curIdx));
+      }
+      range.addEventListener('input', () => {
+        if (pbState.playTimer) { clearInterval(pbState.playTimer); pbState.playTimer = null; playBtn.textContent = '▶ Replay'; }
+        showFrame(Number(range.value));
+      });
+      playBtn.addEventListener('click', () => {
+        if (pbState.playTimer) {
+          clearInterval(pbState.playTimer); pbState.playTimer = null; playBtn.textContent = '▶ Replay';
+          return;
+        }
+        let k = 0;
+        showFrame(0);
+        playBtn.textContent = '❚❚ Pause';
+        pbState.playTimer = setInterval(() => {
+          k += 1;
+          if (k >= frames.length) { clearInterval(pbState.playTimer); pbState.playTimer = null; playBtn.textContent = '▶ Replay'; return; }
+          showFrame(k);
+        }, 650);
+      });
+
+      const nodes = [
+        h('div', { class: `wm-verdict ${verdictCls}` },
+          h('strong', null, headline),
+          h('span', { class: 'mono' }, `Model: ${r.model} · Shared-Weight V4-Omni (${arch.omni_pct || 0.1611}% · 1 unified .pt)`)),
+        h('div', { class: 'wm-kpis' },
+          h('div', { class: 'wm-kpi' }, h('span', null, 'Pure INTACT-v4 + IQE'), h('strong', null, `${Number(tm.plan_ms || 0).toFixed(2)} ms`)),
+          h('div', { class: 'wm-kpi' }, h('span', null, 'L20 Encode (Live L4)'), h('strong', null, `${Number(tm.encode_l20_ms || 0).toFixed(1)} ms`)),
+          h('div', { class: 'wm-kpi' }, h('span', null, 'IQE Distance Descent'), h('strong', null, isNum(r.start_iqe_dist) ? `${fx(r.start_iqe_dist, 2)} → ${fx(r.end_iqe_dist, 2)}` : '—')),
+          h('div', { class: 'wm-kpi' }, h('span', null, 'Zero-Label PCA Residual'), h('strong', null, `${fx(feas.pca_residual, 3)} / thr ${fx(feas.pca_threshold, 3)}`))),
+        stageWrap,
+      ];
+
+      if (frames.length > 1) {
+        nodes.push(h('div', { class: 'pb-scrub' }, playBtn, range, stepInfo));
+        const tbody = h('tbody', null, steps.map((st, idx) => {
+          const tr = h('tr', { class: 'pb-step-row' },
+            h('td', { class: 'mono' }, `t=${st.step}`),
+            h('td', { class: 'mono' }, st.action_pddl || '—'),
+            h('td', null, st.action_text || '—'),
+            h('td', { class: 'mono' }, fx(st.iqe_dist_after, 2)),
+            h('td', { class: 'mono' }, fx(st.p_sat, 3)),
+            h('td', { class: 'mono' }, fx(st.pol_cos, 3)));
+          tr.addEventListener('click', () => showFrame(idx + 1));
+          rowEls.push(tr);
+          return tr;
+        }));
+        nodes.push(h('div', { class: 'wm-table-wrap' },
+          h('table', { class: 'wm-steps' },
+            h('thead', null, h('tr', null,
+              h('th', null, 'Step'), h('th', null, 'PDDL Action'), h('th', null, 'Description'),
+              h('th', null, 'd_IQE'), h('th', null, 'p_sat'), h('th', null, 'Policy cos'))),
+            tbody)));
+      }
+      box.replaceChildren(...nodes);
+      showFrame(frames.length - 1);
+    }
+
+    async function runPlanBench(e) {
+      if (e) e.preventDefault();
+      const start = ($('pbStart') ? $('pbStart').value : '').trim();
+      const goal = ($('pbGoal') ? $('pbGoal').value : '').trim();
+      if (!start || !goal) return;
+      const maxSteps = Number($('pbMaxSteps') ? $('pbMaxSteps').value : 24) || 24;
+      const btn = $('pbRunBtn');
+      const box = $('pbResult');
+      if (btn) { btn.disabled = true; btn.textContent = 'Solving on L4 GPU…'; }
+      if (box) box.replaceChildren(h('div', { class: 'wm-empty' }, h('p', null, 'Running live single-file Lume-2B v5-Unified Layer-20 encoding + shared-weight HyperSoul-V4-Omni planning on NVIDIA L4…')));
+      try {
+        const payload = {
+          domain: pbState.domain,
+          init_text: start,
+          goal_text: goal,
+          max_steps: maxSteps,
+          instance_id: pbState.curItem && pbState.curItem.init_text === start && pbState.curItem.goal_text === goal ? pbState.curItem.instance_id : null,
+          optimal_depth: pbState.curItem && pbState.curItem.init_text === start && pbState.curItem.goal_text === goal ? pbState.curItem.optimal_depth : null,
+        };
+        const res = await api.planbenchPlan(S.backend, payload);
+        renderPlanBenchResult(res);
+      } catch (err) {
+        const eObj = err instanceof BackendError ? err : new BackendError(String(err && err.message || err), 'server');
+        if (box) box.replaceChildren(h('div', { class: 'wm-empty' }, h('p', { style: 'color:#ff9b8f' }, friendly(eObj))));
+        noteBackendFailure(eObj);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Solve Live on L4 GPU'; }
+      }
+    }
+    if ($('pbForm')) $('pbForm').addEventListener('submit', runPlanBench);
     /* send the two most recent real (non-imagined, non-blindfolded) Presence turns into the planner */
     $('wmFromChat').addEventListener('click', () => {
       const real = S.live.items.filter((x) => x.kind === 'user' && x.mode !== 'hypothetical' && !x.smzero && x.text);
