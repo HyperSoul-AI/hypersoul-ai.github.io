@@ -443,49 +443,49 @@
 
 <header class="hero">
   <p class="eyebrow">
-    <span class="pill">Technical Preprint (v2) · Web Edition</span>
-    <span class="pill muted"><span class="dot" aria-hidden="true"></span>5 Official Public Benchmarks · MATCH []</span>
-    <span class="pill muted">Frozen 1.88B Lume-2B · 0% RAG</span>
+    <span class="pill">Technical Preprint (v3) · Web Edition</span>
+    <span class="pill muted"><span class="dot" aria-hidden="true"></span>6-Repo 2026 JEPA Arena · 5 Official Public Benchmarks · MATCH []</span>
+    <span class="pill muted">Frozen 1.88B Lume-2B · 0% RAG · 0 LoRA</span>
   </p>
 
   <h1><span class="h1-a">G-SADL and Lume-INTACT:</span> <span class="h1-b">Anti-Collapse World Models and <span class="nw">Zero-Search</span> Conserved Planning in Frozen LLMs</span></h1>
 
-  <p class="dek">Verified on five official public benchmarks (<code>mteb/banking77</code>, <code>STS-B</code>, <code>PlanBench</code> Blocksworld / Mystery / Logistics, and <code>LongMemEval-150</code>): 0.0% vs 35%–100% RMSNorm dead-zone, 98.95% / 96.1% held-out 4-block PDDL solve vs 0/250 frozen 1.88B LLM (11.6×–16.7× faster than CEM-MPC), and 30/30 full 6-pillar zero-drift gates at 1.4660% graft.</p>
+  <p class="dek">Verified head-to-head against every major 2026 JEPA architecture (<code>V-JEPA 2.1</code>, <code>LeWM</code>, <code>SADL</code>, <code>LeWAM</code>, <code>INTACT</code>) on identical frozen 1.88B <code>Lume-2B</code> latents across five official public benchmarks: <strong>87.78% ± 0.31%</strong> Blocksworld &amp; <strong>86.89% ± 1.91%</strong> anti-memorization Mystery (+28–30pp over <code>INTACT</code>, 18.3× faster than <code>LeWAM-Policy</code>, 0.0% vs 35–100% RMSNorm dead-zone), plus 30/30 full 6-pillar zero-drift gates.</p>
 
   <dl class="meta">
     <div><dt>Author</dt><dd><strong>Hao Lu</strong><small>HyperSoul-AI (次元之灵)</small></dd></div>
-    <div><dt>Published</dt><dd>December 16, 2026<small>v2 · Five Official Public Benchmarks</small></dd></div>
+    <div><dt>Published</dt><dd>December 16, 2026<small>v3 · 6-Repo JEPA Arena + 5 Official Benchmarks</small></dd></div>
     <div><dt>Correspondence</dt><dd><a href="mailto:haolu@hypersoul.ai">haolu@hypersoul.ai</a></dd></div>
-    <div><dt>Preprint</dt><dd>arXiv v2 (submit/8534597)<small>Link added upon announcement</small></dd></div>
+    <div><dt>Preprint</dt><dd>arXiv v3 (submit/8534597)<small>Link added upon announcement</small></dd></div>
   </dl>
 
   <figure class="hero-fig">
     <div class="frame">
-      <img src="gsadl-lume-intact-card.png" width="1890" height="1063" fetchpriority="high" alt="G-SADL and Lume-INTACT v2 verified across five official public benchmarks on frozen 1.88B Lume-2B: 0.0% vs 35-100% RMSNorm dead-zone, 98.95% and 96.1% held-out PlanBench 4-block solve vs 0/250 frozen LLM, 11.6x to 16.7x speedup over CEM-MPC, +23.5pp Logistics k=2, and 30/30 6-pillar zero-drift gates">
+      <img src="gsadl-lume-intact-card.png?v=20261216-arena" width="1890" height="1063" fetchpriority="high" alt="Head-to-head 6-repo 2026 JEPA arena on identical frozen 1.88B Lume-2B PlanBench IPC PDDL splits: HyperSoul-AI V4 achieves 87.78% Blocksworld and 86.89% anti-memorization Mystery at 12.8-13.0ms, beating INTACT (59.8%/57.1%), LeWAM-Policy (48.2%/55.8%), LeWAM-SteerMPC (32.2%/34.4%), LeWM/SADL (10.0%/12.0%), and V-JEPA 2.1 (3.3%/5.1%)">
     </div>
-    <figcaption><span><b>Five official public benchmarks (v2)</b> · frozen 1.88B Lume-2B</span><span>Pure-stdlib rechecked · <code>MATCH []</code></span></figcaption>
+    <figcaption><span><b>6-Repo 2026 JEPA Head-to-Head Arena (v3)</b> · frozen 1.88B Lume-2B</span><span>Pure-stdlib rechecked · <code>MATCH []</code></span></figcaption>
   </figure>
 
   <section class="stats" aria-label="Headline verified metrics">
+    <div class="stat m">
+      <p class="stat-k">PlanBench Blocksworld</p>
+      <b>87.78<small>%</small></b>
+      <span>±0.31% (3s) vs INTACT 59.8%, LeWAM 48.2%, LeWM/SADL 10.0%, V-JEPA 2.1 3.3%</span>
+    </div>
+    <div class="stat m">
+      <p class="stat-k">Anti-Mem Mystery BW</p>
+      <b>86.89<small>%</small></b>
+      <span>Peak 89.33% (+29.8pp vs INTACT, +31.1pp vs LeWAM) @ 13.0ms · 0.16% graft</span>
+    </div>
     <div class="stat c">
       <p class="stat-k">RMSNorm dead-zone</p>
       <b>0.0<small>%</small></b>
-      <span>vs 35%–100% dead-zone in Raw SADL; 2.2×–9.6× pre-norm rank &amp; +23.5pp Logistics k=2</span>
-    </div>
-    <div class="stat m">
-      <p class="stat-k">PlanBench 4-block</p>
-      <b>98.95<small>%</small></b>
-      <span>Held-out Blocksworld (96.1% anti-mem Mystery) vs 0/250 (0.00%) frozen 1.88B LLM</span>
+      <span>vs 35%–100% dead-zone in Raw SADL; 2.2×–9.6× rank &amp; +23.5pp Logistics k=2</span>
     </div>
     <div class="stat c">
-      <p class="stat-k">Speed vs CEM-MPC</p>
-      <b>16.7<small>×</small></b>
-      <span>Peak speedup (11.6×–16.7×) &amp; +5.6pp to +46.2pp solve gain on PlanBench PDDL</span>
-    </div>
-    <div class="stat m">
-      <p class="stat-k">6-pillar unified</p>
-      <b>30 / 30</b>
-      <span>Zero-drift gates PASS at 1.4660% graft; Pre-Cosine 0/576 (0.00%) unreachable FPR</span>
+      <p class="stat-k">Speed vs LeWAM / MPC</p>
+      <b>18.3<small>×</small></b>
+      <span>Faster than LeWAM-Policy (1,720× vs SteerMPC); Pre-Cosine 0/576 (0.00%) FPR</span>
     </div>
   </section>
 </header>
@@ -882,7 +882,36 @@
         <p class="scroll-hint">Swipe horizontally to see all columns →</p>
       </figure>
 
-      <h3 id="s3-4"><span class="sn">3.4</span><span>Public Benchmark 5: Official <code>LongMemEval-150</code> AM-Key <code>G-SADL</code> Transfer</span></h3>
+      <h3 id="s3-arena"><span class="sn">3.4</span><span>Head-to-Head 6-Repository 2026 JEPA Arena on Frozen LLM Latents</span></h3>
+      <p>To benchmark directly against every major 2026 open-source JEPA repository under one controlled protocol, we faithfully adapted each repo's core algorithm from its official GitHub source code onto the <em>exact same</em> frozen 1.88B <code>Lume-2B</code> hidden states, identical <code>350 / 150</code> stratified 4+5-block IPC PDDL splits (<code>test_sha=7548db27d85c939d</code>, <code>0</code> overlap), and identical 3 random seeds (<code>8501, 8502, 8503</code>): <strong><code>V-JEPA 2.1</code></strong> (Meta FAIR; 4-layer independent LayerNorm deep-supervision concat L8/12/16/20 + EMA + CEM), <strong><code>LeWM</code></strong> (Maes &amp; LeCun; SIGReg + 960-rollout CEM), <strong><code>SADL</code></strong> (Sun et al.; vanilla BatchNorm SADL + CEM), <strong><code>LeWAM</code></strong> (Fu et al. / NVIDIA; SIGReg + MoTBlock + 8-step Rectified Flow Matching under Policy, BestOfK K=32, and Adam SteerMPC), and <strong><code>INTACT</code></strong> (Sun et al.; SIGReg + exact 4-slot <code>[z_t, m_t, z_t * m_t, a_{t-1}]</code> IntentActionActor + DirectSolver). Note transparently that these external repositories target pixel/video control; Table 3B evaluates their faithful frozen-LLM latent adaptations.</p>
+      <p>The results expose three structural mechanisms: (1) Euclidean L2-MSE MPC fails on directed combinatorial PDDL—<code>LeWAM</code>'s test-time <code>BestOfK</code> / <code>SteerMPC</code> actually <em>degrades</em> <code>LeWAM-Policy</code> by −12.2pp to −21.3pp while inflating latency to 1.1–24.4s; (2) <code>SIGReg</code> policies exhibit massive seed-to-seed collapse variance (<code>±12.1%–14.0%</code>, e.g., <code>INTACT</code> drops to 40.7% on Seed 8502 when <code>erank=8.74</code>); and (3) pairing zero-parameter <code>G-SADL</code> (<code>0.0%</code> dead-zone, <code>erank=35.9</code>, <code>k4=99.8%</code>) with our bilinear Hadamard <code>Lume-INTACT-v4</code> actor and Bellman <code>IQE</code> Lyapunov verifier (<strong><code>HyperSoul-AI V4</code>, <code>0.1611%</code> graft</strong>) reaches <strong>87.78% ± 0.31%</strong> on Blocksworld (45× tighter variance!) and <strong>86.89% ± 1.91%</strong> (peak 89.33%) on anti-memorization Mystery at <strong>12.8–13.0ms</strong> (pure zero-search direct <code>86.67% / 83.78%</code> at <code>3.7–3.8ms</code>), while negative controls collapse (<code>NC2</code> 1.56% / 2.22%, <code>NC3</code> 2.44% / 0.89%).</p>
+      <figure class="tbl">
+        <figcaption class="tbl-cap"><strong>Table 3B.</strong> Head-to-head 6-repository 2026 JEPA arena on identical frozen 1.88B <code>Lume-2B</code> latents and official <code>PlanBench</code> stratified 4+5-block IPC PDDL splits (150 test × 3 seeds <code>8501–8503</code>, <code>0</code> overlap, <code>MATCH [] checked=96×2 + 53×2</code>).</figcaption>
+        <div class="tbl-scroll" tabindex="0" role="region" aria-label="Table 3B, scrollable">
+          <table>
+            <thead>
+              <tr>
+                <th>Repository / Paper (2026)</th><th>World Model + Planner</th><th class="num">Blocksworld (3s)</th><th class="num">Mystery BW (3s)</th><th class="num">Latency</th><th class="num">erank / DZ</th><th class="num">HyperSoul V4 Gain</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="fail"><td>Frozen <code>Lume-2B</code></td><td>1.88B Autoregressive Text</td><td class="num tag-bad">0.00% (0/150)</td><td class="num tag-bad">0.00% (0/50)</td><td class="num">5.6–9.3s</td><td class="num">—</td><td class="num tag-pass">+87.8 / +86.9pp</td></tr>
+              <tr class="fail"><td><code>V-JEPA 2.1</code> (Meta FAIR)</td><td>L8/12/16/20 LN+EMA + CEM</td><td class="num">3.33 ± 0.00%</td><td class="num">5.11 ± 0.31%</td><td class="num">89–97ms</td><td class="num">Multi-level</td><td class="num tag-pass">+84.5 / +81.8pp</td></tr>
+              <tr class="base"><td><code>LeWM</code> (Maes &amp; LeCun)</td><td><code>SIGReg</code> + 960-Rollout CEM</td><td class="num">10.00 ± 1.89%</td><td class="num">12.00 ± 0.55%</td><td class="num">205–218ms</td><td class="num">10.4 / —</td><td class="num tag-pass">+77.8 / +74.9pp</td></tr>
+              <tr class="fail"><td><code>SADL</code> (Sun et al.)</td><td>Vanilla BN-SADL + CEM</td><td class="num">10.00 ± 1.89%</td><td class="num">12.00 ± 0.55%</td><td class="num">206–218ms</td><td class="num tag-bad">10.4 / 100% dz</td><td class="num tag-pass">+77.8 / +74.9pp</td></tr>
+              <tr class="kill"><td><code>LeWAM-SteerMPC</code> (NVIDIA)</td><td><code>SIGReg</code> + MoT + Adam Steer</td><td class="num">32.22 ± 7.25%</td><td class="num">34.44 ± 3.33%</td><td class="num tag-bad">22.0–24.4s</td><td class="num">10.4 / —</td><td class="num tag-pass">+55.6 / +52.5pp</td></tr>
+              <tr class="kill"><td><code>LeWAM-BestOfK</code> (NVIDIA)</td><td><code>SIGReg</code> + MoT + Flow K=32</td><td class="num">33.78 ± 12.42%</td><td class="num">43.55 ± 7.25%</td><td class="num">1,116–1,119ms</td><td class="num">10.4 / —</td><td class="num tag-pass">+54.0 / +43.3pp</td></tr>
+              <tr class="base"><td><code>LeWAM-Policy</code> (NVIDIA)</td><td><code>SIGReg</code> + MoT + 8-Step Flow</td><td class="num">48.22 ± 12.14%</td><td class="num">55.78 ± 11.55%</td><td class="num">235–239ms</td><td class="num">10.4 / —</td><td class="num tag-pass">+39.6 / +31.1pp</td></tr>
+              <tr class="base"><td><code>INTACT</code> (Sun et al.)</td><td><code>SIGReg</code> + 4-Slot Direct</td><td class="num">59.78 ± 14.04%</td><td class="num">57.11 ± 3.33%</td><td class="num">5.0–5.5ms</td><td class="num">10.4 / —</td><td class="num tag-pass">+28.0 / +29.8pp</td></tr>
+              <tr class="win"><td><code>HyperSoul-AI V3</code> (0.12%)</td><td><code>G-SADL</code> + INTACT-v3 + IQE</td><td class="num">66.44 ± 2.79%</td><td class="num">66.22 ± 2.51%</td><td class="num">16.9–18.8ms</td><td class="num">31.5 / 0.0% dz</td><td class="num">+6.7 / +9.1pp vs #2</td></tr>
+              <tr class="win"><td><strong><code>HyperSoul-AI V4</code> (0.16%)</strong></td><td><strong><code>G-SADL</code> + Hadamard INTACT-v4 + IQE</strong></td><td class="num tag-pass"><strong>87.78 ± 0.31%</strong></td><td class="num tag-pass"><strong>86.89 ± 1.91%</strong></td><td class="num tag-pass"><strong>12.8–13.0ms</strong></td><td class="num tag-pass"><strong>35.9 / 0.0% dz</strong></td><td class="num tag-pass"><strong>#1 Both (45× σ)</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="scroll-hint">Swipe horizontally to see all columns →</p>
+      </figure>
+
+      <h3 id="s3-4"><span class="sn">3.5</span><span>Public Benchmark 5: Official <code>LongMemEval-150</code> AM-Key <code>G-SADL</code> Transfer</span></h3>
       <p>Auditing the Delta-Rule associative memory keys <code>W_k(x)</code> of <code>Lume-2B</code> exposed normalization-masked cone crowding (Layer 8: <code>13.3/256</code> effective dims; Layer 12: <code>17.4/256</code>, <code>66.0%</code> shared-cone energy). Applying zero-parameter AM-Key <code>G-SADL</code> during balanced from-scratch training (<code>v4f s6853</code>) sets a new native <code>S_real</code> answerable record on official <code>LongMemEval-150</code> (Wu et al., ICLR 2025; <code>MATCH [] checked=40</code>): <strong>19.17% (23/120, 4.60× frozen Base 4.17%)</strong>, <strong>+14.6%</strong> mean F1 (<code>0.0738 → 0.0846</code>), <strong>+6.98pp on multi-session</strong> (<code>13.95% → 20.93%</code>, +50% relative), and <strong>+5.13pp on temporal-reasoning</strong> (<code>30.77% → 35.90%</code>), tying overall at <code>21.33%</code> (32/150). Transparently, <code>v4f</code> traded off <code>knowledge-update</code> (<code>24.0% → 8.0%</code>) and 70-episode open-domain exact recall (<code>52.5% → 45.0%</code>), so live production retains <code>v4d</code> while AM-Key multi-objective balancing remains active research.</p>
     </section>
 
@@ -925,7 +954,7 @@
         </div>
       </div>
 
-      <p class="status"><span class="dot" aria-hidden="true"></span><span><b>Preprint status (v2).</b> The updated v2 preprint (with all five official public benchmarks and 6-pillar <code>30/30</code> verification) is ready for arXiv <code>submit/8534597</code>; the arXiv link will be added here upon announcement.</span></p>
+      <p class="status"><span class="dot" aria-hidden="true"></span><span><b>Preprint status (v3).</b> The updated v3 preprint (with the 6-repo 2026 JEPA head-to-head arena, all five official public benchmarks, and 6-pillar <code>30/30</code> verification) is ready for arXiv <code>submit/8534597</code>; the arXiv link will be added here upon announcement.</span></p>
 
       <section class="cta" id="live" aria-label="Try Lume live">
         <img src="../logo.jpg" width="72" height="72" alt="">

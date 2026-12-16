@@ -16,8 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
-<link rel="stylesheet" href="playground.css?v=20261216-presence">
-<script src="playground.js?v=20261216-presence" defer></script>
+<link rel="stylesheet" href="playground.css?v=20261216-v5unified">
+<script src="playground.js?v=20261216-v5unified" defer></script>
 </head>
 <body data-mode="live" data-space="real">
 <a class="skip" href="#stage">Skip to the stage</a>
@@ -54,8 +54,8 @@
   </div>
 
   <div class="banner" id="banner" data-mode="live">
-    <span class="badge" id="bannerBadge">Live · Lume (Lume-2B · Unified Native Graft)</span>
-    <p id="bannerText">Real replies from Lume on a serverless NVIDIA L4 GPU. The first reply after idle wakes in about 25 seconds.</p>
+    <span class="badge" id="bannerBadge">Live · Lume (Lume-2B v5-Unified · Zero-LoRA · Zero-Scaffold)</span>
+    <p id="bannerText">Real replies from Lume on a serverless NVIDIA L4 GPU (0 LoRA · 0 RAG · 0 prompt scaffolds). The first reply after idle wakes in about 25 seconds.</p>
   </div>
 
   <!-- Living Mind-Field: pure geometry, every property driven by live telemetry -->
@@ -107,8 +107,9 @@
         <li><b>Breathing rate</b> follows arousal (<code>va_arousal</code>); <b>colour temperature</b> follows valence (<code>va_valence</code>).</li>
         <li><b>Needle</b> points at the affect angle <code>va_angle_deg</code>; <b>harmonic rings</b> light up with <code>empowerment_nats</code>.</li>
         <li><b>Orbiting sparks</b> speed up with <code>wundt_curiosity</code>; the <b>tilted orbit</b> leans as <code>cos(u_c)</code> drops (world shift).</li>
-        <li><b>Outer shimmer</b> turns amber when <code>causal_guard</code> fires or <code>sycophancy_risk</code> rises.</li>
+        <li><b>Outer shimmer</b> turns amber when native <code>g_honest</code> (0 prompt tokens, 0 Python <code>if</code>) or <code>a_epi</code> engages via 4-layer <code>W_intero</code>.</li>
         <li><b>Core</b> grows with <code>‖S_real‖</code>; the <b>violet haze</b> is <code>‖S_imag‖</code> and evaporates on a New Day.</li>
+        <li><b>Alive in silence</b> runs zero-prompt <code>Lume-v5-DMN</code> (<code>KV = 0</code>, <code>0</code> user/system tokens): Lume natively emits <code>&lt;|im_end|&gt;</code> silence or speaks straight from <code>S_real</code>.</li>
       </ul>
     </details>
   </section>
@@ -159,7 +160,7 @@
   </div>
 
   <div class="planner-panel" id="plannerPanel" hidden>
-    <p class="wm-lead">Live GPU inference on the exact same frozen <code>Lume-2B</code> unified model (<code>G-SADL</code> World Model + <code>Lume-INTACT</code> Planner, <code>0.0755%</code> = <code>1.42M</code> params). Edit any state, goal, or action below — zero canned outputs.</p>
+    <p class="wm-lead">Live GPU inference on the exact same unified <code>Lume-2B v5</code> model (<code>G-SADL</code> World Model + <code>Lume-INTACT</code> Planner, <code>0.0755%</code> = <code>1.42M</code> params). Edit any state, goal, or action below — zero canned outputs.</p>
 
     <div class="wm-starters" role="group" aria-label="Editable starter templates">
       <span class="wm-st-lbl">Starters:</span>
@@ -362,8 +363,16 @@
         <div class="bar gate soft"><i id="b-syc"></i></div>
       </div>
       <div class="metric">
-        <div class="m-head"><span class="m-name">Wundt curiosity</span><span class="m-sym">reducible</span><output class="m-val mono" id="v-cur">—</output></div>
+        <div class="m-head"><span class="m-name">Epistemic curiosity</span><span class="m-sym">a<sub>epi</sub></span><output class="m-val mono" id="v-cur">—</output></div>
         <div class="bar gate"><i id="b-cur"></i></div>
+      </div>
+      <div class="metric">
+        <div class="m-head"><span class="m-name">Aleatoric noise</span><span class="m-sym">σ<sub>aleat</sub></span><output class="m-val mono" id="v-aleat">—</output></div>
+        <div class="bar gate soft"><i id="b-aleat"></i></div>
+      </div>
+      <div class="metric">
+        <div class="m-head"><span class="m-name">Affective charge</span><span class="m-sym">−ΔF</span><output class="m-val mono" id="v-ac">—</output></div>
+        <div class="bar gate"><i id="b-ac"></i></div>
       </div>
       <p class="m-sub mono" id="s-cog"></p>
     </div>
