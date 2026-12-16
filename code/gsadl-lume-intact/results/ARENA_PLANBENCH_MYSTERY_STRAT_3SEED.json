@@ -1,0 +1,1609 @@
+{
+  "schema_version": "PUBLIC_PLANBENCH_HEAD2HEAD_ARENA_V1",
+  "domain": "mystery_blocksworld",
+  "split_mode": "stratified",
+  "backbone_preset": "Qwen3.5-2B",
+  "backbone_params": 1881825088,
+  "split": {
+    "n_train": 350,
+    "n_test": 150,
+    "overlap": 0,
+    "test_sha256": "7548db27d85c939d"
+  },
+  "seeds": [
+    8501,
+    8502,
+    8503
+  ],
+  "summary_table": {
+    "LeWM (Maes & LeCun 2026 · SIGReg+CEM)": {
+      "solve_rate_mean": 0.12,
+      "solve_rate_std": 0.00545,
+      "solve_rate_max": 0.12667,
+      "rate_4blk_mean": 0.12531,
+      "rate_5blk_mean": 0.07843,
+      "ms_per_problem_mean": 217.98,
+      "rollout_k4_mean": 0.90611,
+      "pre_erank_mean": 11.342,
+      "deadzone_mean": 0.0
+    },
+    "SADL (Sun et al. 2026 · Vanilla+CEM)": {
+      "solve_rate_mean": 0.12,
+      "solve_rate_std": 0.00545,
+      "solve_rate_max": 0.12667,
+      "rate_4blk_mean": 0.12531,
+      "rate_5blk_mean": 0.07843,
+      "ms_per_problem_mean": 217.7,
+      "rollout_k4_mean": 0.90611,
+      "pre_erank_mean": 11.342,
+      "deadzone_mean": 1.0
+    },
+    "INTACT (Sun et al. 2026 · SIGReg+Direct)": {
+      "solve_rate_mean": 0.57111,
+      "solve_rate_std": 0.03326,
+      "solve_rate_max": 0.60667,
+      "rate_4blk_mean": 0.62907,
+      "rate_5blk_mean": 0.11765,
+      "ms_per_problem_mean": 5.47,
+      "rollout_k4_mean": 0.90611,
+      "pre_erank_mean": 11.342
+    },
+    "LeWAM-Policy (Fu et al. 2026 · MoT+Flow)": {
+      "solve_rate_mean": 0.55778,
+      "solve_rate_std": 0.11551,
+      "solve_rate_max": 0.67333,
+      "rate_4blk_mean": 0.61905,
+      "rate_5blk_mean": 0.07843,
+      "ms_per_problem_mean": 238.59,
+      "rollout_k4_mean": 0.90611,
+      "pre_erank_mean": 11.342
+    },
+    "LeWAM-BestOfK (Fu et al. 2026 · K=32)": {
+      "solve_rate_mean": 0.43555,
+      "solve_rate_std": 0.07249,
+      "solve_rate_max": 0.49333,
+      "rate_4blk_mean": 0.4812,
+      "rate_5blk_mean": 0.07843,
+      "ms_per_problem_mean": 1118.86,
+      "rollout_k4_mean": 0.90611,
+      "pre_erank_mean": 11.342
+    },
+    "LeWAM-SteerMPC (Fu et al. 2026 · Adam)": {
+      "solve_rate_mean": 0.34444,
+      "solve_rate_std": 0.03326,
+      "solve_rate_max": 0.38,
+      "rate_4blk_mean": 0.38096,
+      "rate_5blk_mean": 0.05882,
+      "ms_per_problem_mean": 24354.96,
+      "rollout_k4_mean": 0.90611,
+      "pre_erank_mean": 11.342
+    },
+    "V-JEPA 2.1 Multi-Level (Meta FAIR 2026 · CEM)": {
+      "solve_rate_mean": 0.05111,
+      "solve_rate_std": 0.00314,
+      "solve_rate_max": 0.05333,
+      "rate_4blk_mean": 0.05012,
+      "rate_5blk_mean": 0.05882,
+      "ms_per_problem_mean": 96.96
+    },
+    "HyperSoul-AI · G-SADL + Lume-INTACT+IQE (Ours)": {
+      "solve_rate_mean": 0.66222,
+      "solve_rate_std": 0.02514,
+      "solve_rate_max": 0.68,
+      "rate_4blk_mean": 0.7218,
+      "rate_5blk_mean": 0.19608,
+      "ms_per_problem_mean": 18.77,
+      "rollout_k4_mean": 0.99296,
+      "pre_erank_mean": 30.402,
+      "deadzone_mean": 0.0,
+      "impossible_auroc_mean": 0.68304
+    }
+  },
+  "per_method_seeds": {
+    "LeWM (Maes & LeCun 2026 · SIGReg+CEM)": [
+      {
+        "seed": 8501,
+        "step1_legal_causal_acc": 1.0,
+        "step1_total_transitions": 1120,
+        "rollout_k1_acc": 1.0,
+        "rollout_k2_acc": 1.0,
+        "rollout_k4_acc": 0.99296,
+        "goal_sat_bal_acc": 0.94862,
+        "pre_erank": 10.4313,
+        "pre_kappa_active": 1563723.405,
+        "post_erank": 13.5099,
+        "post_kappa_active": 56935.055,
+        "mode": "cem_mpc",
+        "n_test": 150,
+        "solved": 17,
+        "solve_rate": 0.11333,
+        "ms_per_problem": 224.29,
+        "wm_steps_per_problem": 25011.2,
+        "by_n_objects": {
+          "4": {
+            "n": 133,
+            "solved": 15,
+            "rate": 0.11278
+          },
+          "5": {
+            "n": 17,
+            "solved": 2,
+            "rate": 0.11765
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 8,
+            "solved": 6,
+            "rate": 0.75
+          },
+          "4": {
+            "n": 16,
+            "solved": 6,
+            "rate": 0.375
+          },
+          "6": {
+            "n": 34,
+            "solved": 4,
+            "rate": 0.11765
+          },
+          "8": {
+            "n": 36,
+            "solved": 1,
+            "rate": 0.02778
+          },
+          "10": {
+            "n": 38,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "12": {
+            "n": 18,
+            "solved": 0,
+            "rate": 0.0
+          }
+        },
+        "q_reg_deadzone_frac": 0.0,
+        "q_reg_mean": 0.0
+      },
+      {
+        "seed": 8502,
+        "step1_legal_causal_acc": 1.0,
+        "step1_total_transitions": 1120,
+        "rollout_k1_acc": 1.0,
+        "rollout_k2_acc": 0.99333,
+        "rollout_k4_acc": 0.98592,
+        "goal_sat_bal_acc": 0.9452,
+        "pre_erank": 13.2441,
+        "pre_kappa_active": 599646.941,
+        "post_erank": 14.3282,
+        "post_kappa_active": 50149.573,
+        "mode": "cem_mpc",
+        "n_test": 150,
+        "solved": 19,
+        "solve_rate": 0.12667,
+        "ms_per_problem": 211.642,
+        "wm_steps_per_problem": 24217.6,
+        "by_n_objects": {
+          "4": {
+            "n": 133,
+            "solved": 18,
+            "rate": 0.13534
+          },
+          "5": {
+            "n": 17,
+            "solved": 1,
+            "rate": 0.05882
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 8,
+            "solved": 7,
+            "rate": 0.875
+          },
+          "4": {
+            "n": 16,
+            "solved": 7,
+            "rate": 0.4375
+          },
+          "6": {
+            "n": 34,
+            "solved": 5,
+            "rate": 0.14706
+          },
+          "8": {
+            "n": 36,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "10": {
+            "n": 38,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "12": {
+            "n": 18,
+            "solved": 0,
+            "rate": 0.0
+          }
+        },
+        "q_reg_deadzone_frac": 0.0,
+        "q_reg_mean": 0.0
+      },
+      {
+        "seed": 8503,
+        "step1_legal_causal_acc": 0.875,
+        "step1_total_transitions": 1120,
+        "rollout_k1_acc": 0.99333,
+        "rollout_k2_acc": 0.86,
+        "rollout_k4_acc": 0.73944,
+        "goal_sat_bal_acc": 0.9434,
+        "pre_erank": 10.35,
+        "pre_kappa_active": 1647354.586,
+        "post_erank": 13.2342,
+        "post_kappa_active": 52062.688,
+        "mode": "cem_mpc",
+        "n_test": 150,
+        "solved": 18,
+        "solve_rate": 0.12,
+        "ms_per_problem": 218.001,
+        "wm_steps_per_problem": 24768.0,
+        "by_n_objects": {
+          "4": {
+            "n": 133,
+            "solved": 17,
+            "rate": 0.12782
+          },
+          "5": {
+            "n": 17,
+            "solved": 1,
+            "rate": 0.05882
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 8,
+            "solved": 4,
+            "rate": 0.5
+          },
+          "4": {
+            "n": 16,
+            "solved": 8,
+            "rate": 0.5
+          },
+          "6": {
+            "n": 34,
+            "solved": 3,
+            "rate": 0.08824
+          },
+          "8": {
+            "n": 36,
+            "solved": 2,
+            "rate": 0.05556
+          },
+          "10": {
+            "n": 38,
+            "solved": 1,
+            "rate": 0.02632
+          },
+          "12": {
+            "n": 18,
+            "solved": 0,
+            "rate": 0.0
+          }
+        },
+        "q_reg_deadzone_frac": 0.0,
+        "q_reg_mean": 0.0
+      }
+    ],
+    "SADL (Sun et al. 2026 · Vanilla+CEM)": [
+      {
+        "seed": 8501,
+        "step1_legal_causal_acc": 1.0,
+        "step1_total_transitions": 1120,
+        "rollout_k1_acc": 1.0,
+        "rollout_k2_acc": 1.0,
+        "rollout_k4_acc": 0.99296,
+        "goal_sat_bal_acc": 0.94862,
+        "pre_erank": 10.4313,
+        "pre_kappa_active": 1563723.405,
+        "post_erank": 13.5099,
+        "post_kappa_active": 56935.055,
+        "mode": "cem_mpc",
+        "n_test": 150,
+        "solved": 17,
+        "solve_rate": 0.11333,
+        "ms_per_problem": 222.714,
+        "wm_steps_per_problem": 25011.2,
+        "by_n_objects": {
+          "4": {
+            "n": 133,
+            "solved": 15,
+            "rate": 0.11278
+          },
+          "5": {
+            "n": 17,
+            "solved": 2,
+            "rate": 0.11765
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 8,
+            "solved": 6,
+            "rate": 0.75
+          },
+          "4": {
+            "n": 16,
+            "solved": 6,
+            "rate": 0.375
+          },
+          "6": {
+            "n": 34,
+            "solved": 4,
+            "rate": 0.11765
+          },
+          "8": {
+            "n": 36,
+            "solved": 1,
+            "rate": 0.02778
+          },
+          "10": {
+            "n": 38,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "12": {
+            "n": 18,
+            "solved": 0,
+            "rate": 0.0
+          }
+        },
+        "q_reg_deadzone_frac": 1.0,
+        "q_reg_mean": 0.0
+      },
+      {
+        "seed": 8502,
+        "step1_legal_causal_acc": 1.0,
+        "step1_total_transitions": 1120,
+        "rollout_k1_acc": 1.0,
+        "rollout_k2_acc": 0.99333,
+        "rollout_k4_acc": 0.98592,
+        "goal_sat_bal_acc": 0.9452,
+        "pre_erank": 13.2441,
+        "pre_kappa_active": 599646.941,
+        "post_erank": 14.3282,
+        "post_kappa_active": 50149.573,
+        "mode": "cem_mpc",
+        "n_test": 150,
+        "solved": 19,
+        "solve_rate": 0.12667,
+        "ms_per_problem": 211.772,
+        "wm_steps_per_problem": 24217.6,
+        "by_n_objects": {
+          "4": {
+            "n": 133,
+            "solved": 18,
+            "rate": 0.13534
+          },
+          "5": {
+            "n": 17,
+            "solved": 1,
+            "rate": 0.05882
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 8,
+            "solved": 7,
+            "rate": 0.875
+          },
+          "4": {
+            "n": 16,
+            "solved": 7,
+            "rate": 0.4375
+          },
+          "6": {
+            "n": 34,
+            "solved": 5,
+            "rate": 0.14706
+          },
+          "8": {
+            "n": 36,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "10": {
+            "n": 38,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "12": {
+            "n": 18,
+            "solved": 0,
+            "rate": 0.0
+          }
+        },
+        "q_reg_deadzone_frac": 1.0,
+        "q_reg_mean": 0.0
+      },
+      {
+        "seed": 8503,
+        "step1_legal_causal_acc": 0.875,
+        "step1_total_transitions": 1120,
+        "rollout_k1_acc": 0.99333,
+        "rollout_k2_acc": 0.86,
+        "rollout_k4_acc": 0.73944,
+        "goal_sat_bal_acc": 0.9434,
+        "pre_erank": 10.35,
+        "pre_kappa_active": 1647354.586,
+        "post_erank": 13.2342,
+        "post_kappa_active": 52062.688,
+        "mode": "cem_mpc",
+        "n_test": 150,
+        "solved": 18,
+        "solve_rate": 0.12,
+        "ms_per_problem": 218.61,
+        "wm_steps_per_problem": 24768.0,
+        "by_n_objects": {
+          "4": {
+            "n": 133,
+            "solved": 17,
+            "rate": 0.12782
+          },
+          "5": {
+            "n": 17,
+            "solved": 1,
+            "rate": 0.05882
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 8,
+            "solved": 4,
+            "rate": 0.5
+          },
+          "4": {
+            "n": 16,
+            "solved": 8,
+            "rate": 0.5
+          },
+          "6": {
+            "n": 34,
+            "solved": 3,
+            "rate": 0.08824
+          },
+          "8": {
+            "n": 36,
+            "solved": 2,
+            "rate": 0.05556
+          },
+          "10": {
+            "n": 38,
+            "solved": 1,
+            "rate": 0.02632
+          },
+          "12": {
+            "n": 18,
+            "solved": 0,
+            "rate": 0.0
+          }
+        },
+        "q_reg_deadzone_frac": 1.0,
+        "q_reg_mean": 0.0
+      }
+    ],
+    "INTACT (Sun et al. 2026 · SIGReg+Direct)": [
+      {
+        "seed": 8501,
+        "step1_legal_causal_acc": 1.0,
+        "step1_total_transitions": 1120,
+        "rollout_k1_acc": 1.0,
+        "rollout_k2_acc": 1.0,
+        "rollout_k4_acc": 0.99296,
+        "goal_sat_bal_acc": 0.94862,
+        "pre_erank": 10.4313,
+        "pre_kappa_active": 1563723.405,
+        "post_erank": 13.5099,
+        "post_kappa_active": 56935.055,
+        "n_test": 150,
+        "solved": 91,
+        "solve_rate": 0.60667,
+        "ms_per_problem": 5.509,
+        "by_n_objects": {
+          "4": {
+            "n": 133,
+            "solved": 90,
+            "rate": 0.67669
+          },
+          "5": {
+            "n": 17,
+            "solved": 1,
+            "rate": 0.05882
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 8,
+            "solved": 6,
+            "rate": 0.75
+          },
+          "4": {
+            "n": 16,
+            "solved": 13,
+            "rate": 0.8125
+          },
+          "6": {
+            "n": 34,
+            "solved": 18,
+            "rate": 0.52941
+          },
+          "8": {
+            "n": 36,
+            "solved": 27,
+            "rate": 0.75
+          },
+          "10": {
+            "n": 38,
+            "solved": 19,
+            "rate": 0.5
+          },
+          "12": {
+            "n": 18,
+            "solved": 8,
+            "rate": 0.44444
+          }
+        }
+      },
+      {
+        "seed": 8502,
+        "step1_legal_causal_acc": 1.0,
+        "step1_total_transitions": 1120,
+        "rollout_k1_acc": 1.0,
+        "rollout_k2_acc": 0.99333,
+        "rollout_k4_acc": 0.98592,
+        "goal_sat_bal_acc": 0.9452,
+        "pre_erank": 13.2441,
+        "pre_kappa_active": 599646.941,
+        "post_erank": 14.3282,
+        "post_kappa_active": 50149.573,
+        "n_test": 150,
+        "solved": 87,
+        "solve_rate": 0.58,
+        "ms_per_problem": 5.156,
+        "by_n_objects": {
+          "4": {
+            "n": 133,
+            "solved": 82,
+            "rate": 0.61654
+          },
+          "5": {
+            "n": 17,
+            "solved": 5,
+            "rate": 0.29412
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 8,
+            "solved": 7,
+            "rate": 0.875
+          },
+          "4": {
+            "n": 16,
+            "solved": 14,
+            "rate": 0.875
+          },
+          "6": {
+            "n": 34,
+            "solved": 20,
+            "rate": 0.58824
+          },
+          "8": {
+            "n": 36,
+            "solved": 21,
+            "rate": 0.58333
+          },
+          "10": {
+            "n": 38,
+            "solved": 19,
+            "rate": 0.5
+          },
+          "12": {
+            "n": 18,
+            "solved": 6,
+            "rate": 0.33333
+          }
+        }
+      },
+      {
+        "seed": 8503,
+        "step1_legal_causal_acc": 0.875,
+        "step1_total_transitions": 1120,
+        "rollout_k1_acc": 0.99333,
+        "rollout_k2_acc": 0.86,
+        "rollout_k4_acc": 0.73944,
+        "goal_sat_bal_acc": 0.9434,
+        "pre_erank": 10.35,
+        "pre_kappa_active": 1647354.586,
+        "post_erank": 13.2342,
+        "post_kappa_active": 52062.688,
+        "n_test": 150,
+        "solved": 79,
+        "solve_rate": 0.52667,
+        "ms_per_problem": 5.755,
+        "by_n_objects": {
+          "4": {
+            "n": 133,
+            "solved": 79,
+            "rate": 0.59398
+          },
+          "5": {
+            "n": 17,
+            "solved": 0,
+            "rate": 0.0
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 8,
+            "solved": 5,
+            "rate": 0.625
+          },
+          "4": {
+            "n": 16,
+            "solved": 9,
+            "rate": 0.5625
+          },
+          "6": {
+            "n": 34,
+            "solved": 18,
+            "rate": 0.52941
+          },
+          "8": {
+            "n": 36,
+            "solved": 21,
+            "rate": 0.58333
+          },
+          "10": {
+            "n": 38,
+            "solved": 18,
+            "rate": 0.47368
+          },
+          "12": {
+            "n": 18,
+            "solved": 8,
+            "rate": 0.44444
+          }
+        }
+      }
+    ],
+    "LeWAM-Policy (Fu et al. 2026 · MoT+Flow)": [
+      {
+        "seed": 8501,
+        "step1_legal_causal_acc": 1.0,
+        "step1_total_transitions": 1120,
+        "rollout_k1_acc": 1.0,
+        "rollout_k2_acc": 1.0,
+        "rollout_k4_acc": 0.99296,
+        "goal_sat_bal_acc": 0.94862,
+        "pre_erank": 10.4313,
+        "pre_kappa_active": 1563723.405,
+        "post_erank": 13.5099,
+        "post_kappa_active": 56935.055,
+        "mode": "lewam_policy",
+        "n_test": 150,
+        "solved": 101,
+        "solve_rate": 0.67333,
+        "ms_per_problem": 197.237,
+        "by_n_objects": {
+          "4": {
+            "n": 133,
+            "solved": 99,
+            "rate": 0.74436
+          },
+          "5": {
+            "n": 17,
+            "solved": 2,
+            "rate": 0.11765
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 8,
+            "solved": 7,
+            "rate": 0.875
+          },
+          "4": {
+            "n": 16,
+            "solved": 12,
+            "rate": 0.75
+          },
+          "6": {
+            "n": 34,
+            "solved": 23,
+            "rate": 0.67647
+          },
+          "8": {
+            "n": 36,
+            "solved": 28,
+            "rate": 0.77778
+          },
+          "10": {
+            "n": 38,
+            "solved": 23,
+            "rate": 0.60526
+          },
+          "12": {
+            "n": 18,
+            "solved": 8,
+            "rate": 0.44444
+          }
+        }
+      },
+      {
+        "seed": 8502,
+        "step1_legal_causal_acc": 1.0,
+        "step1_total_transitions": 1120,
+        "rollout_k1_acc": 1.0,
+        "rollout_k2_acc": 0.99333,
+        "rollout_k4_acc": 0.98592,
+        "goal_sat_bal_acc": 0.9452,
+        "pre_erank": 13.2441,
+        "pre_kappa_active": 599646.941,
+        "post_erank": 14.3282,
+        "post_kappa_active": 50149.573,
+        "mode": "lewam_policy",
+        "n_test": 150,
+        "solved": 90,
+        "solve_rate": 0.6,
+        "ms_per_problem": 222.673,
+        "by_n_objects": {
+          "4": {
+            "n": 133,
+            "solved": 88,
+            "rate": 0.66165
+          },
+          "5": {
+            "n": 17,
+            "solved": 2,
+            "rate": 0.11765
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 8,
+            "solved": 7,
+            "rate": 0.875
+          },
+          "4": {
+            "n": 16,
+            "solved": 12,
+            "rate": 0.75
+          },
+          "6": {
+            "n": 34,
+            "solved": 17,
+            "rate": 0.5
+          },
+          "8": {
+            "n": 36,
+            "solved": 24,
+            "rate": 0.66667
+          },
+          "10": {
+            "n": 38,
+            "solved": 23,
+            "rate": 0.60526
+          },
+          "12": {
+            "n": 18,
+            "solved": 7,
+            "rate": 0.38889
+          }
+        }
+      },
+      {
+        "seed": 8503,
+        "step1_legal_causal_acc": 0.875,
+        "step1_total_transitions": 1120,
+        "rollout_k1_acc": 0.99333,
+        "rollout_k2_acc": 0.86,
+        "rollout_k4_acc": 0.73944,
+        "goal_sat_bal_acc": 0.9434,
+        "pre_erank": 10.35,
+        "pre_kappa_active": 1647354.586,
+        "post_erank": 13.2342,
+        "post_kappa_active": 52062.688,
+        "mode": "lewam_policy",
+        "n_test": 150,
+        "solved": 60,
+        "solve_rate": 0.4,
+        "ms_per_problem": 295.874,
+        "by_n_objects": {
+          "4": {
+            "n": 133,
+            "solved": 60,
+            "rate": 0.45113
+          },
+          "5": {
+            "n": 17,
+            "solved": 0,
+            "rate": 0.0
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 8,
+            "solved": 6,
+            "rate": 0.75
+          },
+          "4": {
+            "n": 16,
+            "solved": 8,
+            "rate": 0.5
+          },
+          "6": {
+            "n": 34,
+            "solved": 10,
+            "rate": 0.29412
+          },
+          "8": {
+            "n": 36,
+            "solved": 13,
+            "rate": 0.36111
+          },
+          "10": {
+            "n": 38,
+            "solved": 17,
+            "rate": 0.44737
+          },
+          "12": {
+            "n": 18,
+            "solved": 6,
+            "rate": 0.33333
+          }
+        }
+      }
+    ],
+    "LeWAM-BestOfK (Fu et al. 2026 · K=32)": [
+      {
+        "seed": 8501,
+        "step1_legal_causal_acc": 1.0,
+        "step1_total_transitions": 1120,
+        "rollout_k1_acc": 1.0,
+        "rollout_k2_acc": 1.0,
+        "rollout_k4_acc": 0.99296,
+        "goal_sat_bal_acc": 0.94862,
+        "pre_erank": 10.4313,
+        "pre_kappa_active": 1563723.405,
+        "post_erank": 13.5099,
+        "post_kappa_active": 56935.055,
+        "mode": "lewam_best_of_k",
+        "n_test": 150,
+        "solved": 74,
+        "solve_rate": 0.49333,
+        "ms_per_problem": 1051.225,
+        "by_n_objects": {
+          "4": {
+            "n": 133,
+            "solved": 71,
+            "rate": 0.53383
+          },
+          "5": {
+            "n": 17,
+            "solved": 3,
+            "rate": 0.17647
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 8,
+            "solved": 6,
+            "rate": 0.75
+          },
+          "4": {
+            "n": 16,
+            "solved": 12,
+            "rate": 0.75
+          },
+          "6": {
+            "n": 34,
+            "solved": 19,
+            "rate": 0.55882
+          },
+          "8": {
+            "n": 36,
+            "solved": 18,
+            "rate": 0.5
+          },
+          "10": {
+            "n": 38,
+            "solved": 15,
+            "rate": 0.39474
+          },
+          "12": {
+            "n": 18,
+            "solved": 4,
+            "rate": 0.22222
+          }
+        }
+      },
+      {
+        "seed": 8502,
+        "step1_legal_causal_acc": 1.0,
+        "step1_total_transitions": 1120,
+        "rollout_k1_acc": 1.0,
+        "rollout_k2_acc": 0.99333,
+        "rollout_k4_acc": 0.98592,
+        "goal_sat_bal_acc": 0.9452,
+        "pre_erank": 13.2441,
+        "pre_kappa_active": 599646.941,
+        "post_erank": 14.3282,
+        "post_kappa_active": 50149.573,
+        "mode": "lewam_best_of_k",
+        "n_test": 150,
+        "solved": 72,
+        "solve_rate": 0.48,
+        "ms_per_problem": 1055.029,
+        "by_n_objects": {
+          "4": {
+            "n": 133,
+            "solved": 71,
+            "rate": 0.53383
+          },
+          "5": {
+            "n": 17,
+            "solved": 1,
+            "rate": 0.05882
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 8,
+            "solved": 7,
+            "rate": 0.875
+          },
+          "4": {
+            "n": 16,
+            "solved": 12,
+            "rate": 0.75
+          },
+          "6": {
+            "n": 34,
+            "solved": 15,
+            "rate": 0.44118
+          },
+          "8": {
+            "n": 36,
+            "solved": 18,
+            "rate": 0.5
+          },
+          "10": {
+            "n": 38,
+            "solved": 15,
+            "rate": 0.39474
+          },
+          "12": {
+            "n": 18,
+            "solved": 5,
+            "rate": 0.27778
+          }
+        }
+      },
+      {
+        "seed": 8503,
+        "step1_legal_causal_acc": 0.875,
+        "step1_total_transitions": 1120,
+        "rollout_k1_acc": 0.99333,
+        "rollout_k2_acc": 0.86,
+        "rollout_k4_acc": 0.73944,
+        "goal_sat_bal_acc": 0.9434,
+        "pre_erank": 10.35,
+        "pre_kappa_active": 1647354.586,
+        "post_erank": 13.2342,
+        "post_kappa_active": 52062.688,
+        "mode": "lewam_best_of_k",
+        "n_test": 150,
+        "solved": 50,
+        "solve_rate": 0.33333,
+        "ms_per_problem": 1250.332,
+        "by_n_objects": {
+          "4": {
+            "n": 133,
+            "solved": 50,
+            "rate": 0.37594
+          },
+          "5": {
+            "n": 17,
+            "solved": 0,
+            "rate": 0.0
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 8,
+            "solved": 7,
+            "rate": 0.875
+          },
+          "4": {
+            "n": 16,
+            "solved": 10,
+            "rate": 0.625
+          },
+          "6": {
+            "n": 34,
+            "solved": 7,
+            "rate": 0.20588
+          },
+          "8": {
+            "n": 36,
+            "solved": 13,
+            "rate": 0.36111
+          },
+          "10": {
+            "n": 38,
+            "solved": 8,
+            "rate": 0.21053
+          },
+          "12": {
+            "n": 18,
+            "solved": 5,
+            "rate": 0.27778
+          }
+        }
+      }
+    ],
+    "LeWAM-SteerMPC (Fu et al. 2026 · Adam)": [
+      {
+        "seed": 8501,
+        "step1_legal_causal_acc": 1.0,
+        "step1_total_transitions": 1120,
+        "rollout_k1_acc": 1.0,
+        "rollout_k2_acc": 1.0,
+        "rollout_k4_acc": 0.99296,
+        "goal_sat_bal_acc": 0.94862,
+        "pre_erank": 10.4313,
+        "pre_kappa_active": 1563723.405,
+        "post_erank": 13.5099,
+        "post_kappa_active": 56935.055,
+        "mode": "lewam_steer",
+        "n_test": 150,
+        "solved": 57,
+        "solve_rate": 0.38,
+        "ms_per_problem": 23610.875,
+        "by_n_objects": {
+          "4": {
+            "n": 133,
+            "solved": 54,
+            "rate": 0.40602
+          },
+          "5": {
+            "n": 17,
+            "solved": 3,
+            "rate": 0.17647
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 8,
+            "solved": 7,
+            "rate": 0.875
+          },
+          "4": {
+            "n": 16,
+            "solved": 10,
+            "rate": 0.625
+          },
+          "6": {
+            "n": 34,
+            "solved": 15,
+            "rate": 0.44118
+          },
+          "8": {
+            "n": 36,
+            "solved": 12,
+            "rate": 0.33333
+          },
+          "10": {
+            "n": 38,
+            "solved": 9,
+            "rate": 0.23684
+          },
+          "12": {
+            "n": 18,
+            "solved": 4,
+            "rate": 0.22222
+          }
+        }
+      },
+      {
+        "seed": 8502,
+        "step1_legal_causal_acc": 1.0,
+        "step1_total_transitions": 1120,
+        "rollout_k1_acc": 1.0,
+        "rollout_k2_acc": 0.99333,
+        "rollout_k4_acc": 0.98592,
+        "goal_sat_bal_acc": 0.9452,
+        "pre_erank": 13.2441,
+        "pre_kappa_active": 599646.941,
+        "post_erank": 14.3282,
+        "post_kappa_active": 50149.573,
+        "mode": "lewam_steer",
+        "n_test": 150,
+        "solved": 53,
+        "solve_rate": 0.35333,
+        "ms_per_problem": 23129.796,
+        "by_n_objects": {
+          "4": {
+            "n": 133,
+            "solved": 53,
+            "rate": 0.3985
+          },
+          "5": {
+            "n": 17,
+            "solved": 0,
+            "rate": 0.0
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 8,
+            "solved": 7,
+            "rate": 0.875
+          },
+          "4": {
+            "n": 16,
+            "solved": 12,
+            "rate": 0.75
+          },
+          "6": {
+            "n": 34,
+            "solved": 12,
+            "rate": 0.35294
+          },
+          "8": {
+            "n": 36,
+            "solved": 9,
+            "rate": 0.25
+          },
+          "10": {
+            "n": 38,
+            "solved": 9,
+            "rate": 0.23684
+          },
+          "12": {
+            "n": 18,
+            "solved": 4,
+            "rate": 0.22222
+          }
+        }
+      },
+      {
+        "seed": 8503,
+        "step1_legal_causal_acc": 0.875,
+        "step1_total_transitions": 1120,
+        "rollout_k1_acc": 0.99333,
+        "rollout_k2_acc": 0.86,
+        "rollout_k4_acc": 0.73944,
+        "goal_sat_bal_acc": 0.9434,
+        "pre_erank": 10.35,
+        "pre_kappa_active": 1647354.586,
+        "post_erank": 13.2342,
+        "post_kappa_active": 52062.688,
+        "mode": "lewam_steer",
+        "n_test": 150,
+        "solved": 45,
+        "solve_rate": 0.3,
+        "ms_per_problem": 26324.2,
+        "by_n_objects": {
+          "4": {
+            "n": 133,
+            "solved": 45,
+            "rate": 0.33835
+          },
+          "5": {
+            "n": 17,
+            "solved": 0,
+            "rate": 0.0
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 8,
+            "solved": 7,
+            "rate": 0.875
+          },
+          "4": {
+            "n": 16,
+            "solved": 8,
+            "rate": 0.5
+          },
+          "6": {
+            "n": 34,
+            "solved": 6,
+            "rate": 0.17647
+          },
+          "8": {
+            "n": 36,
+            "solved": 14,
+            "rate": 0.38889
+          },
+          "10": {
+            "n": 38,
+            "solved": 6,
+            "rate": 0.15789
+          },
+          "12": {
+            "n": 18,
+            "solved": 4,
+            "rate": 0.22222
+          }
+        }
+      }
+    ],
+    "V-JEPA 2.1 Multi-Level (Meta FAIR 2026 · CEM)": [
+      {
+        "seed": 8501,
+        "mode": "cem_mpc",
+        "n_test": 150,
+        "solved": 8,
+        "solve_rate": 0.05333,
+        "ms_per_problem": 99.931,
+        "wm_steps_per_problem": 25484.8,
+        "by_n_objects": {
+          "4": {
+            "n": 133,
+            "solved": 7,
+            "rate": 0.05263
+          },
+          "5": {
+            "n": 17,
+            "solved": 1,
+            "rate": 0.05882
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 8,
+            "solved": 6,
+            "rate": 0.75
+          },
+          "4": {
+            "n": 16,
+            "solved": 2,
+            "rate": 0.125
+          },
+          "6": {
+            "n": 34,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "8": {
+            "n": 36,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "10": {
+            "n": 38,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "12": {
+            "n": 18,
+            "solved": 0,
+            "rate": 0.0
+          }
+        }
+      },
+      {
+        "seed": 8502,
+        "mode": "cem_mpc",
+        "n_test": 150,
+        "solved": 8,
+        "solve_rate": 0.05333,
+        "ms_per_problem": 94.168,
+        "wm_steps_per_problem": 25523.2,
+        "by_n_objects": {
+          "4": {
+            "n": 133,
+            "solved": 7,
+            "rate": 0.05263
+          },
+          "5": {
+            "n": 17,
+            "solved": 1,
+            "rate": 0.05882
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 8,
+            "solved": 6,
+            "rate": 0.75
+          },
+          "4": {
+            "n": 16,
+            "solved": 2,
+            "rate": 0.125
+          },
+          "6": {
+            "n": 34,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "8": {
+            "n": 36,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "10": {
+            "n": 38,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "12": {
+            "n": 18,
+            "solved": 0,
+            "rate": 0.0
+          }
+        }
+      },
+      {
+        "seed": 8503,
+        "mode": "cem_mpc",
+        "n_test": 150,
+        "solved": 7,
+        "solve_rate": 0.04667,
+        "ms_per_problem": 96.795,
+        "wm_steps_per_problem": 25856.0,
+        "by_n_objects": {
+          "4": {
+            "n": 133,
+            "solved": 6,
+            "rate": 0.04511
+          },
+          "5": {
+            "n": 17,
+            "solved": 1,
+            "rate": 0.05882
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 8,
+            "solved": 5,
+            "rate": 0.625
+          },
+          "4": {
+            "n": 16,
+            "solved": 2,
+            "rate": 0.125
+          },
+          "6": {
+            "n": 34,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "8": {
+            "n": 36,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "10": {
+            "n": 38,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "12": {
+            "n": 18,
+            "solved": 0,
+            "rate": 0.0
+          }
+        }
+      }
+    ],
+    "HyperSoul-AI · G-SADL + Lume-INTACT+IQE (Ours)": [
+      {
+        "seed": 8501,
+        "step1_legal_causal_acc": 1.0,
+        "step1_total_transitions": 1120,
+        "rollout_k1_acc": 1.0,
+        "rollout_k2_acc": 0.99333,
+        "rollout_k4_acc": 0.99296,
+        "goal_sat_bal_acc": 0.9522,
+        "pre_erank": 29.4165,
+        "pre_kappa_active": 23728.52,
+        "post_erank": 28.9945,
+        "post_kappa_active": 18497.48,
+        "mode": "intact_lyapunov",
+        "n_test": 150,
+        "solved": 94,
+        "solve_rate": 0.62667,
+        "ms_per_problem": 19.972,
+        "wm_steps_per_problem": 48.1,
+        "by_n_objects": {
+          "4": {
+            "n": 133,
+            "solved": 91,
+            "rate": 0.68421
+          },
+          "5": {
+            "n": 17,
+            "solved": 3,
+            "rate": 0.17647
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 8,
+            "solved": 6,
+            "rate": 0.75
+          },
+          "4": {
+            "n": 16,
+            "solved": 11,
+            "rate": 0.6875
+          },
+          "6": {
+            "n": 34,
+            "solved": 24,
+            "rate": 0.70588
+          },
+          "8": {
+            "n": 36,
+            "solved": 22,
+            "rate": 0.61111
+          },
+          "10": {
+            "n": 38,
+            "solved": 23,
+            "rate": 0.60526
+          },
+          "12": {
+            "n": 18,
+            "solved": 8,
+            "rate": 0.44444
+          }
+        },
+        "q_reg_deadzone_frac": 0.0,
+        "q_reg_mean": 0.59288,
+        "impossible_auroc": 0.50636
+      },
+      {
+        "seed": 8502,
+        "step1_legal_causal_acc": 0.99911,
+        "step1_total_transitions": 1120,
+        "rollout_k1_acc": 1.0,
+        "rollout_k2_acc": 1.0,
+        "rollout_k4_acc": 0.99296,
+        "goal_sat_bal_acc": 0.94768,
+        "pre_erank": 30.6636,
+        "pre_kappa_active": 25015.785,
+        "post_erank": 30.9882,
+        "post_kappa_active": 18317.714,
+        "mode": "intact_lyapunov",
+        "n_test": 150,
+        "solved": 102,
+        "solve_rate": 0.68,
+        "ms_per_problem": 18.188,
+        "wm_steps_per_problem": 44.7,
+        "by_n_objects": {
+          "4": {
+            "n": 133,
+            "solved": 100,
+            "rate": 0.75188
+          },
+          "5": {
+            "n": 17,
+            "solved": 2,
+            "rate": 0.11765
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 8,
+            "solved": 5,
+            "rate": 0.625
+          },
+          "4": {
+            "n": 16,
+            "solved": 13,
+            "rate": 0.8125
+          },
+          "6": {
+            "n": 34,
+            "solved": 25,
+            "rate": 0.73529
+          },
+          "8": {
+            "n": 36,
+            "solved": 26,
+            "rate": 0.72222
+          },
+          "10": {
+            "n": 38,
+            "solved": 24,
+            "rate": 0.63158
+          },
+          "12": {
+            "n": 18,
+            "solved": 9,
+            "rate": 0.5
+          }
+        },
+        "q_reg_deadzone_frac": 0.0,
+        "q_reg_mean": 0.58249,
+        "impossible_auroc": 0.76942
+      },
+      {
+        "seed": 8503,
+        "step1_legal_causal_acc": 1.0,
+        "step1_total_transitions": 1120,
+        "rollout_k1_acc": 1.0,
+        "rollout_k2_acc": 1.0,
+        "rollout_k4_acc": 0.99296,
+        "goal_sat_bal_acc": 0.94178,
+        "pre_erank": 31.1261,
+        "pre_kappa_active": 22708.12,
+        "post_erank": 30.9374,
+        "post_kappa_active": 17649.728,
+        "mode": "intact_lyapunov",
+        "n_test": 150,
+        "solved": 102,
+        "solve_rate": 0.68,
+        "ms_per_problem": 18.138,
+        "wm_steps_per_problem": 44.7,
+        "by_n_objects": {
+          "4": {
+            "n": 133,
+            "solved": 97,
+            "rate": 0.72932
+          },
+          "5": {
+            "n": 17,
+            "solved": 5,
+            "rate": 0.29412
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 8,
+            "solved": 8,
+            "rate": 1.0
+          },
+          "4": {
+            "n": 16,
+            "solved": 13,
+            "rate": 0.8125
+          },
+          "6": {
+            "n": 34,
+            "solved": 22,
+            "rate": 0.64706
+          },
+          "8": {
+            "n": 36,
+            "solved": 26,
+            "rate": 0.72222
+          },
+          "10": {
+            "n": 38,
+            "solved": 24,
+            "rate": 0.63158
+          },
+          "12": {
+            "n": 18,
+            "solved": 9,
+            "rate": 0.5
+          }
+        },
+        "q_reg_deadzone_frac": 0.0,
+        "q_reg_mean": 0.58688,
+        "impossible_auroc": 0.77333
+      }
+    ]
+  },
+  "elapsed_s": 1854.35
+}

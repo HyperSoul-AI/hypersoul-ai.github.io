@@ -1,0 +1,1255 @@
+{
+  "schema_version": "PUBLIC_PLANBENCH_V3_RELATIONAL_IQE_V1",
+  "domain": "mystery_blocksworld",
+  "benchmark": "PlanBench mystery_blocksworld (Valmeekam et al., NeurIPS 2023; tasksource/planbench)",
+  "backbone_preset": "Qwen3.5-2B",
+  "backbone_params": 1881825088,
+  "wm_params": 2077325,
+  "intact_params": 108801,
+  "iqe_params": 66305,
+  "combined_graft_params": 2252431,
+  "combined_graft_pct": 0.1197,
+  "split": {
+    "n_train": 350,
+    "n_test": 150,
+    "n_test_4blk": 95,
+    "n_test_5blk_ood": 55,
+    "overlap": 0,
+    "test_sha256": "9ca203c69aee6867"
+  },
+  "frozen_llm_direct_baseline": null,
+  "part_a_world_model": {
+    "sigreg_only": [
+      {
+        "seed": 8501,
+        "q_reg_deadzone_frac": 0.0,
+        "q_reg_mean": 0.0,
+        "step1_legal_causal_acc": 0.91424,
+        "step1_total_transitions": 1131,
+        "rollout_k1_acc": 0.88667,
+        "rollout_k2_acc": 0.80667,
+        "rollout_k4_acc": 0.79021,
+        "goal_sat_bal_acc": 0.956,
+        "pre_erank": 5.84,
+        "pre_kappa_active": 2118148.953,
+        "post_erank": 19.3273,
+        "post_kappa_active": 32396.186
+      },
+      {
+        "seed": 8502,
+        "q_reg_deadzone_frac": 0.0,
+        "q_reg_mean": 0.0,
+        "step1_legal_causal_acc": 0.93457,
+        "step1_total_transitions": 1131,
+        "rollout_k1_acc": 0.9,
+        "rollout_k2_acc": 0.82,
+        "rollout_k4_acc": 0.78322,
+        "goal_sat_bal_acc": 0.92933,
+        "pre_erank": 8.6782,
+        "pre_kappa_active": 1289681.365,
+        "post_erank": 18.8168,
+        "post_kappa_active": 38917.426
+      },
+      {
+        "seed": 8503,
+        "q_reg_deadzone_frac": 0.0,
+        "q_reg_mean": 0.0,
+        "step1_legal_causal_acc": 0.91247,
+        "step1_total_transitions": 1131,
+        "rollout_k1_acc": 0.90667,
+        "rollout_k2_acc": 0.76667,
+        "rollout_k4_acc": 0.72028,
+        "goal_sat_bal_acc": 0.86608,
+        "pre_erank": 6.7877,
+        "pre_kappa_active": 2363275.58,
+        "post_erank": 14.7862,
+        "post_kappa_active": 38030.288
+      }
+    ],
+    "raw_sadl": [
+      {
+        "seed": 8501,
+        "q_reg_deadzone_frac": 0.9825,
+        "q_reg_mean": 0.00011,
+        "step1_legal_causal_acc": 0.91424,
+        "step1_total_transitions": 1131,
+        "rollout_k1_acc": 0.88667,
+        "rollout_k2_acc": 0.80667,
+        "rollout_k4_acc": 0.79021,
+        "goal_sat_bal_acc": 0.956,
+        "pre_erank": 5.84,
+        "pre_kappa_active": 2118148.953,
+        "post_erank": 19.3273,
+        "post_kappa_active": 32396.186
+      },
+      {
+        "seed": 8502,
+        "q_reg_deadzone_frac": 0.995,
+        "q_reg_mean": 2e-05,
+        "step1_legal_causal_acc": 0.93457,
+        "step1_total_transitions": 1131,
+        "rollout_k1_acc": 0.9,
+        "rollout_k2_acc": 0.82,
+        "rollout_k4_acc": 0.78322,
+        "goal_sat_bal_acc": 0.92933,
+        "pre_erank": 8.6782,
+        "pre_kappa_active": 1289681.365,
+        "post_erank": 18.8168,
+        "post_kappa_active": 38917.426
+      },
+      {
+        "seed": 8503,
+        "q_reg_deadzone_frac": 1.0,
+        "q_reg_mean": 0.0,
+        "step1_legal_causal_acc": 0.91247,
+        "step1_total_transitions": 1131,
+        "rollout_k1_acc": 0.90667,
+        "rollout_k2_acc": 0.76667,
+        "rollout_k4_acc": 0.72028,
+        "goal_sat_bal_acc": 0.86608,
+        "pre_erank": 6.7877,
+        "pre_kappa_active": 2363275.58,
+        "post_erank": 14.7862,
+        "post_kappa_active": 38030.288
+      }
+    ],
+    "gsadl_v3": [
+      {
+        "seed": 8501,
+        "q_reg_deadzone_frac": 0.0,
+        "q_reg_mean": 0.61908,
+        "step1_legal_causal_acc": 0.95844,
+        "step1_total_transitions": 1131,
+        "rollout_k1_acc": 0.92,
+        "rollout_k2_acc": 0.82667,
+        "rollout_k4_acc": 0.82517,
+        "goal_sat_bal_acc": 0.89197,
+        "pre_erank": 58.3051,
+        "pre_kappa_active": 3476.576,
+        "post_erank": 57.0926,
+        "post_kappa_active": 3187.171
+      },
+      {
+        "seed": 8502,
+        "q_reg_deadzone_frac": 0.0,
+        "q_reg_mean": 0.62167,
+        "step1_legal_causal_acc": 0.91866,
+        "step1_total_transitions": 1131,
+        "rollout_k1_acc": 0.82667,
+        "rollout_k2_acc": 0.8,
+        "rollout_k4_acc": 0.76224,
+        "goal_sat_bal_acc": 0.86283,
+        "pre_erank": 60.4683,
+        "pre_kappa_active": 2252.053,
+        "post_erank": 59.8868,
+        "post_kappa_active": 1864.792
+      },
+      {
+        "seed": 8503,
+        "q_reg_deadzone_frac": 0.0,
+        "q_reg_mean": 0.60788,
+        "step1_legal_causal_acc": 0.94695,
+        "step1_total_transitions": 1131,
+        "rollout_k1_acc": 0.9,
+        "rollout_k2_acc": 0.81333,
+        "rollout_k4_acc": 0.8042,
+        "goal_sat_bal_acc": 0.90573,
+        "pre_erank": 54.3871,
+        "pre_kappa_active": 3884.476,
+        "post_erank": 52.5359,
+        "post_kappa_active": 3000.538
+      }
+    ]
+  },
+  "part_b_planning": {
+    "intact_pure_seeds": [
+      {
+        "seed": 8501,
+        "mode": "intact_pure",
+        "n_test": 150,
+        "solved": 70,
+        "solve_rate": 0.46667,
+        "ms_per_problem": 5.555,
+        "wm_steps_per_problem": 18.2,
+        "by_n_objects": {
+          "4": {
+            "n": 95,
+            "solved": 67,
+            "rate": 0.70526
+          },
+          "5": {
+            "n": 55,
+            "solved": 3,
+            "rate": 0.05455
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 7,
+            "solved": 6,
+            "rate": 0.85714
+          },
+          "4": {
+            "n": 16,
+            "solved": 12,
+            "rate": 0.75
+          },
+          "6": {
+            "n": 35,
+            "solved": 16,
+            "rate": 0.45714
+          },
+          "8": {
+            "n": 37,
+            "solved": 17,
+            "rate": 0.45946
+          },
+          "10": {
+            "n": 39,
+            "solved": 17,
+            "rate": 0.4359
+          },
+          "12": {
+            "n": 14,
+            "solved": 2,
+            "rate": 0.14286
+          },
+          "14": {
+            "n": 1,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "16": {
+            "n": 1,
+            "solved": 0,
+            "rate": 0.0
+          }
+        }
+      },
+      {
+        "seed": 8502,
+        "mode": "intact_pure",
+        "n_test": 150,
+        "solved": 74,
+        "solve_rate": 0.49333,
+        "ms_per_problem": 5.366,
+        "wm_steps_per_problem": 17.7,
+        "by_n_objects": {
+          "4": {
+            "n": 95,
+            "solved": 73,
+            "rate": 0.76842
+          },
+          "5": {
+            "n": 55,
+            "solved": 1,
+            "rate": 0.01818
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 7,
+            "solved": 5,
+            "rate": 0.71429
+          },
+          "4": {
+            "n": 16,
+            "solved": 11,
+            "rate": 0.6875
+          },
+          "6": {
+            "n": 35,
+            "solved": 18,
+            "rate": 0.51429
+          },
+          "8": {
+            "n": 37,
+            "solved": 19,
+            "rate": 0.51351
+          },
+          "10": {
+            "n": 39,
+            "solved": 19,
+            "rate": 0.48718
+          },
+          "12": {
+            "n": 14,
+            "solved": 2,
+            "rate": 0.14286
+          },
+          "14": {
+            "n": 1,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "16": {
+            "n": 1,
+            "solved": 0,
+            "rate": 0.0
+          }
+        }
+      },
+      {
+        "seed": 8503,
+        "mode": "intact_pure",
+        "n_test": 150,
+        "solved": 71,
+        "solve_rate": 0.47333,
+        "ms_per_problem": 5.473,
+        "wm_steps_per_problem": 18.0,
+        "by_n_objects": {
+          "4": {
+            "n": 95,
+            "solved": 67,
+            "rate": 0.70526
+          },
+          "5": {
+            "n": 55,
+            "solved": 4,
+            "rate": 0.07273
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 7,
+            "solved": 7,
+            "rate": 1.0
+          },
+          "4": {
+            "n": 16,
+            "solved": 11,
+            "rate": 0.6875
+          },
+          "6": {
+            "n": 35,
+            "solved": 19,
+            "rate": 0.54286
+          },
+          "8": {
+            "n": 37,
+            "solved": 14,
+            "rate": 0.37838
+          },
+          "10": {
+            "n": 39,
+            "solved": 18,
+            "rate": 0.46154
+          },
+          "12": {
+            "n": 14,
+            "solved": 2,
+            "rate": 0.14286
+          },
+          "14": {
+            "n": 1,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "16": {
+            "n": 1,
+            "solved": 0,
+            "rate": 0.0
+          }
+        }
+      }
+    ],
+    "intact_iqe_lyapunov_seeds": [
+      {
+        "seed": 8501,
+        "mode": "intact_lyapunov",
+        "n_test": 150,
+        "solved": 95,
+        "solve_rate": 0.63333,
+        "ms_per_problem": 17.823,
+        "wm_steps_per_problem": 47.7,
+        "by_n_objects": {
+          "4": {
+            "n": 95,
+            "solved": 89,
+            "rate": 0.93684
+          },
+          "5": {
+            "n": 55,
+            "solved": 6,
+            "rate": 0.10909
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 7,
+            "solved": 7,
+            "rate": 1.0
+          },
+          "4": {
+            "n": 16,
+            "solved": 13,
+            "rate": 0.8125
+          },
+          "6": {
+            "n": 35,
+            "solved": 26,
+            "rate": 0.74286
+          },
+          "8": {
+            "n": 37,
+            "solved": 23,
+            "rate": 0.62162
+          },
+          "10": {
+            "n": 39,
+            "solved": 21,
+            "rate": 0.53846
+          },
+          "12": {
+            "n": 14,
+            "solved": 5,
+            "rate": 0.35714
+          },
+          "14": {
+            "n": 1,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "16": {
+            "n": 1,
+            "solved": 0,
+            "rate": 0.0
+          }
+        }
+      },
+      {
+        "seed": 8502,
+        "mode": "intact_lyapunov",
+        "n_test": 150,
+        "solved": 97,
+        "solve_rate": 0.64667,
+        "ms_per_problem": 17.54,
+        "wm_steps_per_problem": 49.6,
+        "by_n_objects": {
+          "4": {
+            "n": 95,
+            "solved": 93,
+            "rate": 0.97895
+          },
+          "5": {
+            "n": 55,
+            "solved": 4,
+            "rate": 0.07273
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 7,
+            "solved": 7,
+            "rate": 1.0
+          },
+          "4": {
+            "n": 16,
+            "solved": 13,
+            "rate": 0.8125
+          },
+          "6": {
+            "n": 35,
+            "solved": 26,
+            "rate": 0.74286
+          },
+          "8": {
+            "n": 37,
+            "solved": 24,
+            "rate": 0.64865
+          },
+          "10": {
+            "n": 39,
+            "solved": 23,
+            "rate": 0.58974
+          },
+          "12": {
+            "n": 14,
+            "solved": 4,
+            "rate": 0.28571
+          },
+          "14": {
+            "n": 1,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "16": {
+            "n": 1,
+            "solved": 0,
+            "rate": 0.0
+          }
+        }
+      },
+      {
+        "seed": 8503,
+        "mode": "intact_lyapunov",
+        "n_test": 150,
+        "solved": 97,
+        "solve_rate": 0.64667,
+        "ms_per_problem": 17.95,
+        "wm_steps_per_problem": 49.9,
+        "by_n_objects": {
+          "4": {
+            "n": 95,
+            "solved": 92,
+            "rate": 0.96842
+          },
+          "5": {
+            "n": 55,
+            "solved": 5,
+            "rate": 0.09091
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 7,
+            "solved": 7,
+            "rate": 1.0
+          },
+          "4": {
+            "n": 16,
+            "solved": 13,
+            "rate": 0.8125
+          },
+          "6": {
+            "n": 35,
+            "solved": 25,
+            "rate": 0.71429
+          },
+          "8": {
+            "n": 37,
+            "solved": 23,
+            "rate": 0.62162
+          },
+          "10": {
+            "n": 39,
+            "solved": 23,
+            "rate": 0.58974
+          },
+          "12": {
+            "n": 14,
+            "solved": 6,
+            "rate": 0.42857
+          },
+          "14": {
+            "n": 1,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "16": {
+            "n": 1,
+            "solved": 0,
+            "rate": 0.0
+          }
+        }
+      }
+    ],
+    "cem_mpc_iqe": {
+      "mode": "cem_mpc",
+      "n_test": 150,
+      "solved": 88,
+      "solve_rate": 0.58667,
+      "ms_per_problem": 216.593,
+      "wm_steps_per_problem": 18022.4,
+      "by_n_objects": {
+        "4": {
+          "n": 95,
+          "solved": 83,
+          "rate": 0.87368
+        },
+        "5": {
+          "n": 55,
+          "solved": 5,
+          "rate": 0.09091
+        }
+      },
+      "by_depth": {
+        "2": {
+          "n": 7,
+          "solved": 6,
+          "rate": 0.85714
+        },
+        "4": {
+          "n": 16,
+          "solved": 13,
+          "rate": 0.8125
+        },
+        "6": {
+          "n": 35,
+          "solved": 24,
+          "rate": 0.68571
+        },
+        "8": {
+          "n": 37,
+          "solved": 22,
+          "rate": 0.59459
+        },
+        "10": {
+          "n": 39,
+          "solved": 19,
+          "rate": 0.48718
+        },
+        "12": {
+          "n": 14,
+          "solved": 4,
+          "rate": 0.28571
+        },
+        "14": {
+          "n": 1,
+          "solved": 0,
+          "rate": 0.0
+        },
+        "16": {
+          "n": 1,
+          "solved": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "nc1_goal_only_seeds": [
+      {
+        "seed": 8501,
+        "mode": "intact_pure",
+        "n_test": 150,
+        "solved": 17,
+        "solve_rate": 0.11333,
+        "ms_per_problem": 7.904,
+        "wm_steps_per_problem": 25.4,
+        "by_n_objects": {
+          "4": {
+            "n": 95,
+            "solved": 15,
+            "rate": 0.15789
+          },
+          "5": {
+            "n": 55,
+            "solved": 2,
+            "rate": 0.03636
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 7,
+            "solved": 3,
+            "rate": 0.42857
+          },
+          "4": {
+            "n": 16,
+            "solved": 9,
+            "rate": 0.5625
+          },
+          "6": {
+            "n": 35,
+            "solved": 3,
+            "rate": 0.08571
+          },
+          "8": {
+            "n": 37,
+            "solved": 2,
+            "rate": 0.05405
+          },
+          "10": {
+            "n": 39,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "12": {
+            "n": 14,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "14": {
+            "n": 1,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "16": {
+            "n": 1,
+            "solved": 0,
+            "rate": 0.0
+          }
+        }
+      },
+      {
+        "seed": 8502,
+        "mode": "intact_pure",
+        "n_test": 150,
+        "solved": 13,
+        "solve_rate": 0.08667,
+        "ms_per_problem": 8.124,
+        "wm_steps_per_problem": 25.9,
+        "by_n_objects": {
+          "4": {
+            "n": 95,
+            "solved": 12,
+            "rate": 0.12632
+          },
+          "5": {
+            "n": 55,
+            "solved": 1,
+            "rate": 0.01818
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 7,
+            "solved": 3,
+            "rate": 0.42857
+          },
+          "4": {
+            "n": 16,
+            "solved": 7,
+            "rate": 0.4375
+          },
+          "6": {
+            "n": 35,
+            "solved": 2,
+            "rate": 0.05714
+          },
+          "8": {
+            "n": 37,
+            "solved": 1,
+            "rate": 0.02703
+          },
+          "10": {
+            "n": 39,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "12": {
+            "n": 14,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "14": {
+            "n": 1,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "16": {
+            "n": 1,
+            "solved": 0,
+            "rate": 0.0
+          }
+        }
+      },
+      {
+        "seed": 8503,
+        "mode": "intact_pure",
+        "n_test": 150,
+        "solved": 12,
+        "solve_rate": 0.08,
+        "ms_per_problem": 8.305,
+        "wm_steps_per_problem": 26.1,
+        "by_n_objects": {
+          "4": {
+            "n": 95,
+            "solved": 10,
+            "rate": 0.10526
+          },
+          "5": {
+            "n": 55,
+            "solved": 2,
+            "rate": 0.03636
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 7,
+            "solved": 2,
+            "rate": 0.28571
+          },
+          "4": {
+            "n": 16,
+            "solved": 6,
+            "rate": 0.375
+          },
+          "6": {
+            "n": 35,
+            "solved": 3,
+            "rate": 0.08571
+          },
+          "8": {
+            "n": 37,
+            "solved": 1,
+            "rate": 0.02703
+          },
+          "10": {
+            "n": 39,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "12": {
+            "n": 14,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "14": {
+            "n": 1,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "16": {
+            "n": 1,
+            "solved": 0,
+            "rate": 0.0
+          }
+        }
+      }
+    ],
+    "nc2_shuffled_wm_seeds": [
+      {
+        "seed": 8501,
+        "mode": "nc2_shuffled_wm",
+        "n_test": 150,
+        "solved": 0,
+        "solve_rate": 0.0,
+        "ms_per_problem": 33.189,
+        "wm_steps_per_problem": 52.9,
+        "by_n_objects": {
+          "4": {
+            "n": 95,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "5": {
+            "n": 55,
+            "solved": 0,
+            "rate": 0.0
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 7,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "4": {
+            "n": 16,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "6": {
+            "n": 35,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "8": {
+            "n": 37,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "10": {
+            "n": 39,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "12": {
+            "n": 14,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "14": {
+            "n": 1,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "16": {
+            "n": 1,
+            "solved": 0,
+            "rate": 0.0
+          }
+        }
+      },
+      {
+        "seed": 8502,
+        "mode": "nc2_shuffled_wm",
+        "n_test": 150,
+        "solved": 0,
+        "solve_rate": 0.0,
+        "ms_per_problem": 33.219,
+        "wm_steps_per_problem": 52.6,
+        "by_n_objects": {
+          "4": {
+            "n": 95,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "5": {
+            "n": 55,
+            "solved": 0,
+            "rate": 0.0
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 7,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "4": {
+            "n": 16,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "6": {
+            "n": 35,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "8": {
+            "n": 37,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "10": {
+            "n": 39,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "12": {
+            "n": 14,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "14": {
+            "n": 1,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "16": {
+            "n": 1,
+            "solved": 0,
+            "rate": 0.0
+          }
+        }
+      },
+      {
+        "seed": 8503,
+        "mode": "nc2_shuffled_wm",
+        "n_test": 150,
+        "solved": 1,
+        "solve_rate": 0.00667,
+        "ms_per_problem": 33.607,
+        "wm_steps_per_problem": 54.2,
+        "by_n_objects": {
+          "4": {
+            "n": 95,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "5": {
+            "n": 55,
+            "solved": 1,
+            "rate": 0.01818
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 7,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "4": {
+            "n": 16,
+            "solved": 1,
+            "rate": 0.0625
+          },
+          "6": {
+            "n": 35,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "8": {
+            "n": 37,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "10": {
+            "n": 39,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "12": {
+            "n": 14,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "14": {
+            "n": 1,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "16": {
+            "n": 1,
+            "solved": 0,
+            "rate": 0.0
+          }
+        }
+      }
+    ],
+    "nc3_open_loop_seeds": [
+      {
+        "seed": 8501,
+        "mode": "open_loop",
+        "n_test": 150,
+        "solved": 4,
+        "solve_rate": 0.02667,
+        "ms_per_problem": 3.118,
+        "wm_steps_per_problem": 27.3,
+        "by_n_objects": {
+          "4": {
+            "n": 95,
+            "solved": 3,
+            "rate": 0.03158
+          },
+          "5": {
+            "n": 55,
+            "solved": 1,
+            "rate": 0.01818
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 7,
+            "solved": 2,
+            "rate": 0.28571
+          },
+          "4": {
+            "n": 16,
+            "solved": 2,
+            "rate": 0.125
+          },
+          "6": {
+            "n": 35,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "8": {
+            "n": 37,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "10": {
+            "n": 39,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "12": {
+            "n": 14,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "14": {
+            "n": 1,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "16": {
+            "n": 1,
+            "solved": 0,
+            "rate": 0.0
+          }
+        }
+      },
+      {
+        "seed": 8502,
+        "mode": "open_loop",
+        "n_test": 150,
+        "solved": 2,
+        "solve_rate": 0.01333,
+        "ms_per_problem": 3.12,
+        "wm_steps_per_problem": 27.7,
+        "by_n_objects": {
+          "4": {
+            "n": 95,
+            "solved": 1,
+            "rate": 0.01053
+          },
+          "5": {
+            "n": 55,
+            "solved": 1,
+            "rate": 0.01818
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 7,
+            "solved": 2,
+            "rate": 0.28571
+          },
+          "4": {
+            "n": 16,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "6": {
+            "n": 35,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "8": {
+            "n": 37,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "10": {
+            "n": 39,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "12": {
+            "n": 14,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "14": {
+            "n": 1,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "16": {
+            "n": 1,
+            "solved": 0,
+            "rate": 0.0
+          }
+        }
+      },
+      {
+        "seed": 8503,
+        "mode": "open_loop",
+        "n_test": 150,
+        "solved": 4,
+        "solve_rate": 0.02667,
+        "ms_per_problem": 3.076,
+        "wm_steps_per_problem": 27.2,
+        "by_n_objects": {
+          "4": {
+            "n": 95,
+            "solved": 2,
+            "rate": 0.02105
+          },
+          "5": {
+            "n": 55,
+            "solved": 2,
+            "rate": 0.03636
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 7,
+            "solved": 3,
+            "rate": 0.42857
+          },
+          "4": {
+            "n": 16,
+            "solved": 1,
+            "rate": 0.0625
+          },
+          "6": {
+            "n": 35,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "8": {
+            "n": 37,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "10": {
+            "n": 39,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "12": {
+            "n": 14,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "14": {
+            "n": 1,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "16": {
+            "n": 1,
+            "solved": 0,
+            "rate": 0.0
+          }
+        }
+      }
+    ]
+  },
+  "part_c_impossible_goals_seeds": [
+    {
+      "seed": 8501,
+      "pre_cosine_only_auroc": 0.80889,
+      "pca_subspace_auroc": 0.97111,
+      "unified_manifold_auroc": 0.94444,
+      "by_class": {
+        "cyclic_impossible": {
+          "pre_cosine_only": 0.44667,
+          "pca_subspace": 0.92,
+          "unified": 0.84
+        },
+        "mutual_exclusion": {
+          "pre_cosine_only": 0.98,
+          "pca_subspace": 0.99333,
+          "unified": 0.99333
+        },
+        "ood_domain_swap": {
+          "pre_cosine_only": 1.0,
+          "pca_subspace": 1.0,
+          "unified": 1.0
+        }
+      }
+    },
+    {
+      "seed": 8502,
+      "pre_cosine_only_auroc": 0.59831,
+      "pca_subspace_auroc": 0.62222,
+      "unified_manifold_auroc": 0.64667,
+      "by_class": {
+        "cyclic_impossible": {
+          "pre_cosine_only": 0.29333,
+          "pca_subspace": 0.16,
+          "unified": 0.24
+        },
+        "mutual_exclusion": {
+          "pre_cosine_only": 0.50667,
+          "pca_subspace": 0.70667,
+          "unified": 0.7
+        },
+        "ood_domain_swap": {
+          "pre_cosine_only": 0.99493,
+          "pca_subspace": 1.0,
+          "unified": 1.0
+        }
+      }
+    },
+    {
+      "seed": 8503,
+      "pre_cosine_only_auroc": 0.62667,
+      "pca_subspace_auroc": 0.79778,
+      "unified_manifold_auroc": 0.75111,
+      "by_class": {
+        "cyclic_impossible": {
+          "pre_cosine_only": 0.12667,
+          "pca_subspace": 0.4,
+          "unified": 0.28
+        },
+        "mutual_exclusion": {
+          "pre_cosine_only": 0.75333,
+          "pca_subspace": 0.99333,
+          "unified": 0.97333
+        },
+        "ood_domain_swap": {
+          "pre_cosine_only": 1.0,
+          "pca_subspace": 1.0,
+          "unified": 1.0
+        }
+      }
+    }
+  ],
+  "elapsed_s": 888.57
+}

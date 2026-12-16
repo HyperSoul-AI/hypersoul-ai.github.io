@@ -1,0 +1,782 @@
+{
+  "schema_version": "PUBLIC_PLANBENCH_V4_HADAMARD_IQE_V1",
+  "domain": "blocksworld",
+  "split_mode": "stratified",
+  "backbone_preset": "Qwen3.5-2B",
+  "backbone_params": 1881825088,
+  "split": {
+    "n_train": 350,
+    "n_test": 150,
+    "overlap": 0,
+    "test_sha256": "7548db27d85c939d"
+  },
+  "seeds": [
+    8501,
+    8502,
+    8503
+  ],
+  "summary": {
+    "solve_rate_mean": 0.87778,
+    "solve_rate_std": 0.00314,
+    "solve_rate_max": 0.88,
+    "pure_solve_rate_mean": 0.86667,
+    "rate_4blk_mean": 0.96742,
+    "rate_5blk_mean": 0.17647,
+    "ms_per_problem_mean": 12.82,
+    "rollout_k4_mean": 0.99765,
+    "pre_erank_mean": 35.882,
+    "deadzone_mean": 0.0,
+    "nc2_mean": 0.01555,
+    "nc3_mean": 0.02444,
+    "imp_auroc_mean": 0.74948,
+    "total_graft_params": 3032334,
+    "total_graft_pct": 0.1611
+  },
+  "per_seed": [
+    {
+      "seed": 8501,
+      "wm_params": 2077325,
+      "actor_params": 888704,
+      "iqe_params": 66305,
+      "total_graft_params": 3032334,
+      "total_graft_pct": 0.1611,
+      "wm": {
+        "step1_legal_causal_acc": 1.0,
+        "step1_total_transitions": 1120,
+        "rollout_k1_acc": 0.99333,
+        "rollout_k2_acc": 1.0,
+        "rollout_k4_acc": 1.0,
+        "goal_sat_bal_acc": 0.95615,
+        "pre_erank": 36.2548,
+        "pre_kappa_active": 17030.47,
+        "post_erank": 34.9543,
+        "post_kappa_active": 15337.543,
+        "q_reg_deadzone_frac": 0.0,
+        "q_reg_mean": 0.62405
+      },
+      "pure": {
+        "mode": "intact_v4_pure",
+        "n_test": 150,
+        "solved": 131,
+        "solve_rate": 0.87333,
+        "ms_per_problem": 3.77,
+        "by_n_objects": {
+          "4": {
+            "n": 133,
+            "solved": 128,
+            "rate": 0.96241
+          },
+          "5": {
+            "n": 17,
+            "solved": 3,
+            "rate": 0.17647
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 8,
+            "solved": 8,
+            "rate": 1.0
+          },
+          "4": {
+            "n": 16,
+            "solved": 15,
+            "rate": 0.9375
+          },
+          "6": {
+            "n": 34,
+            "solved": 30,
+            "rate": 0.88235
+          },
+          "8": {
+            "n": 36,
+            "solved": 32,
+            "rate": 0.88889
+          },
+          "10": {
+            "n": 38,
+            "solved": 32,
+            "rate": 0.84211
+          },
+          "12": {
+            "n": 18,
+            "solved": 14,
+            "rate": 0.77778
+          }
+        }
+      },
+      "lyapunov": {
+        "mode": "intact_v4_lyapunov",
+        "n_test": 150,
+        "solved": 132,
+        "solve_rate": 0.88,
+        "ms_per_problem": 13.18,
+        "by_n_objects": {
+          "4": {
+            "n": 133,
+            "solved": 128,
+            "rate": 0.96241
+          },
+          "5": {
+            "n": 17,
+            "solved": 4,
+            "rate": 0.23529
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 8,
+            "solved": 7,
+            "rate": 0.875
+          },
+          "4": {
+            "n": 16,
+            "solved": 15,
+            "rate": 0.9375
+          },
+          "6": {
+            "n": 34,
+            "solved": 30,
+            "rate": 0.88235
+          },
+          "8": {
+            "n": 36,
+            "solved": 34,
+            "rate": 0.94444
+          },
+          "10": {
+            "n": 38,
+            "solved": 32,
+            "rate": 0.84211
+          },
+          "12": {
+            "n": 18,
+            "solved": 14,
+            "rate": 0.77778
+          }
+        }
+      },
+      "nc2_shuffled_wm": {
+        "mode": "nc2_shuffled_wm",
+        "n_test": 150,
+        "solved": 2,
+        "solve_rate": 0.01333,
+        "ms_per_problem": 32.371,
+        "by_n_objects": {
+          "4": {
+            "n": 133,
+            "solved": 2,
+            "rate": 0.01504
+          },
+          "5": {
+            "n": 17,
+            "solved": 0,
+            "rate": 0.0
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 8,
+            "solved": 2,
+            "rate": 0.25
+          },
+          "4": {
+            "n": 16,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "6": {
+            "n": 34,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "8": {
+            "n": 36,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "10": {
+            "n": 38,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "12": {
+            "n": 18,
+            "solved": 0,
+            "rate": 0.0
+          }
+        }
+      },
+      "nc3_open_loop": {
+        "mode": "nc3_open_loop",
+        "n_test": 150,
+        "solved": 2,
+        "solve_rate": 0.01333,
+        "ms_per_problem": 3.102,
+        "by_n_objects": {
+          "4": {
+            "n": 133,
+            "solved": 1,
+            "rate": 0.00752
+          },
+          "5": {
+            "n": 17,
+            "solved": 1,
+            "rate": 0.05882
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 8,
+            "solved": 1,
+            "rate": 0.125
+          },
+          "4": {
+            "n": 16,
+            "solved": 1,
+            "rate": 0.0625
+          },
+          "6": {
+            "n": 34,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "8": {
+            "n": 36,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "10": {
+            "n": 38,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "12": {
+            "n": 18,
+            "solved": 0,
+            "rate": 0.0
+          }
+        }
+      },
+      "impossible": {
+        "pre_cosine_only_auroc": 0.84524,
+        "pca_subspace_auroc": 0.65493,
+        "unified_manifold_auroc": 0.70787,
+        "by_class": {
+          "cyclic_impossible": {
+            "pre_cosine_only": 0.80667,
+            "pca_subspace": 0.82667,
+            "unified": 0.84667
+          },
+          "mutual_exclusion": {
+            "pre_cosine_only": 0.74,
+            "pca_subspace": 0.14,
+            "unified": 0.28
+          },
+          "ood_domain_swap": {
+            "pre_cosine_only": 0.98907,
+            "pca_subspace": 0.99813,
+            "unified": 0.99693
+          }
+        }
+      }
+    },
+    {
+      "seed": 8502,
+      "wm_params": 2077325,
+      "actor_params": 888704,
+      "iqe_params": 66305,
+      "total_graft_params": 3032334,
+      "total_graft_pct": 0.1611,
+      "wm": {
+        "step1_legal_causal_acc": 1.0,
+        "step1_total_transitions": 1120,
+        "rollout_k1_acc": 1.0,
+        "rollout_k2_acc": 1.0,
+        "rollout_k4_acc": 1.0,
+        "goal_sat_bal_acc": 0.95905,
+        "pre_erank": 34.9348,
+        "pre_kappa_active": 18592.216,
+        "post_erank": 34.1038,
+        "post_kappa_active": 14885.91,
+        "q_reg_deadzone_frac": 0.0,
+        "q_reg_mean": 0.61914
+      },
+      "pure": {
+        "mode": "intact_v4_pure",
+        "n_test": 150,
+        "solved": 126,
+        "solve_rate": 0.84,
+        "ms_per_problem": 3.746,
+        "by_n_objects": {
+          "4": {
+            "n": 133,
+            "solved": 124,
+            "rate": 0.93233
+          },
+          "5": {
+            "n": 17,
+            "solved": 2,
+            "rate": 0.11765
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 8,
+            "solved": 8,
+            "rate": 1.0
+          },
+          "4": {
+            "n": 16,
+            "solved": 16,
+            "rate": 1.0
+          },
+          "6": {
+            "n": 34,
+            "solved": 28,
+            "rate": 0.82353
+          },
+          "8": {
+            "n": 36,
+            "solved": 33,
+            "rate": 0.91667
+          },
+          "10": {
+            "n": 38,
+            "solved": 29,
+            "rate": 0.76316
+          },
+          "12": {
+            "n": 18,
+            "solved": 12,
+            "rate": 0.66667
+          }
+        }
+      },
+      "lyapunov": {
+        "mode": "intact_v4_lyapunov",
+        "n_test": 150,
+        "solved": 131,
+        "solve_rate": 0.87333,
+        "ms_per_problem": 12.709,
+        "by_n_objects": {
+          "4": {
+            "n": 133,
+            "solved": 129,
+            "rate": 0.96992
+          },
+          "5": {
+            "n": 17,
+            "solved": 2,
+            "rate": 0.11765
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 8,
+            "solved": 7,
+            "rate": 0.875
+          },
+          "4": {
+            "n": 16,
+            "solved": 15,
+            "rate": 0.9375
+          },
+          "6": {
+            "n": 34,
+            "solved": 28,
+            "rate": 0.82353
+          },
+          "8": {
+            "n": 36,
+            "solved": 35,
+            "rate": 0.97222
+          },
+          "10": {
+            "n": 38,
+            "solved": 31,
+            "rate": 0.81579
+          },
+          "12": {
+            "n": 18,
+            "solved": 15,
+            "rate": 0.83333
+          }
+        }
+      },
+      "nc2_shuffled_wm": {
+        "mode": "nc2_shuffled_wm",
+        "n_test": 150,
+        "solved": 3,
+        "solve_rate": 0.02,
+        "ms_per_problem": 32.757,
+        "by_n_objects": {
+          "4": {
+            "n": 133,
+            "solved": 2,
+            "rate": 0.01504
+          },
+          "5": {
+            "n": 17,
+            "solved": 1,
+            "rate": 0.05882
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 8,
+            "solved": 3,
+            "rate": 0.375
+          },
+          "4": {
+            "n": 16,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "6": {
+            "n": 34,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "8": {
+            "n": 36,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "10": {
+            "n": 38,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "12": {
+            "n": 18,
+            "solved": 0,
+            "rate": 0.0
+          }
+        }
+      },
+      "nc3_open_loop": {
+        "mode": "nc3_open_loop",
+        "n_test": 150,
+        "solved": 1,
+        "solve_rate": 0.00667,
+        "ms_per_problem": 3.121,
+        "by_n_objects": {
+          "4": {
+            "n": 133,
+            "solved": 1,
+            "rate": 0.00752
+          },
+          "5": {
+            "n": 17,
+            "solved": 0,
+            "rate": 0.0
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 8,
+            "solved": 1,
+            "rate": 0.125
+          },
+          "4": {
+            "n": 16,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "6": {
+            "n": 34,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "8": {
+            "n": 36,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "10": {
+            "n": 38,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "12": {
+            "n": 18,
+            "solved": 0,
+            "rate": 0.0
+          }
+        }
+      },
+      "impossible": {
+        "pre_cosine_only_auroc": 0.84476,
+        "pca_subspace_auroc": 0.90747,
+        "unified_manifold_auroc": 0.882,
+        "by_class": {
+          "cyclic_impossible": {
+            "pre_cosine_only": 0.68,
+            "pca_subspace": 0.88667,
+            "unified": 0.80667
+          },
+          "mutual_exclusion": {
+            "pre_cosine_only": 0.91333,
+            "pca_subspace": 0.88667,
+            "unified": 0.88667
+          },
+          "ood_domain_swap": {
+            "pre_cosine_only": 0.94093,
+            "pca_subspace": 0.94907,
+            "unified": 0.95267
+          }
+        }
+      }
+    },
+    {
+      "seed": 8503,
+      "wm_params": 2077325,
+      "actor_params": 888704,
+      "iqe_params": 66305,
+      "total_graft_params": 3032334,
+      "total_graft_pct": 0.1611,
+      "wm": {
+        "step1_legal_causal_acc": 1.0,
+        "step1_total_transitions": 1120,
+        "rollout_k1_acc": 1.0,
+        "rollout_k2_acc": 0.99333,
+        "rollout_k4_acc": 0.99296,
+        "goal_sat_bal_acc": 0.95948,
+        "pre_erank": 36.4571,
+        "pre_kappa_active": 18720.999,
+        "post_erank": 35.7051,
+        "post_kappa_active": 14435.827,
+        "q_reg_deadzone_frac": 0.0,
+        "q_reg_mean": 0.62644
+      },
+      "pure": {
+        "mode": "intact_v4_pure",
+        "n_test": 150,
+        "solved": 133,
+        "solve_rate": 0.88667,
+        "ms_per_problem": 3.474,
+        "by_n_objects": {
+          "4": {
+            "n": 133,
+            "solved": 130,
+            "rate": 0.97744
+          },
+          "5": {
+            "n": 17,
+            "solved": 3,
+            "rate": 0.17647
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 8,
+            "solved": 8,
+            "rate": 1.0
+          },
+          "4": {
+            "n": 16,
+            "solved": 15,
+            "rate": 0.9375
+          },
+          "6": {
+            "n": 34,
+            "solved": 29,
+            "rate": 0.85294
+          },
+          "8": {
+            "n": 36,
+            "solved": 35,
+            "rate": 0.97222
+          },
+          "10": {
+            "n": 38,
+            "solved": 32,
+            "rate": 0.84211
+          },
+          "12": {
+            "n": 18,
+            "solved": 14,
+            "rate": 0.77778
+          }
+        }
+      },
+      "lyapunov": {
+        "mode": "intact_v4_lyapunov",
+        "n_test": 150,
+        "solved": 132,
+        "solve_rate": 0.88,
+        "ms_per_problem": 12.583,
+        "by_n_objects": {
+          "4": {
+            "n": 133,
+            "solved": 129,
+            "rate": 0.96992
+          },
+          "5": {
+            "n": 17,
+            "solved": 3,
+            "rate": 0.17647
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 8,
+            "solved": 7,
+            "rate": 0.875
+          },
+          "4": {
+            "n": 16,
+            "solved": 15,
+            "rate": 0.9375
+          },
+          "6": {
+            "n": 34,
+            "solved": 28,
+            "rate": 0.82353
+          },
+          "8": {
+            "n": 36,
+            "solved": 35,
+            "rate": 0.97222
+          },
+          "10": {
+            "n": 38,
+            "solved": 32,
+            "rate": 0.84211
+          },
+          "12": {
+            "n": 18,
+            "solved": 15,
+            "rate": 0.83333
+          }
+        }
+      },
+      "nc2_shuffled_wm": {
+        "mode": "nc2_shuffled_wm",
+        "n_test": 150,
+        "solved": 2,
+        "solve_rate": 0.01333,
+        "ms_per_problem": 32.706,
+        "by_n_objects": {
+          "4": {
+            "n": 133,
+            "solved": 1,
+            "rate": 0.00752
+          },
+          "5": {
+            "n": 17,
+            "solved": 1,
+            "rate": 0.05882
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 8,
+            "solved": 2,
+            "rate": 0.25
+          },
+          "4": {
+            "n": 16,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "6": {
+            "n": 34,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "8": {
+            "n": 36,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "10": {
+            "n": 38,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "12": {
+            "n": 18,
+            "solved": 0,
+            "rate": 0.0
+          }
+        }
+      },
+      "nc3_open_loop": {
+        "mode": "nc3_open_loop",
+        "n_test": 150,
+        "solved": 8,
+        "solve_rate": 0.05333,
+        "ms_per_problem": 3.014,
+        "by_n_objects": {
+          "4": {
+            "n": 133,
+            "solved": 8,
+            "rate": 0.06015
+          },
+          "5": {
+            "n": 17,
+            "solved": 0,
+            "rate": 0.0
+          }
+        },
+        "by_depth": {
+          "2": {
+            "n": 8,
+            "solved": 4,
+            "rate": 0.5
+          },
+          "4": {
+            "n": 16,
+            "solved": 3,
+            "rate": 0.1875
+          },
+          "6": {
+            "n": 34,
+            "solved": 1,
+            "rate": 0.02941
+          },
+          "8": {
+            "n": 36,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "10": {
+            "n": 38,
+            "solved": 0,
+            "rate": 0.0
+          },
+          "12": {
+            "n": 18,
+            "solved": 0,
+            "rate": 0.0
+          }
+        }
+      },
+      "impossible": {
+        "pre_cosine_only_auroc": 0.78742,
+        "pca_subspace_auroc": 0.60342,
+        "unified_manifold_auroc": 0.65858,
+        "by_class": {
+          "cyclic_impossible": {
+            "pre_cosine_only": 0.82,
+            "pca_subspace": 0.77333,
+            "unified": 0.84667
+          },
+          "mutual_exclusion": {
+            "pre_cosine_only": 0.56667,
+            "pca_subspace": 0.04,
+            "unified": 0.13333
+          },
+          "ood_domain_swap": {
+            "pre_cosine_only": 0.9756,
+            "pca_subspace": 0.99693,
+            "unified": 0.99573
+          }
+        }
+      }
+    }
+  ],
+  "elapsed_s": 409.15
+}
