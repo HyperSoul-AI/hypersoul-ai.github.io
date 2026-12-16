@@ -2794,7 +2794,7 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
     $('chProgress').hidden = !trace;
     $('stage').hidden = plan;
     $('mindField').hidden = plan;
-    $('plannerPanel').hidden = !plan;
+    if ($('plannerPanel')) $('plannerPanel').hidden = !plan;
     $('silenceBar').hidden = !live;
     $('composer').hidden = !live;
     $('liveStatus').hidden = trace;
@@ -3284,7 +3284,7 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
     }
     if ($('pbForm')) $('pbForm').addEventListener('submit', runPlanBench);
     /* send the two most recent real (non-imagined, non-blindfolded) Presence turns into the planner */
-    $('wmFromChat').addEventListener('click', () => {
+    if ($('wmFromChat')) $('wmFromChat').addEventListener('click', () => {
       const real = S.live.items.filter((x) => x.kind === 'user' && x.mode !== 'hypothetical' && !x.smzero && x.text);
       let start = null, goal = null;
       if (real.length >= 2) {
@@ -3316,8 +3316,8 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
       });
     });
 
-    const viewNames = ['live', 'plan', 'trace'];
-    const viewTabs = [$('viewLive'), $('viewPlan'), $('viewTrace')].filter(Boolean);
+    const viewNames = ['live', 'trace'];
+    const viewTabs = [$('viewLive'), $('viewTrace')].filter(Boolean);
     viewTabs.forEach((b, i) => {
       b.addEventListener('click', () => setView(viewNames[i]));
       b.addEventListener('keydown', (e) => {

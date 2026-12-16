@@ -16,8 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
-<link rel="stylesheet" href="playground.css?v=20261216-v5omni">
-<script src="playground.js?v=20261216-v5omni" defer></script>
+<link rel="stylesheet" href="playground.css?v=20261216-v5pure">
+<script src="playground.js?v=20261216-v5pure" defer></script>
 </head>
 <body data-mode="live" data-space="real">
 <a class="skip" href="#stage">Skip to the stage</a>
@@ -43,7 +43,6 @@
   <div class="lens-bar">
     <div class="view-switch" role="tablist" aria-label="Lens">
       <button type="button" role="tab" id="viewLive" aria-selected="true" aria-controls="canvas">Presence</button>
-      <button type="button" role="tab" id="viewPlan" aria-selected="false" aria-controls="canvas" tabindex="-1">Latent Planner</button>
       <button type="button" role="tab" id="viewTrace" aria-selected="false" aria-controls="canvas" tabindex="-1">Verified Traces</button>
     </div>
     <div class="live-status" id="liveStatus" data-state="connecting" role="status" aria-live="polite">
@@ -157,125 +156,6 @@
       <span class="spine-lbl mono" id="spineLbl">‖S<sub>real</sub>‖ —</span>
     </div>
     <ol class="thread" id="thread" aria-live="polite" aria-relevant="additions"></ol>
-  </div>
-
-  <div class="planner-panel" id="plannerPanel" hidden>
-    <div class="pb-subtabs" role="tablist" aria-label="Unified Latent Planner modes">
-      <button type="button" class="pb-tab" id="planTabOmni" role="tab" aria-selected="true">PlanBench V4-Omni · Blocksworld &amp; Mystery</button>
-      <button type="button" class="pb-tab" id="planTabDual" role="tab" aria-selected="false">Continuous Dual-Cone · 2π Aliasing &amp; CEM-MPC</button>
-    </div>
-
-    <!-- Mode 1 (DEFAULT): Shared-Weight HyperSoul-V4-Omni PlanBench Arena Solver (inside ONE unified Lume-2B v5-Unified checkpoint) -->
-    <div id="pbOmniPane">
-      <p class="wm-lead">Live GPU inference on the <strong>exact same single unified <code>Lume-2B v5-Unified</code> model</strong> (<code>HyperSoul-V4-Omni</code>: shared-weight Bilinear Hadamard <code>Lume-INTACT-v4 + Bellman IQE</code>, <code>0.1611%</code> = <code>3.03M</code> params inside <code>lume_2b_v5_unified_all.pt</code>). Solves both official held-out 4+5-block <strong>Blocksworld</strong> and anti-memorization <strong>Mystery</strong> IPC PDDL problems with zero tree search and zero canned outputs.</p>
-
-      <div class="wm-starters" role="group" aria-label="PlanBench V4-Omni domain & test problem controls">
-        <span class="wm-st-lbl">Domain:</span>
-        <button type="button" class="ctl pb-dom" data-pb-dom="blocksworld" aria-pressed="true">Blocksworld (4+5 blk)</button>
-        <button type="button" class="ctl pb-dom" data-pb-dom="mystery_blocksworld" aria-pressed="false">Mystery (Anti-Mem)</button>
-        <button type="button" class="ctl subtle" id="pbNextBtn">↻ Next Official Held-Out Test</button>
-        <button type="button" class="ctl subtle" id="pbCycleBtn">Impossible Cycle Trap</button>
-        <button type="button" class="ctl subtle" id="pbNoiseBtn">Noisy-TV OOD Goal</button>
-      </div>
-
-      <form class="wm-form" id="pbForm">
-        <div class="wm-grid">
-          <label class="wm-field">
-            <span class="wm-flbl">Start State <em class="mono" id="pbMetaLbl">Official PlanBench Held-Out</em></span>
-            <textarea id="pbStart" rows="2" maxlength="600" placeholder="Current state: the red block is clear, ...">Current state: the blue block is on top of the orange block, the blue block is clear, the hand is empty, the orange block is on the table, the red block is clear, the red block is on top of the yellow block, the yellow block is on the table.</textarea>
-          </label>
-          <label class="wm-field">
-            <span class="wm-flbl">Goal State <em class="mono">z_goal · Zero-Label PCA Verified</em></span>
-            <textarea id="pbGoal" rows="2" maxlength="600" placeholder="Goal state: the orange block is on top of the red block, ...">Goal state: the orange block is on top of the blue block, the red block is on top of the orange block, the yellow block is on top of the red block.</textarea>
-          </label>
-        </div>
-        <div class="wm-bar">
-          <label class="wm-opt">
-            <span>Max Steps</span>
-            <select id="pbMaxSteps">
-              <option value="16">16 steps</option>
-              <option value="24" selected>24 steps</option>
-            </select>
-          </label>
-          <span class="mono pb-hint">1 shared-weight head · 0 tree search · deterministic IPC PDDL verifier</span>
-          <button type="submit" class="btn-primary wm-run" id="pbRunBtn">Solve Live on L4 GPU</button>
-        </div>
-      </form>
-
-      <div class="wm-res" id="pbResult" aria-live="polite">
-        <div class="wm-empty">
-          <p class="micro">HyperSoul-V4-Omni · Single Unified Lume-2B v5-Unified · Live L4 GPU</p>
-          <p>Click <strong>Solve Live on L4 GPU</strong> (or load another <strong>Official Held-Out Test</strong> in Blocksworld or obfuscated Mystery) to watch the unified model solve combinatorially with visual block stacks, Bellman <code>IQE</code> distance descent, and deterministic PDDL verification.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Mode 2: Continuous Dual-Cone World Model (Dialogue / 2π Aliasing / Live 960-Rollout CEM-MPC) -->
-    <div id="wmDualPane" hidden>
-      <p class="wm-lead">Continuous Dual-Cone <code>G-SADL v8 + Lume-INTACT</code> head inside the same unified <code>Lume-2B v5-Unified</code> file (<code>0.0755%</code> = <code>1.42M</code> params). Tests continuous 128D intents, Pre-Cosine <code>u_c</code> conservation (fixing <code>2π</code> Bochner aliasing), and live 960-rollout <code>CEM-MPC</code> timing on any free-form state or dialogue.</p>
-
-      <div class="wm-starters" role="group" aria-label="Editable starter templates">
-        <span class="wm-st-lbl">Starters:</span>
-        <button type="button" class="ctl wm-from-chat" id="wmFromChat" title="Use your two most recent Presence turns as start and goal states">↳ Plan from recent dialogue</button>
-        <button type="button" class="ctl subtle" data-wm-preset="reach3">3-Step Non-Commutative (Unseen)</button>
-        <button type="button" class="ctl subtle" data-wm-preset="cross">Cross-Entity Trap (2π Aliasing)</button>
-        <button type="button" class="ctl subtle" data-wm-preset="ntv">Noisy-TV Impossible Goal</button>
-      </div>
-
-      <form class="wm-form" id="wmForm">
-        <div class="wm-grid">
-          <label class="wm-field">
-            <span class="wm-flbl">Start State <em class="mono">z₀, u_c(0)</em></span>
-            <textarea id="wmStart" rows="2" maxlength="600" placeholder="Describe the initial world state…">STATE WEST LOCKED — field telemetry for Prism_E111 at headland lighthouse</textarea>
-          </label>
-          <label class="wm-field">
-            <span class="wm-flbl">Goal State <em class="mono">z_goal, u_c(g)</em></span>
-            <textarea id="wmGoal" rows="2" maxlength="600" placeholder="Describe the target goal state (or an impossible / cross-entity / Noisy-TV goal)…">STATE EAST LOCKED — field telemetry for Prism_E111 at headland lighthouse</textarea>
-          </label>
-        </div>
-
-        <details class="wm-acts-box">
-          <summary>Candidate action descriptions <span class="mono">(optional · used only to decode continuous 128D intents)</span></summary>
-          <div class="wm-acts-list">
-            <div class="wm-act-row">
-              <input type="text" id="wmActLbl0" maxlength="24" value="MOVE" aria-label="Action 1 label">
-              <input type="text" id="wmActTxt0" maxlength="240" value="MOVE — ferry Prism_E111 across headland lighthouse dock" aria-label="Action 1 text">
-            </div>
-            <div class="wm-act-row">
-              <input type="text" id="wmActLbl1" maxlength="24" value="LATCH" aria-label="Action 2 label">
-              <input type="text" id="wmActTxt1" maxlength="240" value="LATCH — invert lock on Prism_E111 at headland lighthouse" aria-label="Action 2 text">
-            </div>
-            <div class="wm-act-row">
-              <input type="text" id="wmActLbl2" maxlength="24" value="HOLD" aria-label="Action 3 label">
-              <input type="text" id="wmActTxt2" maxlength="240" value="HOLD — standby Prism_E111 during headland lighthouse watch" aria-label="Action 3 text">
-            </div>
-          </div>
-        </details>
-
-        <div class="wm-bar">
-          <label class="wm-opt">
-            <span>Horizon</span>
-            <select id="wmHorizon">
-              <option value="1">H = 1</option>
-              <option value="2">H = 2</option>
-              <option value="3" selected>H = 3</option>
-            </select>
-          </label>
-          <label class="wm-check">
-            <input type="checkbox" id="wmCmpMpc" checked>
-            <span>Run live Continuous <code>CEM-MPC</code> (960 rollouts) on same GPU</span>
-          </label>
-          <button type="submit" class="btn-primary wm-run" id="wmRunBtn">Run Live GPU Plan</button>
-        </div>
-      </form>
-
-      <div class="wm-res" id="wmResult" aria-live="polite">
-        <div class="wm-empty">
-          <p class="micro">Dual-Cone G-SADL · Continuous Lume-INTACT · Live L4 GPU</p>
-          <p>Edit the start/goal states above and click <strong>Run Live GPU Plan</strong> to execute zero-search continuous latent imagination, Pre-Cosine <code>u_c</code> conservation verification, and live <code>CEM-MPC</code> timing on the unified <code>Lume-2B v5-Unified</code> GPU — or send your recent Presence dialogue straight into the planner.</p>
-        </div>
-      </div>
-    </div>
   </div>
 
   <!-- Alive in silence: continuous inner clock -->
