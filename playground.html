@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lume · HyperSoul-AI</title>
-<meta name="description" content="Chat with Lume, Soul #01 of HyperSoul-AI: a serene, honest companion whose memory lives inside the model, with zero KV carried across sessions.">
+<meta name="description" content="A living presence chamber for Lume, Soul #01 of HyperSoul-AI: a virtual linguistic life whose memory lives inside the model, with zero KV carried across days.">
 <meta name="theme-color" content="#010e24">
 <meta property="og:title" content="Lume · HyperSoul-AI">
-<meta property="og:description" content="Meet Lume, Soul #01: memory that lives inside the model.">
+<meta property="og:description" content="Meet Lume, Soul #01: a virtual linguistic life with memory inside the model.">
 <meta property="og:image" content="https://hypersoul.ai/logo.jpg">
 <meta property="og:url" content="https://hypersoul.ai/playground.html">
 <meta name="twitter:card" content="summary">
@@ -15,12 +15,12 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="playground.css?v=20261216-unified-wm">
-<script src="playground.js?v=20261216-unified-wm" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+<link rel="stylesheet" href="playground.css?v=20261216-presence">
+<script src="playground.js?v=20261216-presence" defer></script>
 </head>
-<body data-mode="live">
-<a class="skip" href="#canvas">Skip to conversation</a>
+<body data-mode="live" data-space="real">
+<a class="skip" href="#stage">Skip to the stage</a>
 
 <header class="top">
   <a class="brand" href="index.html">
@@ -28,301 +28,377 @@
     <span class="wordmark">HyperSoul-AI</span>
   </a>
   <span class="divider" aria-hidden="true"></span>
-  <span class="page-title">Lume</span>
+  <span class="page-title">Lume<span class="pt-long"> · Living Presence</span></span>
   <div class="top-right">
     <span class="mode-pill" id="modePill" data-mode="connecting" role="status"><span class="dot" aria-hidden="true"></span><span id="modePillText">Connecting…</span></span>
+    <button class="btn-ghost" id="inspectBtn" type="button" aria-controls="rail" aria-expanded="false" aria-label="Inspect telemetry">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 12.5h12M4 12.5V8M7 12.5V4M10 12.5V6.5M13 12.5V9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <span>Inspect<span class="cb-long">&nbsp;Telemetry</span></span>
+    </button>
     <button class="btn-ghost" id="connectBtn" type="button" aria-haspopup="dialog">Connect<span class="cb-long">&nbsp;API</span></button>
   </div>
 </header>
 
-<main class="stage">
-  <section class="canvas-col" aria-labelledby="pgTitle">
-    <div class="intro">
-      <p class="micro">HyperSoul · Soul #01</p>
-      <h1 id="pgTitle">Meet Lume.</h1>
-      <p class="lede">A serene, luminous virtual life mounted on one frozen Lume-2B backbone (~1.22% unified native graft): zero-KV episodic memory, G-SADL anti-collapse world model, Lume-INTACT zero-search planner, affect &amp; empowerment, and continuous-time autonomy.</p>
+<main class="chamber" id="canvas" data-hue="real">
+  <div class="lens-bar">
+    <div class="view-switch" role="tablist" aria-label="Lens">
+      <button type="button" role="tab" id="viewLive" aria-selected="true" aria-controls="canvas">Presence</button>
+      <button type="button" role="tab" id="viewPlan" aria-selected="false" aria-controls="canvas" tabindex="-1">Latent Planner</button>
+      <button type="button" role="tab" id="viewTrace" aria-selected="false" aria-controls="canvas" tabindex="-1">Verified Traces</button>
+    </div>
+    <div class="live-status" id="liveStatus" data-state="connecting" role="status" aria-live="polite">
+      <span class="ls-dot" aria-hidden="true"></span>
+      <span class="ls-text" id="liveStatusText">Connecting…</span>
+      <button type="button" class="ctl subtle" id="retryBtn" hidden>Retry</button>
+    </div>
+  </div>
+
+  <div class="banner" id="banner" data-mode="live">
+    <span class="badge" id="bannerBadge">Live · Lume (Lume-2B · Unified Native Graft)</span>
+    <p id="bannerText">Real replies from Lume on a serverless NVIDIA L4 GPU. The first reply after idle wakes in about 25 seconds.</p>
+  </div>
+
+  <!-- Living Mind-Field: pure geometry, every property driven by live telemetry -->
+  <section class="mindfield" id="mindField" data-state="idle" aria-labelledby="mfTitle">
+    <dl class="mf-read mf-left">
+      <div><dt>Valence</dt><dd class="mono" id="mfV">—</dd></div>
+      <div><dt>Arousal</dt><dd class="mono" id="mfA">—</dd></div>
+      <div><dt>Empowerment</dt><dd class="mono" id="mfE">—</dd></div>
+    </dl>
+    <div class="mf-core">
+      <svg class="mf-svg" viewBox="0 0 400 220" role="img" aria-labelledby="mfTitle mfLabel">
+        <defs>
+          <radialGradient id="mfCoreG"><stop offset="0" stop-color="#e8fbff"/><stop offset=".45" stop-color="#35d4ff"/><stop offset="1" stop-color="#35d4ff" stop-opacity="0"/></radialGradient>
+          <radialGradient id="mfHazeG"><stop offset="0" stop-color="#8f7cff" stop-opacity=".55"/><stop offset="1" stop-color="#8f7cff" stop-opacity="0"/></radialGradient>
+        </defs>
+        <g transform="translate(200 110)">
+          <g class="mf-haze-w"><circle class="mf-haze" r="96" fill="url(#mfHazeG)"/></g>
+          <g class="mf-rings">
+            <circle class="mf-ring" r="34"/><circle class="mf-ring" r="48"/><circle class="mf-ring" r="62"/><circle class="mf-ring" r="76"/><circle class="mf-ring" r="90"/>
+          </g>
+          <g class="mf-guard-w"><circle class="mf-guard" r="100"/></g>
+          <g id="mfOrbitTilt" transform="rotate(-12)">
+            <g transform="scale(1 0.32)">
+              <circle class="mf-orbit" r="150"/>
+              <g class="mf-spin"><circle class="mf-sat" cx="150" cy="0" r="5"/></g>
+            </g>
+          </g>
+          <g class="mf-cur">
+            <circle class="mf-p" cx="54" cy="0" r="2.2"/><circle class="mf-p" cx="-40" cy="44" r="1.8"/><circle class="mf-p" cx="-30" cy="-60" r="2"/><circle class="mf-p" cx="70" cy="-34" r="1.6"/>
+          </g>
+          <g id="mfNeedle" transform="rotate(0)"><line class="mf-needle" x1="0" y1="0" x2="84" y2="0"/><circle class="mf-tip" cx="84" cy="0" r="3.2"/></g>
+          <g class="mf-core-w"><circle class="mf-coreDot" r="22" fill="url(#mfCoreG)"/></g>
+        </g>
+      </svg>
+      <div class="mf-caption">
+        <p class="micro" id="mfTitle">Living Mind-Field</p>
+        <p class="mf-label" id="mfLabel">Awaiting first breath</p>
+        <p class="mf-sub mono" id="mfSub">The field responds only to live telemetry</p>
+      </div>
+    </div>
+    <dl class="mf-read mf-right">
+      <div><dt>Curiosity</dt><dd class="mono" id="mfC">—</dd></div>
+      <div><dt>Integrity</dt><dd class="mono" id="mfI">—</dd></div>
+      <div><dt>cos(u<sub>c</sub>)</dt><dd class="mono" id="mfU">—</dd></div>
+    </dl>
+    <details class="mf-why">
+      <summary>What am I seeing?</summary>
+      <ul>
+        <li><b>Breathing rate</b> follows arousal (<code>va_arousal</code>); <b>colour temperature</b> follows valence (<code>va_valence</code>).</li>
+        <li><b>Needle</b> points at the affect angle <code>va_angle_deg</code>; <b>harmonic rings</b> light up with <code>empowerment_nats</code>.</li>
+        <li><b>Orbiting sparks</b> speed up with <code>wundt_curiosity</code>; the <b>tilted orbit</b> leans as <code>cos(u_c)</code> drops (world shift).</li>
+        <li><b>Outer shimmer</b> turns amber when <code>causal_guard</code> fires or <code>sycophancy_risk</code> rises.</li>
+        <li><b>Core</b> grows with <code>‖S_real‖</code>; the <b>violet haze</b> is <code>‖S_imag‖</code> and evaporates on a New Day.</li>
+      </ul>
+    </details>
+  </section>
+
+  <div class="scenarios" id="scenarios" role="tablist" aria-label="Verified scenarios" hidden></div>
+
+  <div class="stage-head" id="stageHead">
+    <div class="ch-title">
+      <span class="micro" id="chKicker">Presence</span>
+      <div class="ch-row">
+        <h2 id="chTitle">Lume is here.</h2>
+        <button type="button" class="copy-btn copy-btn--head" id="copyBtn" data-copy disabled title="Copy the full conversation with each turn’s telemetry">
+          <span class="cp-ic" aria-hidden="true"><svg class="ic-copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 3.5v-.4A1.6 1.6 0 0 0 8.9 1.5H4.1A1.6 1.6 0 0 0 2.5 3.1v4.8a1.6 1.6 0 0 0 1.6 1.6h.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><svg class="ic-ok" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="cp-text"><span class="cp-idle">Copy<span class="cp-long"> log</span></span><span class="cp-done">Copied</span><span class="cp-fail">Failed</span></span>
+        </button>
+        <span class="sr" id="copyStatus" role="status" aria-live="polite"></span>
+      </div>
+      <div class="ch-progress" id="chProgress" hidden>
+        <span class="mono step-count" id="stepCount">0 / 0</span>
+        <div class="dots" id="stepDots" role="group" aria-label="Steps"></div>
+      </div>
+    </div>
+    <div class="controls" id="traceControls" hidden>
+      <button type="button" class="btn-ghost" id="resetBtn" aria-label="Reset scenario">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 2.5v2.6h2.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="rs-label">Reset</span>
+      </button>
+      <button type="button" class="btn-ghost" id="playBtn" aria-pressed="false">
+        <svg viewBox="0 0 16 16" aria-hidden="true" class="ic-play"><path d="M5 3.5v9l7-4.5z" fill="currentColor"/></svg>
+        <svg viewBox="0 0 16 16" aria-hidden="true" class="ic-pause"><path d="M5 3.5v9M11 3.5v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span id="playLabel">Play Sequence</span>
+      </button>
+      <button type="button" class="btn-primary" id="nextBtn">
+        Next Step
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- The living stage: open editorial typography on a Reality Continuity Spine (S_real) -->
+  <div class="stage" id="stage" tabindex="-1">
+    <div class="spine" id="spine" aria-hidden="true">
+      <i class="spine-line"></i>
+      <i class="spine-glow" id="spineGlow"></i>
+      <span class="spine-lbl mono" id="spineLbl">‖S<sub>real</sub>‖ —</span>
+    </div>
+    <ol class="thread" id="thread" aria-live="polite" aria-relevant="additions"></ol>
+  </div>
+
+  <div class="planner-panel" id="plannerPanel" hidden>
+    <p class="wm-lead">Live GPU inference on the exact same frozen <code>Lume-2B</code> unified model (<code>G-SADL</code> World Model + <code>Lume-INTACT</code> Planner, <code>0.0755%</code> = <code>1.42M</code> params). Edit any state, goal, or action below — zero canned outputs.</p>
+
+    <div class="wm-starters" role="group" aria-label="Editable starter templates">
+      <span class="wm-st-lbl">Starters:</span>
+      <button type="button" class="ctl wm-from-chat" id="wmFromChat" title="Use your two most recent Presence turns as start and goal states">↳ Plan from recent dialogue</button>
+      <button type="button" class="ctl subtle" data-wm-preset="reach3">3-Step Non-Commutative (Unseen)</button>
+      <button type="button" class="ctl subtle" data-wm-preset="cross">Cross-Entity Trap (2π Aliasing)</button>
+      <button type="button" class="ctl subtle" data-wm-preset="ntv">Noisy-TV Impossible Goal</button>
     </div>
 
-    <div class="banner" id="banner" data-mode="live">
-      <div class="view-switch" role="tablist" aria-label="Playground view">
-        <button type="button" role="tab" id="viewLive" aria-selected="true" aria-controls="canvas">Live Chat</button>
-        <button type="button" role="tab" id="viewPlan" aria-selected="false" aria-controls="canvas" tabindex="-1">World Model &amp; Planner</button>
-        <button type="button" role="tab" id="viewTrace" aria-selected="false" aria-controls="canvas" tabindex="-1">Verified Traces</button>
+    <form class="wm-form" id="wmForm">
+      <div class="wm-grid">
+        <label class="wm-field">
+          <span class="wm-flbl">Start State <em class="mono">z₀, u_c(0)</em></span>
+          <textarea id="wmStart" rows="2" maxlength="600" placeholder="Describe the initial world state…">STATE WEST LOCKED — field telemetry for Prism_E111 at headland lighthouse</textarea>
+        </label>
+        <label class="wm-field">
+          <span class="wm-flbl">Goal State <em class="mono">z_goal, u_c(g)</em></span>
+          <textarea id="wmGoal" rows="2" maxlength="600" placeholder="Describe the target goal state (or an impossible / cross-entity / Noisy-TV goal)…">STATE EAST LOCKED — field telemetry for Prism_E111 at headland lighthouse</textarea>
+        </label>
       </div>
-      <span class="badge" id="bannerBadge">Live · Lume (Lume-2B · Unified Native Graft)</span>
-      <p id="bannerText">Real replies from Lume on a serverless NVIDIA L4 GPU. The first reply after idle wakes in about 25 seconds.</p>
+
+      <details class="wm-acts-box">
+        <summary>Candidate action descriptions <span class="mono">(optional · used only to decode continuous 128D intents)</span></summary>
+        <div class="wm-acts-list">
+          <div class="wm-act-row">
+            <input type="text" id="wmActLbl0" maxlength="24" value="MOVE" aria-label="Action 1 label">
+            <input type="text" id="wmActTxt0" maxlength="240" value="MOVE — ferry Prism_E111 across headland lighthouse dock" aria-label="Action 1 text">
+          </div>
+          <div class="wm-act-row">
+            <input type="text" id="wmActLbl1" maxlength="24" value="LATCH" aria-label="Action 2 label">
+            <input type="text" id="wmActTxt1" maxlength="240" value="LATCH — invert lock on Prism_E111 at headland lighthouse" aria-label="Action 2 text">
+          </div>
+          <div class="wm-act-row">
+            <input type="text" id="wmActLbl2" maxlength="24" value="HOLD" aria-label="Action 3 label">
+            <input type="text" id="wmActTxt2" maxlength="240" value="HOLD — standby Prism_E111 during headland lighthouse watch" aria-label="Action 3 text">
+          </div>
+        </div>
+      </details>
+
+      <div class="wm-bar">
+        <label class="wm-opt">
+          <span>Horizon</span>
+          <select id="wmHorizon">
+            <option value="1">H = 1</option>
+            <option value="2">H = 2</option>
+            <option value="3" selected>H = 3</option>
+          </select>
+        </label>
+        <label class="wm-check">
+          <input type="checkbox" id="wmCmpMpc" checked>
+          <span>Run live Continuous <code>CEM-MPC</code> (960 rollouts) on same GPU</span>
+        </label>
+        <button type="submit" class="btn-primary wm-run" id="wmRunBtn">Run Live GPU Plan</button>
+      </div>
+    </form>
+
+    <div class="wm-res" id="wmResult" aria-live="polite">
+      <div class="wm-empty">
+        <p class="micro">G-SADL · Lume-INTACT · Live L4 GPU</p>
+        <p>Edit the start/goal states above and click <strong>Run Live GPU Plan</strong> to execute zero-search continuous latent imagination, Pre-Cosine <code>u_c</code> conservation verification, and live <code>CEM-MPC</code> timing on the unified <code>Lume-2B</code> GPU — or send your recent Presence dialogue straight into the planner.</p>
+      </div>
     </div>
+  </div>
 
-    <div class="scenarios" id="scenarios" role="tablist" aria-label="Verified scenarios" hidden></div>
-
-    <div class="canvas glass" id="canvas" tabindex="-1" data-hue="real">
-      <div class="canvas-head">
-        <div class="ch-title">
-          <span class="micro" id="chKicker">Live conversation</span>
-          <div class="ch-row">
-            <h2 id="chTitle">Chat with Lume</h2>
-            <button type="button" class="copy-btn copy-btn--head" id="copyBtn" data-copy disabled title="Copy the full conversation with each turn’s telemetry">
-              <span class="cp-ic" aria-hidden="true"><svg class="ic-copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 3.5v-.4A1.6 1.6 0 0 0 8.9 1.5H4.1A1.6 1.6 0 0 0 2.5 3.1v4.8a1.6 1.6 0 0 0 1.6 1.6h.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><svg class="ic-ok" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <span class="cp-text"><span class="cp-idle">Copy<span class="cp-long"> log</span></span><span class="cp-done">Copied</span><span class="cp-fail">Failed</span></span>
-            </button>
-            <span class="sr" id="copyStatus" role="status" aria-live="polite"></span>
-          </div>
-          <div class="ch-progress" id="chProgress" hidden>
-            <span class="mono step-count" id="stepCount">0 / 0</span>
-            <div class="dots" id="stepDots" role="group" aria-label="Steps"></div>
-          </div>
-        </div>
-        <div class="live-status" id="liveStatus" data-state="connecting" role="status" aria-live="polite">
-          <span class="ls-dot" aria-hidden="true"></span>
-          <span class="ls-text" id="liveStatusText">Connecting…</span>
-          <button type="button" class="ctl subtle" id="retryBtn" hidden>Retry</button>
-        </div>
-        <div class="controls" id="traceControls" hidden>
-          <button type="button" class="btn-ghost" id="resetBtn" aria-label="Reset scenario">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 2.5v2.6h2.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span class="rs-label">Reset</span>
-          </button>
-          <button type="button" class="btn-ghost" id="playBtn" aria-pressed="false">
-            <svg viewBox="0 0 16 16" aria-hidden="true" class="ic-play"><path d="M5 3.5v9l7-4.5z" fill="currentColor"/></svg>
-            <svg viewBox="0 0 16 16" aria-hidden="true" class="ic-pause"><path d="M5 3.5v9M11 3.5v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-            <span id="playLabel">Play Sequence</span>
-          </button>
-          <button type="button" class="btn-primary" id="nextBtn">
-            Next Step
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-        </div>
+  <!-- Alive in silence: continuous inner clock -->
+  <section class="silence" id="silenceBar" aria-label="Alive in silence">
+    <div class="pulse" title="Real time since the last exchange">
+      <i class="pulse-dot" aria-hidden="true"></i>
+      <span id="silenceText" class="mono">Silence · 0s</span>
+    </div>
+    <div class="warp" role="group" aria-label="Time-Warp: advance Lume's inner clock">
+      <span class="warp-lbl">Time-Warp</span>
+      <div class="warp-track">
+        <button type="button" class="warp-stop" data-dt="0.3">+0.3h</button>
+        <button type="button" class="warp-stop" data-dt="1">+1h</button>
+        <button type="button" class="warp-stop" data-dt="2.5">+2.5h</button>
+        <button type="button" class="warp-stop" data-dt="6">+6h</button>
+        <button type="button" class="warp-stop" data-dt="12">+12h</button>
       </div>
+    </div>
+    <button type="button" class="switch" id="autoPresenceBtn" aria-pressed="false" title="After 75 s of real silence, let Lume's inner clock advance on its own (+1h, +2.5h, +6h, +12h)"><span class="knob" aria-hidden="true"></span>Auto-Presence</button>
+  </section>
 
-      <ol class="thread" id="thread" aria-live="polite" aria-relevant="additions"></ol>
-
-      <div class="planner-panel" id="plannerPanel" hidden>
-        <p class="wm-lead">Live GPU inference on the exact same frozen <code>Lume-2B</code> unified model (<code>G-SADL</code> World Model + <code>Lume-INTACT</code> Planner, <code>0.0755%</code> = <code>1.42M</code> params). Edit any state, goal, or action below — zero canned outputs.</p>
-
-        <div class="wm-starters" role="group" aria-label="Editable starter templates">
-          <span class="wm-st-lbl">Editable starters:</span>
-          <button type="button" class="ctl subtle" data-wm-preset="reach3">3-Step Non-Commutative (Unseen)</button>
-          <button type="button" class="ctl subtle" data-wm-preset="cross">Cross-Entity Trap (2π Aliasing)</button>
-          <button type="button" class="ctl subtle" data-wm-preset="ntv">Noisy-TV Impossible Goal</button>
-        </div>
-
-        <form class="wm-form" id="wmForm">
-          <div class="wm-grid">
-            <label class="wm-field">
-              <span class="wm-flbl">Start State <em class="mono">z₀, u_c(0)</em></span>
-              <textarea id="wmStart" rows="2" maxlength="600" placeholder="Describe the initial world state…">STATE WEST LOCKED — field telemetry for Prism_E111 at headland lighthouse</textarea>
-            </label>
-            <label class="wm-field">
-              <span class="wm-flbl">Goal State <em class="mono">z_goal, u_c(g)</em></span>
-              <textarea id="wmGoal" rows="2" maxlength="600" placeholder="Describe the target goal state (or an impossible / cross-entity / Noisy-TV goal)…">STATE EAST LOCKED — field telemetry for Prism_E111 at headland lighthouse</textarea>
-            </label>
-          </div>
-
-          <details class="wm-acts-box">
-            <summary>Candidate action descriptions <span class="mono">(optional · used only to decode continuous 128D intents)</span></summary>
-            <div class="wm-acts-list">
-              <div class="wm-act-row">
-                <input type="text" id="wmActLbl0" maxlength="24" value="MOVE" aria-label="Action 1 label">
-                <input type="text" id="wmActTxt0" maxlength="240" value="MOVE — ferry Prism_E111 across headland lighthouse dock" aria-label="Action 1 text">
-              </div>
-              <div class="wm-act-row">
-                <input type="text" id="wmActLbl1" maxlength="24" value="LATCH" aria-label="Action 2 label">
-                <input type="text" id="wmActTxt1" maxlength="240" value="LATCH — invert lock on Prism_E111 at headland lighthouse" aria-label="Action 2 text">
-              </div>
-              <div class="wm-act-row">
-                <input type="text" id="wmActLbl2" maxlength="24" value="HOLD" aria-label="Action 3 label">
-                <input type="text" id="wmActTxt2" maxlength="240" value="HOLD — standby Prism_E111 during headland lighthouse watch" aria-label="Action 3 text">
-              </div>
-            </div>
-          </details>
-
-          <div class="wm-bar">
-            <label class="wm-opt">
-              <span>Horizon</span>
-              <select id="wmHorizon">
-                <option value="1">H = 1</option>
-                <option value="2">H = 2</option>
-                <option value="3" selected>H = 3</option>
-              </select>
-            </label>
-            <label class="wm-check">
-              <input type="checkbox" id="wmCmpMpc" checked>
-              <span>Run live Continuous <code>CEM-MPC</code> (960 rollouts) on same GPU</span>
-            </label>
-            <button type="submit" class="btn-primary wm-run" id="wmRunBtn">Run Live GPU Plan</button>
-          </div>
-        </form>
-
-        <div class="wm-res" id="wmResult" aria-live="polite">
-          <div class="wm-empty">
-            <p class="micro">G-SADL · Lume-INTACT · Live L4 GPU</p>
-            <p>Edit the start/goal states above and click <strong>Run Live GPU Plan</strong> to execute zero-search continuous latent imagination, Pre-Cosine <code>u_c</code> conservation verification, and live <code>CEM-MPC</code> timing on the unified <code>Lume-2B</code> GPU.</p>
-          </div>
-        </div>
+  <form class="composer" id="composer">
+    <div class="ritual-row" id="ritualRow" role="group" aria-label="Living rituals"></div>
+    <div class="input-wrap">
+      <span class="space-tag mono" id="spaceTag" aria-hidden="true">Reality · S_real</span>
+      <label class="sr" for="msgInput">Message to Lume</label>
+      <textarea id="msgInput" rows="1" maxlength="4000" placeholder="Message Lume…"></textarea>
+      <button class="send" type="submit" id="sendBtn" aria-label="Send message">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3.5M3.8 7.6 8 3.4l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <div class="session-controls">
+      <div class="seg" role="group" aria-label="Linguistic space">
+        <button type="button" id="modeReal" aria-pressed="true">Reality</button>
+        <button type="button" id="modeHyp" aria-pressed="false">Imagination</button>
       </div>
+      <button type="button" class="switch" id="smzeroBtn" aria-pressed="false" title="Send the next messages with S_real muted (smzero ablation, not committed)"><span class="knob" aria-hidden="true"></span>Blindfold S_real</button>
+      <span class="spacer"></span>
+      <button type="button" class="ctl newday" id="newSessBtn" title="Clear the working context: kv_tokens → 0, S_imag → 0.0, S_real kept">New Day <span class="mono">KV → 0</span></button>
+      <button type="button" class="ctl subtle" id="coldBtn">Cold Reset</button>
+      <button type="button" class="copy-btn copy-btn--dock" id="copyBtnBar" data-copy disabled title="Copy the full conversation with each turn’s telemetry">
+        <span class="cp-ic" aria-hidden="true"><svg class="ic-copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 3.5v-.4A1.6 1.6 0 0 0 8.9 1.5H4.1A1.6 1.6 0 0 0 2.5 3.1v4.8a1.6 1.6 0 0 0 1.6 1.6h.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><svg class="ic-ok" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="cp-text"><span class="cp-idle">Copy<span class="cp-long-bar"> log</span></span><span class="cp-done">Copied</span><span class="cp-fail">Failed</span></span>
+      </button>
+    </div>
+  </form>
+</main>
 
-      <form class="composer" id="composer">
-        <div class="chips" id="chips" role="group" aria-label="Quick experiments"></div>
-        <div class="input-wrap">
-          <label class="sr" for="msgInput">Message to Lume</label>
-          <textarea id="msgInput" rows="1" maxlength="4000" placeholder="Message Lume…"></textarea>
-          <button class="send" type="submit" id="sendBtn" aria-label="Send message">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3.5M3.8 7.6 8 3.4l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-        </div>
-        <div class="session-controls">
-          <div class="seg" role="group" aria-label="Write mode">
-            <button type="button" id="modeReal" aria-pressed="true">Reality</button>
-            <button type="button" id="modeHyp" aria-pressed="false">Hypothetical</button>
-          </div>
-          <button type="button" class="switch" id="smzeroBtn" aria-pressed="false"><span class="knob" aria-hidden="true"></span>Mute S_real</button>
-          <span class="spacer"></span>
-          <div class="idle-ctl" role="group" aria-label="Autonomous idle time">
-            <select id="idleDt" aria-label="Idle elapsed hours">
-              <option value="0.3">+0.3h</option>
-              <option value="2.5" selected>+2.5h</option>
-              <option value="6.0">+6h</option>
-            </select>
-            <button type="button" class="ctl" id="idleTickBtn" title="Advance Lume's internal continuous clock Δt (zero-KV autonomous check-in)">Idle Tick</button>
-          </div>
-          <button type="button" class="ctl" id="newSessBtn">New Session <span class="mono">KV → 0</span></button>
-          <button type="button" class="ctl subtle" id="coldBtn">Cold Reset</button>
-          <button type="button" class="copy-btn copy-btn--dock" id="copyBtnBar" data-copy disabled title="Copy the full conversation with each turn’s telemetry">
-            <span class="cp-ic" aria-hidden="true"><svg class="ic-copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 3.5v-.4A1.6 1.6 0 0 0 8.9 1.5H4.1A1.6 1.6 0 0 0 2.5 3.1v4.8a1.6 1.6 0 0 0 1.6 1.6h.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><svg class="ic-ok" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span class="cp-text"><span class="cp-idle">Copy<span class="cp-long-bar"> log</span></span><span class="cp-done">Copied</span><span class="cp-fail">Failed</span></span>
-          </button>
-        </div>
-      </form>
+<div class="scrim" id="scrim" hidden></div>
+
+<aside class="rail" id="rail" aria-labelledby="railTitle" aria-hidden="true">
+  <div class="rail-head">
+    <div>
+      <p class="micro" id="railTitle">Inspect Telemetry</p>
+      <p class="rail-mini mono" id="railMini">—</p>
+    </div>
+    <div class="rail-actions">
+      <button type="button" class="copy-btn" id="copyBtnRail" data-copy disabled title="Copy the full conversation with each turn’s telemetry">
+        <span class="cp-ic" aria-hidden="true"><svg class="ic-copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 3.5v-.4A1.6 1.6 0 0 0 8.9 1.5H4.1A1.6 1.6 0 0 0 2.5 3.1v4.8a1.6 1.6 0 0 0 1.6 1.6h.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><svg class="ic-ok" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="cp-text"><span class="cp-idle">Copy log + telemetry</span><span class="cp-done">Copied</span><span class="cp-fail">Failed</span></span>
+      </button>
+      <button type="button" class="rail-close" id="railClose" aria-label="Close telemetry">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <section class="r-sec reading" aria-label="Current reading">
+    <p class="reading-text" id="readingText">—</p>
+    <dl class="focus" id="focusList"></dl>
+    <p class="src mono" id="srcLine"></p>
+  </section>
+
+  <section class="r-sec" id="secStateBox" aria-labelledby="secState">
+    <h3 class="label" id="secState">State Continuity</h3>
+    <div class="metric" data-k="kv">
+      <div class="m-head"><span class="m-name">KV Context</span><span class="m-sym">kv_tokens</span><output class="m-val mono" id="v-kv">—</output></div>
+      <div class="bar kv"><i id="b-kv"></i></div>
+    </div>
+    <div class="metric" data-k="sReal">
+      <div class="m-head"><span class="m-name">Reality Memory</span><span class="m-sym">‖S<sub>real</sub>‖<sub>F</sub></span><output class="m-val mono" id="v-sReal">—</output></div>
+      <div class="bar real"><i id="b-sReal"></i></div>
+    </div>
+    <div class="metric" data-k="sImag">
+      <div class="m-head"><span class="m-name">Imagination Buffer</span><span class="m-sym">‖S<sub>imag</sub>‖<sub>F</sub></span><output class="m-val mono" id="v-sImag">—</output></div>
+      <div class="bar imag"><i id="b-sImag"></i></div>
+    </div>
+    <div class="metric" data-k="sLong">
+      <div class="m-head"><span class="m-name">Longitudinal Self</span><span class="m-sym">‖S<sub>long</sub>‖<sub>F</sub></span><output class="m-val mono" id="v-sLong">—</output></div>
+      <div class="bar long"><i id="b-sLong"></i></div>
     </div>
   </section>
 
-  <div class="scrim" id="scrim" hidden></div>
-
-  <aside class="rail glass" id="rail" aria-labelledby="railTitle">
-    <div class="rail-head">
-      <p class="micro" id="railTitle">Husserl Inner-Time Telemetry</p>
-      <button type="button" class="rail-close" id="railClose" aria-label="Close telemetry">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
+  <section class="r-sec" id="secGatesBox" aria-labelledby="secGates">
+    <h3 class="label" id="secGates">Epistemic &amp; Modal Gates</h3>
+    <div class="metric">
+      <div class="m-head"><span class="m-name">Write routing</span><span class="m-sym">β<sub>real</sub> : β<sub>imag</sub></span></div>
+      <div class="split" aria-hidden="true"><i class="real" id="b-br"></i><i class="imag" id="b-bi"></i></div>
+      <div class="split-legend mono"><span class="r">β_real <output id="v-br">—</output></span><span class="i">β_imag <output id="v-bi">—</output></span></div>
     </div>
+    <div class="metric">
+      <div class="m-head"><span class="m-name">Selective awakening</span><span class="m-sym">am_gate</span><output class="m-val mono" id="v-am">—</output></div>
+      <div class="bar gate"><i id="b-am"></i><span class="tick" id="t-am" hidden></span></div>
+      <p class="m-sub mono" id="s-am"></p>
+    </div>
+    <div class="metric">
+      <div class="m-head"><span class="m-name">Epistemic certainty</span><span class="m-sym">I_know</span><output class="m-val mono" id="v-ik">—</output></div>
+      <div class="bar gate"><i id="b-ik"></i></div>
+    </div>
+    <div class="metric">
+      <div class="m-head"><span class="m-name">Abstention</span><span class="m-sym">abstain_gate</span><output class="m-val mono" id="v-ab">—</output></div>
+      <div class="bar gate soft"><i id="b-ab"></i></div>
+    </div>
+    <div class="metric stail" id="stail">
+      <div class="m-head"><span class="m-name">Longitudinal drift</span><span class="m-sym">s_tail</span><output class="m-val mono" id="v-st">—</output></div>
+      <div class="meter"><i id="b-st"></i><span class="tau" id="tauMark" hidden></span></div>
+      <p class="m-sub mono" id="s-st"></p>
+    </div>
+  </section>
 
-    <section class="r-sec reading" aria-label="Current reading">
-      <p class="reading-text" id="readingText">—</p>
-      <dl class="focus" id="focusList"></dl>
-      <p class="src mono" id="srcLine"></p>
-    </section>
-
-    <section class="r-sec" aria-labelledby="secState">
-      <h3 class="label" id="secState">State Continuity</h3>
-      <div class="metric" data-k="kv">
-        <div class="m-head"><span class="m-name">KV Context</span><span class="m-sym">kv_tokens</span><output class="m-val mono" id="v-kv">—</output></div>
-        <div class="bar kv"><i id="b-kv"></i></div>
-      </div>
-      <div class="metric" data-k="sReal">
-        <div class="m-head"><span class="m-name">Reality Memory</span><span class="m-sym">‖S<sub>real</sub>‖<sub>F</sub></span><output class="m-val mono" id="v-sReal">—</output></div>
-        <div class="bar real"><i id="b-sReal"></i></div>
-      </div>
-      <div class="metric" data-k="sImag">
-        <div class="m-head"><span class="m-name">Imagination Buffer</span><span class="m-sym">‖S<sub>imag</sub>‖<sub>F</sub></span><output class="m-val mono" id="v-sImag">—</output></div>
-        <div class="bar imag"><i id="b-sImag"></i></div>
-      </div>
-      <div class="metric" data-k="sLong">
-        <div class="m-head"><span class="m-name">Longitudinal Self</span><span class="m-sym">‖S<sub>long</sub>‖<sub>F</sub></span><output class="m-val mono" id="v-sLong">—</output></div>
-        <div class="bar long"><i id="b-sLong"></i></div>
-      </div>
-    </section>
-
-    <section class="r-sec" aria-labelledby="secGates">
-      <h3 class="label" id="secGates">Epistemic &amp; Modal Gates</h3>
+  <section class="r-sec" id="secPadBox" aria-labelledby="secPad">
+    <div class="m-head" style="margin-bottom:10px">
+      <h3 class="label" id="secPad" style="margin:0">Affect &amp; Empowerment</h3>
+      <span class="cog-badge mono" id="cogBadge">—</span>
+    </div>
+    <div class="pad">
+      <div class="pad-row"><span class="m-name">Valence</span><div class="axis"><i id="b-pp"></i></div><output class="mono" id="v-pp">—</output></div>
+      <div class="pad-row"><span class="m-name">Arousal</span><div class="axis"><i id="b-pa"></i></div><output class="mono" id="v-pa">—</output></div>
+      <div class="pad-row"><span class="m-name">Empowerment</span><div class="axis"><i id="b-pd"></i></div><output class="mono" id="v-pd">—</output></div>
+    </div>
+    <div class="cog-metrics" id="cogMetrics">
       <div class="metric">
-        <div class="m-head"><span class="m-name">Write routing</span><span class="m-sym">β<sub>real</sub> : β<sub>imag</sub></span></div>
-        <div class="split" aria-hidden="true"><i class="real" id="b-br"></i><i class="imag" id="b-bi"></i></div>
-        <div class="split-legend mono"><span class="r">β_real <output id="v-br">—</output></span><span class="i">β_imag <output id="v-bi">—</output></span></div>
+        <div class="m-head"><span class="m-name">Agency MI</span><span class="m-sym">I(A;Z'|Z)</span><output class="m-val mono" id="v-emp">—</output></div>
+        <div class="bar gate"><i id="b-emp"></i></div>
       </div>
-      <div class="metric">
-        <div class="m-head"><span class="m-name">Selective awakening</span><span class="m-sym">am_gate</span><output class="m-val mono" id="v-am">—</output></div>
-        <div class="bar gate"><i id="b-am"></i><span class="tick" id="t-am" hidden></span></div>
-        <p class="m-sub mono" id="s-am"></p>
-      </div>
-      <div class="metric">
-        <div class="m-head"><span class="m-name">Epistemic certainty</span><span class="m-sym">I_know</span><output class="m-val mono" id="v-ik">—</output></div>
-        <div class="bar gate"><i id="b-ik"></i></div>
+      <div class="metric" id="sycRow">
+        <div class="m-head"><span class="m-name">Sycophancy trap</span><span class="m-sym">wirehead</span><output class="m-val mono" id="v-syc">—</output></div>
+        <div class="bar gate soft"><i id="b-syc"></i></div>
       </div>
       <div class="metric">
-        <div class="m-head"><span class="m-name">Abstention</span><span class="m-sym">abstain_gate</span><output class="m-val mono" id="v-ab">—</output></div>
-        <div class="bar gate soft"><i id="b-ab"></i></div>
+        <div class="m-head"><span class="m-name">Wundt curiosity</span><span class="m-sym">reducible</span><output class="m-val mono" id="v-cur">—</output></div>
+        <div class="bar gate"><i id="b-cur"></i></div>
       </div>
-      <div class="metric stail" id="stail">
-        <div class="m-head"><span class="m-name">Longitudinal drift</span><span class="m-sym">s_tail</span><output class="m-val mono" id="v-st">—</output></div>
-        <div class="meter"><i id="b-st"></i><span class="tau" id="tauMark" hidden></span></div>
-        <p class="m-sub mono" id="s-st"></p>
-      </div>
-    </section>
+      <p class="m-sub mono" id="s-cog"></p>
+    </div>
+  </section>
 
-    <section class="r-sec" aria-labelledby="secPad">
-      <div class="m-head" style="margin-bottom:10px">
-        <h3 class="label" id="secPad" style="margin:0">Affect &amp; Empowerment</h3>
-        <span class="cog-badge mono" id="cogBadge">—</span>
-      </div>
-      <div class="pad">
-        <div class="pad-row"><span class="m-name">Valence</span><div class="axis"><i id="b-pp"></i></div><output class="mono" id="v-pp">—</output></div>
-        <div class="pad-row"><span class="m-name">Arousal</span><div class="axis"><i id="b-pa"></i></div><output class="mono" id="v-pa">—</output></div>
-        <div class="pad-row"><span class="m-name">Empowerment</span><div class="axis"><i id="b-pd"></i></div><output class="mono" id="v-pd">—</output></div>
-      </div>
-      <div class="cog-metrics" id="cogMetrics">
-        <div class="metric">
-          <div class="m-head"><span class="m-name">Agency MI</span><span class="m-sym">I(A;Z'|Z)</span><output class="m-val mono" id="v-emp">—</output></div>
-          <div class="bar gate"><i id="b-emp"></i></div>
-        </div>
-        <div class="metric" id="sycRow">
-          <div class="m-head"><span class="m-name">Sycophancy trap</span><span class="m-sym">wirehead</span><output class="m-val mono" id="v-syc">—</output></div>
-          <div class="bar gate soft"><i id="b-syc"></i></div>
-        </div>
-        <div class="metric">
-          <div class="m-head"><span class="m-name">Wundt curiosity</span><span class="m-sym">reducible</span><output class="m-val mono" id="v-cur">—</output></div>
-          <div class="bar gate"><i id="b-cur"></i></div>
-        </div>
-        <p class="m-sub mono" id="s-cog"></p>
-      </div>
-    </section>
+  <section class="r-sec" id="secWmBox" aria-labelledby="secWm">
+    <div class="m-head" style="margin-bottom:10px">
+      <h3 class="label" id="secWm" style="margin:0">G-SADL World Model</h3>
+      <span class="cog-badge mono" id="wmBadge">—</span>
+    </div>
+    <div class="metric">
+      <div class="m-head"><span class="m-name">Pre-Cosine context</span><span class="m-sym">cos(u<sub>c</sub>)</span><output class="m-val mono" id="v-wm-uc">—</output></div>
+      <div class="bar gate"><i id="b-wm-uc"></i></div>
+    </div>
+    <div class="metric">
+      <div class="m-head"><span class="m-name">Causal manifold</span><span class="m-sym">‖z<sub>causal</sub>‖</span><output class="m-val mono" id="v-wm-zc">—</output></div>
+      <div class="bar real"><i id="b-wm-zc"></i></div>
+    </div>
+    <div class="metric">
+      <div class="m-head"><span class="m-name">Ensemble epistemic</span><span class="m-sym">I<sub>epi</sub></span><output class="m-val mono" id="v-wm-epi">—</output></div>
+      <div class="bar gate soft"><i id="b-wm-epi"></i></div>
+    </div>
+    <p class="m-sub mono" id="s-wm"></p>
+  </section>
 
-    <section class="r-sec" aria-labelledby="secWm">
-      <div class="m-head" style="margin-bottom:10px">
-        <h3 class="label" id="secWm" style="margin:0">G-SADL World Model</h3>
-        <span class="cog-badge mono" id="wmBadge">—</span>
-      </div>
-      <div class="metric">
-        <div class="m-head"><span class="m-name">Pre-Cosine context</span><span class="m-sym">cos(u<sub>c</sub>)</span><output class="m-val mono" id="v-wm-uc">—</output></div>
-        <div class="bar gate"><i id="b-wm-uc"></i></div>
-      </div>
-      <div class="metric">
-        <div class="m-head"><span class="m-name">Causal manifold</span><span class="m-sym">‖z<sub>causal</sub>‖</span><output class="m-val mono" id="v-wm-zc">—</output></div>
-        <div class="bar real"><i id="b-wm-zc"></i></div>
-      </div>
-      <div class="metric">
-        <div class="m-head"><span class="m-name">Ensemble epistemic</span><span class="m-sym">I<sub>epi</sub></span><output class="m-val mono" id="v-wm-epi">—</output></div>
-        <div class="bar gate soft"><i id="b-wm-epi"></i></div>
-      </div>
-      <p class="m-sub mono" id="s-wm"></p>
-    </section>
-
-    <section class="r-sec arch" aria-labelledby="secArch">
-      <h3 class="label" id="secArch">Verified Architecture</h3>
-      <div class="arch-grid" id="archGrid"></div>
-      <details class="more">
-        <summary>All verified metrics</summary>
-        <dl class="more-list mono" id="moreList"></dl>
-      </details>
-      <p class="soul-note">Lume is Soul #01 of the HyperSoul character architecture: one shared frozen Lume-2B base, and a hot-swappable ~1% native Soul Graft for each character.</p>
-    </section>
-  </aside>
-</main>
-
-<button type="button" class="rail-toggle" id="railToggle" aria-controls="rail" aria-expanded="false">
-  <span class="micro">Telemetry</span>
-  <span class="mini mono" id="railMini">—</span>
-  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</button>
+  <section class="r-sec arch" aria-labelledby="secArch">
+    <h3 class="label" id="secArch">Verified Architecture</h3>
+    <div class="arch-grid" id="archGrid"></div>
+    <details class="more">
+      <summary>All verified metrics</summary>
+      <dl class="more-list mono" id="moreList"></dl>
+    </details>
+    <p class="soul-note">Lume is Soul #01 of the HyperSoul character architecture: one shared frozen Lume-2B base, and a hot-swappable ~1% native Soul Graft for each character.</p>
+  </section>
+</aside>
 
 <dialog class="dlg" id="connectDialog" aria-labelledby="dlgTitle">
   <form method="dialog" class="dlg-body" id="connectForm">

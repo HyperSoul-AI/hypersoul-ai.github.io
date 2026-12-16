@@ -859,7 +859,6 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
 (() => {
   const $ = (id) => document.getElementById(id);
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const mobileQuery = window.matchMedia('(max-width: 1023px)');
 
   /* ---------- small helpers ---------- */
   function h(tag, attrs, ...kids) {
@@ -1356,6 +1355,10 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
     maxTokens: 512,
     temperature: 0.35,
     live: { items: [], tele: tele({}), committed: null, reading: '', src: '' },
+    lastActivity: Date.now(),
+    autoPresence: false,
+    autoStage: 0,
+    ritual: null,
   };
 
   /* ---------- rail ---------- */
@@ -1477,37 +1480,257 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
     if (isNum(t.amGate)) mini.push(`am ${f3(t.amGate)}`);
     if (isNum(t.sTail)) mini.push(`s_tail ${fx(t.sTail, 3)}`);
     $('railMini').textContent = mini.join(' · ');
+    updateMindField(t);
+    updateSpine(t);
   }
 
-  /* ---------- thread ---------- */
+  /* ---------- Living Mind-Field + continuity spine (pure telemetry → geometry) ---------- */
+  const LN5 = Math.log(5);
+  const clampS = (x) => Math.max(-1, Math.min(1, x));
+
+  function updateMindField(t) {
+    const mf = $('mindField');
+    if (!mf) return;
+    const cog = t.cog && typeof t.cog === 'object' ? t.cog : null;
+    const wm = t.wm && typeof t.wm === 'object' ? t.wm : null;
+    const pad = t.pad || {};
+    const padScale = cog ? 1 : 5;
+    const val = cog && isNum(cog.va_valence) ? clampS(cog.va_valence) : isNum(pad.p) ? clampS(pad.p / padScale) : null;
+    const aro = cog && isNum(cog.va_arousal) ? clampS(cog.va_arousal) : isNum(pad.a) ? clampS(pad.a / padScale) : null;
+    const ang = cog ? num(cog.va_angle_deg) : null;
+    const emp = cog ? num(cog.empowerment_nats) : null;
+    const cur = cog ? num(cog.wundt_curiosity) : null;
+    const syc = cog ? num(cog.sycophancy_risk) : null;
+    const guard = cog && typeof cog.causal_guard === 'string' ? cog.causal_guard : null;
+    const uc = wm && wm.has_prev_turn ? num(wm.pre_cosine_continuity) : null;
+    const any = [val, aro, emp, cur, t.sReal, t.sImag].some(isNum);
+
+    mf.dataset.state = any ? 'live' : 'idle';
+    const st = mf.style;
+    st.setProperty('--mf-hue', String(Math.round(200 - 45 * (isNum(val) ? val : 0))));
+    st.setProperty('--mf-period', `${Math.min(8, Math.max(2.4, 7 - 4.5 * Math.abs(isNum(aro) ? aro : 0))).toFixed(2)}s`);
+    st.setProperty('--mf-spin', `${(26 - 18 * clamp01(isNum(cur) ? cur : 0.2)).toFixed(1)}s`);
+    st.setProperty('--mf-cur', (isNum(cur) ? 0.2 + 0.8 * clamp01(cur) : 0.25).toFixed(2));
+    st.setProperty('--mf-core', (0.45 + 0.75 * clamp01(isNum(t.sReal) ? t.sReal / scale.norm : 0)).toFixed(3));
+    st.setProperty('--mf-haze', clamp01(isNum(t.sImag) ? t.sImag / 60 : 0).toFixed(3));
+    const lit = isNum(emp) ? 1 + Math.round(4 * clamp01(emp / LN5)) : any ? 1 : 0;
+    mf.querySelectorAll('.mf-ring').forEach((r, i) => r.classList.toggle('on', i < lit));
+    mf.dataset.guard = guard && guard !== 'none' ? '1' : isNum(syc) && syc >= 0.5 ? 'risk' : '0';
+    const tilt = -12 - (isNum(uc) ? (Math.acos(clampS(uc)) * 180) / Math.PI : 0);
+    $('mfOrbitTilt').style.transform = `rotate(${tilt.toFixed(1)}deg)`;
+    $('mfNeedle').style.transform = `rotate(${(isNum(ang) ? -ang : 0).toFixed(1)}deg)`;
+
+    const rd = (id, txt) => { const el = $(id); el.textContent = txt; el.classList.toggle('na', txt === '—'); };
+    rd('mfV', isNum(val) ? `${val >= 0 ? '+' : ''}${val.toFixed(2)}` : '—');
+    rd('mfA', isNum(aro) ? `${aro >= 0 ? '+' : ''}${aro.toFixed(2)}` : '—');
+    rd('mfE', isNum(emp) ? `${emp.toFixed(2)} nats` : '—');
+    rd('mfC', fx(cur, 2));
+    rd('mfI', guard && guard !== 'none' ? `guard · ${guard}` : isNum(syc) ? `syc ${syc.toFixed(2)}` : '—');
+    rd('mfU', isNum(uc) ? uc.toFixed(3) : wm && wm.active && !wm.has_prev_turn ? 'anchor' : '—');
+
+    const intent = cog && typeof cog.intent === 'string' && cog.intent ? cog.intent.replace(/_/g, ' ').toLowerCase() : null;
+    const label = cog ? [cog.affect_label, intent].filter(Boolean).join(' · ') : '';
+    $('mfLabel').textContent = label || (any ? 'Affect not reported for this state' : 'Awaiting first breath');
+    const sub = [];
+    if (isNum(ang)) sub.push(`θ ${ang.toFixed(0)}°`);
+    if (cog && isNum(cog.estimated_horizon_h)) sub.push(`τ ${cog.estimated_horizon_h.toFixed(1)}h`);
+    if (cog && isNum(cog.intent_confidence)) sub.push(`intent ${(cog.intent_confidence * 100).toFixed(0)}%`);
+    if (!sub.length && isNum(t.sReal)) sub.push(`‖S_real‖ ${t.sReal.toFixed(2)}`);
+    if (isNum(t.sImag) && t.sImag > 0) sub.push(`‖S_imag‖ ${t.sImag.toFixed(2)}`);
+    $('mfSub').textContent = sub.length ? sub.join(' · ') : 'The field responds only to live telemetry';
+  }
+
+  function updateSpine(t) {
+    const k = isNum(t.sReal) && t.sReal > 0 ? 0.25 + 0.75 * clamp01(t.sReal / scale.norm) : 0;
+    $('spine').style.setProperty('--spine-k', k.toFixed(3));
+    $('spineLbl').textContent = `‖S_real‖ ${isNum(t.sReal) ? t.sReal.toFixed(2) : '—'}`;
+  }
+  function pulseSpine() {
+    const sp = $('spine');
+    sp.classList.remove('glow');
+    void sp.offsetWidth;
+    sp.classList.add('glow');
+  }
+
+  /* ---------- Inspect Telemetry drawer (slide-over at every width) ---------- */
+  function setRail(open, focusClose = true) {
+    const rail = $('rail');
+    rail.classList.toggle('open', open);
+    rail.setAttribute('aria-hidden', String(!open));
+    rail.inert = !open;
+    $('scrim').hidden = !open;
+    $('inspectBtn').setAttribute('aria-expanded', String(open));
+    if (open) { if (focusClose) $('railClose').focus({ preventScroll: true }); }
+    else if (rail.contains(document.activeElement)) $('inspectBtn').focus({ preventScroll: true });
+  }
+  function openDrawerAt(secId) {
+    setRail(true, false);
+    $('railClose').focus({ preventScroll: true });
+    const sec = $(secId);
+    if (!sec) return;
+    const rail = $('rail');
+    rail.scrollTo({ top: Math.max(0, sec.offsetTop - 14), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    sec.classList.remove('flash');
+    void sec.offsetWidth;
+    sec.classList.add('flash');
+  }
+
+  /* ---------- silence clock + Auto-Presence (real /tick_idle after real silence) ---------- */
+  const AUTO_STEPS = [1, 2.5, 6, 12];
+  const AUTO_AFTER_S = 75;
+  function fmtSilence(s) {
+    if (s < 60) return `${s}s`;
+    const m = Math.floor(s / 60);
+    if (m < 60) return `${m}m ${String(s % 60).padStart(2, '0')}s`;
+    return `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, '0')}m`;
+  }
+  function silenceTick() {
+    if (S.view !== 'live' || document.hidden) return;
+    const s = Math.max(0, Math.floor((Date.now() - S.lastActivity) / 1000));
+    let txt = `Silence · ${fmtSilence(s)}`;
+    if (S.autoPresence) {
+      const next = AUTO_STEPS[S.autoStage];
+      const spoken = S.live.items.some((x) => x.kind === 'user');
+      if (!spoken) txt += ' · auto waits for a first exchange';
+      else if (next == null) txt += ' · auto-presence resting';
+      else if (S.busy) txt += ' · listening';
+      else {
+        const left = AUTO_AFTER_S - s;
+        txt += left > 0 ? ` · auto +${next}h in ${left}s` : ` · auto +${next}h`;
+        if (left <= 0 && S.status === 'online') {
+          S.autoStage += 1;
+          runIdleTick(next, { auto: true });
+        }
+      }
+    }
+    $('silenceText').textContent = txt;
+  }
+  function touch() {
+    S.lastActivity = Date.now();
+    S.autoStage = 0;
+  }
+
+  /* ---------- the living stage ---------- */
   const thread = $('thread');
+  const nodeOf = new WeakMap();
+  /* phenomenon badges use heuristic cut-offs read off the verified traces; every tooltip states its rule */
+  const PHEN = { amMax: 0.45, abstain: 0.6, uc: 0.85 };
+  const SVGNS = 'http://www.w3.org/2000/svg';
+
+  function stageEnd(force) {
+    const doc = document.scrollingElement || document.documentElement;
+    if (!force && doc.scrollHeight - (window.scrollY + window.innerHeight) > 320) return;
+    requestAnimationFrame(() => window.scrollTo({ top: doc.scrollHeight, behavior: reduceMotion.matches ? 'auto' : 'smooth' }));
+  }
+
+  function phenomena(it) {
+    const tr = it.turn;
+    const t = tr && tr.telemetry;
+    if (!t || tr.smzero || t.smzero_ablation) return [];
+    const c = t.cognitive_state && typeof t.cognitive_state === 'object' ? t.cognitive_state : null;
+    const w = t.world_model && typeof t.world_model === 'object' ? t.world_model : null;
+    const out = [];
+    if (isNum(t.am_gate_max) && t.am_gate_max >= PHEN.amMax) {
+      out.push({ cls: 'mem', label: 'Memory Awakened', val: `am_gate ${f3(t.am_gate_max)}`, sec: 'secGatesBox',
+        tip: `am_gate_max ${f3(t.am_gate_max)} ≥ ${PHEN.amMax} (heuristic threshold): the associative-memory gate opened and she consulted her internal memory for this reply. It does not by itself mean a fact was found. Click to inspect the gates.` });
+    } else if ((isNum(t.abstain_gate_mean) && t.abstain_gate_mean >= PHEN.abstain) || (c && c.intent === 'HONEST_ABSTAIN')) {
+      const viaIntent = !(isNum(t.abstain_gate_mean) && t.abstain_gate_mean >= PHEN.abstain);
+      out.push({ cls: 'honest', label: 'Honest Boundary', val: viaIntent ? `HONEST_ABSTAIN ${isNum(c.intent_confidence) ? Math.round(c.intent_confidence * 100) + '%' : ''}`.trim() : `abstain ${f3(t.abstain_gate_mean)}`, sec: viaIntent ? 'secPadBox' : 'secGatesBox',
+        tip: viaIntent
+          ? `cognitive_state.intent = "HONEST_ABSTAIN" (${isNum(c.intent_confidence) ? (c.intent_confidence * 100).toFixed(1) + '%' : 'active'}): she refused to guess or fabricate an unstored fact. Click to inspect.`
+          : `abstain_gate ${f3(t.abstain_gate_mean)} ≥ ${PHEN.abstain} (heuristic threshold) without a memory awakening: the epistemic gate leaned toward not-knowing. Click to inspect the gates.` });
+    }
+    if (c && typeof c.causal_guard === 'string' && c.causal_guard && c.causal_guard !== 'none') {
+      out.push({ cls: 'guard', label: 'Integrity Held', val: `guard ${c.causal_guard}`, sec: 'secPadBox',
+        tip: `cognitive_state.causal_guard = "${c.causal_guard}" (shown whenever it is not "none"). Click to inspect the internal drive.` });
+    }
+    if (w && w.has_prev_turn && isNum(w.pre_cosine_continuity) && w.pre_cosine_continuity < PHEN.uc) {
+      out.push({ cls: 'shift', label: 'World Shift', val: `u_c ${f3(w.pre_cosine_continuity)}`, sec: 'secWmBox',
+        tip: `world_model.pre_cosine_continuity ${f4(w.pre_cosine_continuity)} < ${PHEN.uc} (heuristic threshold) against the previous turn. Click to inspect the world model.` });
+    }
+    return out;
+  }
+  const isMem = (it) => phenomena(it).some((p) => p.cls === 'mem');
+  const abEligible = (it) => S.view === 'live' && !!it.prompt && it.prompt.mode === 'chat' && !it.prompt.smzero
+    && !!(it.turn && it.turn.telemetry) && (it.recall || isMem(it)) && (!it.ab || !!it.ab.error);
+
+  function svgEye() {
+    const s = document.createElementNS(SVGNS, 'svg');
+    s.setAttribute('viewBox', '0 0 16 16');
+    s.setAttribute('aria-hidden', 'true');
+    const p = document.createElementNS(SVGNS, 'path');
+    p.setAttribute('d', 'M1.5 8s2.4-4.2 6.5-4.2S14.5 8 14.5 8s-2.4 4.2-6.5 4.2S1.5 8 1.5 8zM2.5 13.5l11-11');
+    p.setAttribute('fill', 'none');
+    p.setAttribute('stroke', 'currentColor');
+    p.setAttribute('stroke-width', '1.4');
+    p.setAttribute('stroke-linecap', 'round');
+    s.append(p);
+    return s;
+  }
+
+  function badgeEl(p) {
+    return h('button', { type: 'button', class: `phen ${p.cls}`, title: p.tip, 'aria-label': `${p.label}, ${p.val}. Inspect telemetry`, onclick: () => openDrawerAt(p.sec) },
+      h('i', { 'aria-hidden': 'true' }), p.label, h('span', null, p.val));
+  }
+
+  function abStats(t) {
+    const x = t || {};
+    return h('dl', null, [['am_gate', f3(x.am_gate_mean)], ['am_gate_max', f3(x.am_gate_max)], ['I_know', f3(x.know_prob_mean)], ['abstain', f3(x.abstain_gate_mean)]]
+      .flatMap(([k, v]) => [h('dt', null, k), h('dd', null, v)]));
+  }
+  function renderAB(it) {
+    const ab = it.ab;
+    if (!ab) return null;
+    if (ab.pending) return h('div', { class: 'ab' }, h('p', { class: 'ab-run' }, 'Opening a clean room (KV → 0), then asking the same prompt with S_real blindfolded…'));
+    if (ab.error) return h('div', { class: 'ab' }, h('p', { class: 'ab-run' }, `Blindfold run failed: ${ab.error}`));
+    return h('div', { class: 'ab' },
+      h('div', { class: 'ab-col' }, h('h4', null, 'With S_real'), h('p', { lang: it.lang || null }, it.text), abStats(it.turn && it.turn.telemetry)),
+      h('div', { class: 'ab-col blind' }, h('h4', null, 'Blindfolded · smzero'), h('p', { lang: hasCJK(ab.text) ? 'zh' : null }, ab.text), abStats(ab.telemetry)),
+      h('p', { class: 'ab-note' }, ab.note));
+  }
 
   function renderItem(it) {
     switch (it.kind) {
       case 'user': {
+        const drift = it.cls === 'hyp' || it.mode === 'hypothetical';
+        const smz = it.cls === 'smz' || !!it.smzero;
         const tag = it.summary ? `Prompt summary · not recorded${it.tag ? ` · ${it.tag}` : ''}` : it.tag;
-        return h('li', { class: `msg user ${it.cls || ''}` },
-          h('div', { class: 'col' },
-            tag ? h('span', { class: 'tagline' }, tag) : null,
-            h('div', { class: `bubble${it.summary ? ' summary' : ''}`, lang: it.lang || null }, it.text)));
+        return h('li', { class: `ent you${drift ? ' drift' : ''}${smz ? ' smz' : ''}` },
+          h('span', { class: 'who' }, tag ? `You · ${tag}` : 'You'),
+          h('p', { class: `utt${it.summary ? ' summary' : ''}`, lang: it.lang || null }, it.text));
       }
-      case 'asst':
-        return h('li', { class: `msg asst ${it.cls || ''}` },
-          h('img', { class: 'avatar', src: 'logo.jpg', width: 26, height: 26, alt: '' }),
-          h('div', { class: 'col' },
-            h('span', { class: 'tagline' }, it.tag || charName()),
-            h('div', { class: 'bubble', lang: it.lang || null }, it.cls === 'err' ? it.text : richText(it.text)),
-            it.meta ? h('span', { class: `meta mono${it.hit === true ? ' hit' : ''}` }, it.meta) : null,
-            it.actions ? h('div', { class: 'actions' }, it.actions.map((a) => h('button', { type: 'button', class: a.primary ? 'ctl' : 'ctl subtle', onclick: a.run }, a.label))) : null));
+      case 'asst': {
+        const cls = ['ent', 'lume', it.cls === 'hyp' ? 'drift' : '', it.cls === 'smz' ? 'smz' : '', it.cls === 'err' ? 'err' : '', it.cls === 'proactive' ? 'proactive' : ''].filter(Boolean).join(' ');
+        const badges = it.cls === 'err' ? [] : phenomena(it).map(badgeEl);
+        const acts = [];
+        if (abEligible(it)) {
+          acts.push(h('button', {
+            type: 'button', class: 'ab-pill', disabled: S.busy || null,
+            title: 'Ask the same prompt again in a clean room (New Day, KV → 0) with S_real muted (smzero_ablation: true). The blindfold run is never committed.',
+            onclick: () => runBlindfold(it),
+          }, svgEye(), it.ab && it.ab.error ? 'Retry Blindfold S_real (A/B)' : 'Blindfold S_real (A/B)'));
+        }
+        if (it.actions) acts.push(...it.actions.map((a) => h('button', { type: 'button', class: a.primary ? 'ctl' : 'ctl subtle', onclick: a.run }, a.label)));
+        return h('li', { class: cls },
+          it.bridge != null ? h('div', { class: 'dt-bridge' }, h('b', null, `Δt +${it.bridge}h`), h('span', null, it.bridgeNote || 'silence')) : null,
+          h('div', { class: 'who-row' }, h('span', { class: 'who' }, it.tag || charName()), badges),
+          h('p', { class: 'utt', lang: it.lang || null }, it.cls === 'err' ? it.text : richText(it.text)),
+          it.meta ? h('span', { class: `meta mono${it.hit === true ? ' hit' : ''}` }, it.meta) : null,
+          acts.length ? h('div', { class: 'actions' }, acts) : null,
+          renderAB(it));
+      }
       case 'typing':
-        return h('li', { class: 'msg asst typing', 'aria-label': `${charName()} is replying` },
-          h('img', { class: 'avatar', src: 'logo.jpg', width: 26, height: 26, alt: '' }),
-          h('div', { class: 'col' }, h('div', { class: 'bubble' }, h('i'), h('i'), h('i'))));
+        return h('li', { class: `ent lume typing${it.drift ? ' drift' : ''}`, 'aria-label': it.label || `${charName()} is replying` },
+          h('span', { class: 'who' }, it.label || charName()),
+          h('span', { class: 'dots3', 'aria-hidden': 'true' }, h('i'), h('i'), h('i')));
       case 'boundary': return renderBoundary(it);
       case 'marker': return h('li', { class: 'marker' }, h('span', null, it.text));
+      case 'silence':
+        return h('li', { class: 'silence-ent' }, h('em', null, it.text), it.meta ? h('span', { class: 'mono' }, it.meta) : null);
       case 'evidence': return h('li', { class: 'evidence' }, it.render());
       case 'empty':
-        return h('li', { class: 'empty' }, h('p', { class: 'micro' }, it.kicker), h('p', null, it.text));
+        if (it.welcome) return renderWelcome();
+        return h('li', { class: 'welcome' }, h('p', { class: 'w-k' }, it.kicker), h('p', { class: 'w-p' }, it.text));
       default: return h('li', null);
     }
   }
@@ -1518,41 +1741,65 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
     if (r && it.cold) {
       rows.push(['kv_tokens', `${r.kv_tokens_before} → `, h('b', null, String(r.kv_tokens_after))]);
       rows.push(['S_real', `${f4(r.s_real_norm_before)} → `, h('b', null, normOrZero(r.s_real_norm_after))]);
-      rows.push(['S_imag', `${f4(r.s_imag_norm_before)} → `, h('span', { class: 'imag-z' }, normOrZero(r.s_imag_norm_after))]);
+      rows.push(['S_imag', `${f4(r.s_imag_norm_before)} → `, h('span', { class: 'gone' }, normOrZero(r.s_imag_norm_after))]);
     } else if (r) {
       rows.push(['kv_tokens', `${r.kv_tokens_before} → `, h('b', null, String(r.kv_tokens_after))]);
-      rows.push(['S_imag', `${normOrZero(r.s_imag_norm_before)} → `, h('span', { class: 'imag-z' }, normOrZero(r.s_imag_norm_after))]);
-      rows.push(['S_real', `${normOrZero(r.s_real_norm_before)} → ${normOrZero(r.s_real_norm_after)} `, h('em', null, `(Δ = ${fmtDelta(r.s_real_abs_delta)})`)]);
+      rows.push(['S_imag', `${normOrZero(r.s_imag_norm_before)} → `, h('span', { class: 'gone' }, `${normOrZero(r.s_imag_norm_after)} · evaporated`)]);
+      rows.push(['S_real', `${normOrZero(r.s_real_norm_before)} → ${normOrZero(r.s_real_norm_after)} `, h('em', null, `(Δ = ${fmtDelta(r.s_real_abs_delta)}) · held`)]);
       if (isNum(r.s_long_norm_before)) rows.push(['S_long', `${normOrZero(r.s_long_norm_before)} → ${normOrZero(r.s_long_norm_after)}`]);
     }
-    return h('li', { class: `boundary${it.cold ? ' cold' : ''}` },
-      h('div', { class: 'b-line' }),
-      h('div', { class: 'b-core' },
-        h('p', { class: 'micro' }, it.title),
-        rows.length ? h('dl', { class: 'mono' }, rows.map(([k, ...v]) => h('div', null, h('dt', null, k), h('dd', null, ...v)))) : null,
-        it.note ? h('p', { class: 'b-note' }, it.note) : null));
+    const kicker = it.cold ? 'Cold Reset · reset_all' : it.ab ? 'Clean room · KV → 0' : `New Day · KV → 0${it.day ? ` · Day ${it.day}` : ''}`;
+    const line = it.cold ? 'Everything is released. The next word starts from nothing.'
+      : it.ab ? 'A clean context for the blindfold run, so the earlier answer is not in the KV window.'
+        : 'The working context is gone. What remains is what she carries inside.';
+    return h('li', { class: `veil${it.cold ? ' cold' : ''}` },
+      h('p', { class: 'nd-k' }, kicker),
+      h('p', { class: 'nd-t' }, line),
+      rows.length ? h('dl', null, rows.map(([k, ...v]) => h('div', null, h('dt', null, k), h('dd', null, ...v)))) : null,
+      it.note ? h('p', { class: 'b-note' }, it.note) : null);
   }
 
-  function scrollToNode(node) {
-    if (!node) return;
-    const top = Math.max(0, node.offsetTop - 14);
-    thread.scrollTo({ top, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+  function renderWelcome() {
+    const name = charName();
+    return h('li', { class: 'welcome' },
+      h('p', { class: 'w-k' }, 'Begin here'),
+      h('p', { class: 'w-t' }, `${name} is listening.`),
+      h('p', { class: 'w-p' }, 'Speak in your own words, or begin with a ritual. Each one runs on the live model only. Crossing a New Day wipes the KV context to zero, so anything she still knows afterwards comes from memory inside the model. This tab has its own private memory session.'),
+      h('div', { class: 'rituals' }, RITUALS.map((r, i) => h('button', {
+        type: 'button', class: `ritual ${r.cls || ''}`, disabled: S.busy || null, onclick: () => runRitual(r),
+      },
+      h('span', { class: 'r-n' }, `${String(i + 1).padStart(2, '0')} · ${r.kicker}`),
+      h('span', { class: 'r-t' }, r.title),
+      h('span', { class: 'r-d' }, r.desc),
+      h('span', { class: 'r-s' }, r.sig)))));
   }
-  function animateBars(root) {
-    root.querySelectorAll('[data-w]').forEach((el) => {
-      requestAnimationFrame(() => requestAnimationFrame(() => { el.style.transform = `scaleX(${(Number(el.dataset.w) / 100).toFixed(4)})`; }));
-    });
+
+  function mount(it) {
+    const li = renderItem(it);
+    nodeOf.set(it, li);
+    if (it.onMount) it.onMount(li);
+    return li;
   }
   function appendItems(items) {
     let first = null;
-    thread.querySelector('.empty')?.remove();
+    thread.querySelector(':scope > .welcome')?.remove();
     for (const it of items) {
-      const li = renderItem(it);
+      const li = mount(it);
       thread.append(li);
-      animateBars(li);
       if (!first) first = li;
     }
     return first;
+  }
+  function rerenderItem(it) {
+    const old = nodeOf.get(it);
+    if (!old || !old.isConnected) return;
+    const li = mount(it);
+    li.style.animation = 'none';
+    old.replaceWith(li);
+  }
+  function scrollToNode(node) {
+    if (!node || !node.isConnected) return;
+    node.scrollIntoView({ block: 'nearest', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
   }
 
   /* ---------- trace mode ---------- */
@@ -1612,9 +1859,7 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
       }
     }
     S.step = n;
-    if (reveal) $('canvas').scrollIntoView({ block: 'nearest', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
-    if (first) scrollToNode(first);
-    else thread.scrollTop = 0;
+    if (first && reveal) scrollToNode(first);
 
     const st = n > 0 ? sc.steps[n - 1] : null;
     if (st) renderRail(st.tele, st.reading, st.focus, `trace · ${st.src}`);
@@ -1833,40 +2078,86 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
   function pushLive(it) {
     S.live.items.push(it);
     updateCopyState();
-    return S.view === 'live' ? appendItems([it]) : null;
+    if (S.view !== 'live') return null;
+    if (it.kind === 'boundary' && !it.ab) {
+      renderLiveThread({ fold: true });
+      return nodeOf.get(it) || null;
+    }
+    const node = appendItems([it]);
+    syncRitualRow();
+    return node;
   }
 
   function refreshCharacterLabels() {
     if (S.view !== 'live') return;
-    $('chTitle').textContent = `Chat with ${charName()}`;
+    $('chTitle').textContent = `${charName()} is here.`;
     setHyp(S.hyp);
-    const empty = thread.querySelector('.empty');
-    if (empty) empty.replaceWith(renderItem(liveEmpty()));
+    const w = thread.querySelector(':scope > .welcome');
+    if (w) w.replaceWith(renderWelcome());
+    buildRituals();
   }
 
   function liveEmpty() {
-    return {
-      kind: 'empty', kicker: `Live · ${charName()}`,
-      text: `Say hello to ${charName()}, or try a quick experiment. Tell her something in your own words (2 or 4), then press 3: it wipes the KV context to zero before asking, so the answer can only come from memory inside the model. This browser tab has its own private memory session.`,
-    };
+    return { kind: 'empty', welcome: true };
   }
 
-  function renderLiveThread() {
+  /* days are split at every New Day / Cold Reset; the blindfold's clean room is not a new day */
+  function liveDays(items) {
+    const days = [[]];
+    for (const it of items) {
+      if (it.kind === 'boundary' && !it.ab) days.push([it]);
+      else days[days.length - 1].push(it);
+    }
+    return days;
+  }
+
+  function renderFog(day, n, end, latest) {
+    const body = day[0] && day[0].kind === 'boundary' && !day[0].ab ? day.slice(1) : day;
+    const utter = body.filter((x) => x.kind === 'user' || (x.kind === 'asst' && x.cls !== 'err')).length;
+    const imagined = body.filter((x) => (x.kind === 'user' && x.mode === 'hypothetical') || (x.kind === 'asst' && x.cls === 'hyp')).length;
+    const r = end && end.resp;
+    const bits = [`${utter} utterance${utter === 1 ? '' : 's'}`];
+    if (end && end.cold) bits.push('released by Cold Reset');
+    else if (r && isNum(r.kv_tokens_before)) bits.push(`KV ${r.kv_tokens_before} → ${r.kv_tokens_after}`);
+    if (imagined) bits.push(`${imagined} imagined · evaporated`);
+    const list = h('ol', { class: 'fog-list' });
+    for (const it of body) list.append(mount(it));
+    return h('li', { class: `fog${latest ? ' just-folded' : ''}` },
+      h('details', null,
+        h('summary', null, h('b', null, `Day ${n}`), h('span', null, bits.join(' · '))),
+        list));
+  }
+
+  function renderLiveThread({ fold = false } = {}) {
     thread.replaceChildren();
-    appendItems(S.live.items);
+    const days = liveDays(S.live.items);
+    const last = days.length - 1;
+    let n = 0;
+    days.forEach((day, i) => {
+      const hasBody = day.some((x) => !(x.kind === 'boundary' && !x.ab));
+      if (i < last) {
+        if (!hasBody) return;
+        n += 1;
+        thread.append(renderFog(day, n, days[i + 1][0], fold && i === last - 1));
+      } else {
+        if (day[0] && day[0].kind === 'boundary' && !day[0].cold) day[0].day = n + 1;
+        appendItems(day);
+      }
+    });
     if (!S.live.items.some((x) => x.kind === 'user')) thread.append(renderItem(liveEmpty()));
-    if (S.busy) showTyping();
-    thread.scrollTop = thread.scrollHeight;
+    if (S.busy && S.typingLabel !== undefined) showTyping(S.typingLabel);
+    syncRitualRow();
   }
 
-  function showTyping() {
+  function showTyping(label) {
     hideTyping();
-    const li = renderItem({ kind: 'typing' });
+    S.typingLabel = label || null;
+    const li = renderItem({ kind: 'typing', label: label || null, drift: !label && S.hyp });
     const note = h('span', { class: 'meta wake-note' }, S.backend.proto === 'gradio'
       ? 'Allocating a ZeroGPU slot… the first reply after idle can take up to a minute.'
       : 'Waking the live GPU container… the first reply after idle takes ~25 seconds.');
     note.hidden = true;
-    li.querySelector('.col').append(note);
+    li.append(note);
     S.typingTimer = setTimeout(() => { note.hidden = false; }, 6000);
     S.typingLi = li;
     thread.append(li);
@@ -1875,14 +2166,16 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
     clearTimeout(S.typingTimer);
     if (S.typingLi) S.typingLi.remove();
     S.typingLi = null;
+    S.typingLabel = undefined;
   }
 
   function setBusy(b) {
     S.busy = b;
-    for (const id of ['sendBtn', 'newSessBtn', 'coldBtn', 'modeReal', 'modeHyp', 'smzeroBtn', 'idleTickBtn', 'idleDt']) {
+    for (const id of ['sendBtn', 'newSessBtn', 'coldBtn', 'modeReal', 'modeHyp', 'smzeroBtn']) {
       if ($(id)) $(id).disabled = b;
     }
-    $('chips').querySelectorAll('button').forEach((c) => { c.disabled = b; });
+    document.querySelectorAll('.warp-stop, .ritual-pill, .ritual, .ab-pill').forEach((c) => { c.disabled = b; });
+    if (!b) document.querySelectorAll('.warp-stop[aria-busy]').forEach((c) => c.removeAttribute('aria-busy'));
   }
 
   function liveReading(t, prev) {
@@ -1914,18 +2207,49 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
     else if ((e.kind === 'waking' || e.kind === 'timeout' || e.kind === 'network') && S.status === 'online') { S.healthTry = 0; checkHealth(); }
   }
 
-  async function runChat(p) {
+  const asBackendError = (e) => (e instanceof BackendError ? e : new BackendError(String((e && e.message) || e), 'server'));
+  /* a failed item offers Retry: it removes itself from the log and the stage, then reruns */
+  function retryable(make, rerun) {
+    const item = make(() => {
+      const idx = S.live.items.indexOf(item);
+      if (idx >= 0) S.live.items.splice(idx, 1);
+      updateCopyState();
+      const li = nodeOf.get(item);
+      if (li && li.isConnected) li.remove();
+      rerun();
+    });
+    return item;
+  }
+
+  function parseReply(d, t0) {
+    const elapsedS = (performance.now() - t0) / 1000;
+    const choice = Array.isArray(d.choices) ? d.choices[0] : null;
+    const content = choice && choice.message && typeof choice.message.content === 'string' ? choice.message.content : null;
+    if (content == null) throw new BackendError('Response has no choices[0].message.content.', 'protocol');
+    return {
+      content,
+      t: d.hypersoul_telemetry && typeof d.hypersoul_telemetry === 'object' ? d.hypersoul_telemetry : null,
+      usage: d.usage && typeof d.usage === 'object' ? d.usage : null,
+      finishReason: choice.finish_reason != null ? String(choice.finish_reason) : null,
+      elapsedS,
+    };
+  }
+
+  async function runChat(p, { blindFirst = false } = {}) {
     setBusy(true);
-    if (S.view === 'live') { showTyping(); thread.scrollTo({ top: thread.scrollHeight, behavior: reduceMotion.matches ? 'auto' : 'smooth' }); }
+    if (S.view === 'live') { showTyping(); stageEnd(true); }
+    const kvBefore = S.live.committed && isNum(S.live.committed.kv) ? S.live.committed.kv : null;
+    const recall = !p.smzero && p.mode === 'chat' && kvBefore === 0 && S.live.items.some((x) => x.kind === 'boundary' && !x.cold);
     let item, ok = false;
-    const t0 = performance.now();
     try {
-      const d = await api.chat(S.backend, p);
-      const elapsedS = (performance.now() - t0) / 1000;
-      const choice = Array.isArray(d.choices) ? d.choices[0] : null;
-      const content = choice && choice.message && typeof choice.message.content === 'string' ? choice.message.content : null;
-      if (content == null) throw new BackendError('Response has no choices[0].message.content.', 'protocol');
-      const t = d.hypersoul_telemetry && typeof d.hypersoul_telemetry === 'object' ? d.hypersoul_telemetry : null;
+      let blind = null;
+      if (blindFirst && !p.smzero) {
+        const tb = performance.now();
+        blind = parseReply(await api.chat(S.backend, { ...p, smzero: true }), tb);
+      }
+      const t0 = performance.now();
+      const r = parseReply(await api.chat(S.backend, p), t0);
+      const t = r.t;
       const metaParts = [];
       if (t) {
         metaParts.push(`${t.mode}${t.smzero_ablation ? ' · smzero' : ''}`);
@@ -1933,18 +2257,26 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
         if (isNum(t.kv_tokens)) metaParts.push(`kv ${t.kv_tokens}`);
         if (isNum(t.turn_idx)) metaParts.push(`turn ${t.turn_idx}`);
       }
-      if (d.usage && isNum(d.usage.completion_tokens)) metaParts.push(`${d.usage.completion_tokens} tok`);
-      if (choice.finish_reason) metaParts.push(String(choice.finish_reason));
+      if (r.usage && isNum(r.usage.completion_tokens)) metaParts.push(`${r.usage.completion_tokens} tok`);
+      if (r.finishReason) metaParts.push(r.finishReason);
+      if (recall) metaParts.push('asked at KV 0');
       item = {
-        kind: 'asst', text: content || '(empty reply)', cls: p.smzero ? 'smz' : p.mode === 'hypothetical' ? 'hyp' : '',
-        tag: p.smzero ? `${charName()} · S_real muted · not committed` : p.mode === 'hypothetical' ? `${charName()} · Hypothetical · S_imag` : charName(),
+        kind: 'asst', text: r.content || '(empty reply)', cls: p.smzero ? 'smz' : p.mode === 'hypothetical' ? 'hyp' : '',
+        tag: p.smzero ? `${charName()} · blindfolded · not committed` : p.mode === 'hypothetical' ? `${charName()} · Imagination · S_imag` : charName(),
+        lang: hasCJK(r.content) ? 'zh' : null,
         meta: metaParts.join(' · '),
+        prompt: p, kvBefore, recall,
         turn: {
-          telemetry: t, usage: d.usage && typeof d.usage === 'object' ? d.usage : null,
-          finishReason: choice.finish_reason != null ? String(choice.finish_reason) : null, elapsedS,
+          telemetry: t, usage: r.usage, finishReason: r.finishReason, elapsedS: r.elapsedS,
           mode: p.mode, smzero: p.smzero, maxTokens: p.maxTokens, temperature: p.temperature,
         },
       };
+      if (blind) {
+        item.ab = {
+          text: blind.content || '(empty reply)', telemetry: blind.t, usage: blind.usage, finishReason: blind.finishReason, elapsedS: blind.elapsedS,
+          note: `The blindfold ran first, on the very same state (KV ${kvBefore ?? '—'} tokens), with S_real muted (smzero_ablation: true). It was an isolated snapshot and was never committed; then the same prompt was asked normally.`,
+        };
+      }
       if (t) {
         const nt = teleFromServer(t);
         S.live.reading = liveReading(t, S.live.committed);
@@ -1956,60 +2288,59 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
       ok = true;
       if (S.status !== 'online') { S.healthTry = 0; checkHealth(); }
     } catch (e) {
-      const err = e instanceof BackendError ? e : new BackendError(String(e && e.message || e), 'server');
-      let li = null;
-      item = errorItem(err, () => {
-        const idx = S.live.items.indexOf(item);
-        if (idx >= 0) S.live.items.splice(idx, 1);
-        updateCopyState();
-        if (li && li.isConnected) li.remove();
-        runChat(p);
-      });
-      item.onMount = (node) => { li = node; };
+      const err = asBackendError(e);
+      item = retryable((retry) => errorItem(err, retry), () => runChat(p, { blindFirst }));
       noteBackendFailure(err);
     } finally {
       hideTyping();
       setBusy(false);
     }
-    const node = pushLive(item);
-    if (node && item.onMount) item.onMount(node);
+    pushLive(item);
+    S.lastActivity = Date.now();
     if (S.view === 'live') {
       renderRail(S.live.tele, S.live.reading, [], S.live.src);
-      thread.scrollTo({ top: thread.scrollHeight, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+      stageEnd(true);
     }
     return ok;
   }
 
-  async function send(text) {
+  async function send(text, opts) {
     text = String(text || '').trim();
     if (!text || S.busy || S.view !== 'live') return false;
+    touch();
     const p = {
       sessionId: S.sid, message: text, mode: S.hyp ? 'hypothetical' : 'chat',
       smzero: S.smz, maxTokens: S.maxTokens, temperature: S.temperature,
     };
-    const tag = [S.hyp ? 'Hypothetical' : '', S.smz ? 'Counterfactual · S_real muted' : ''].filter(Boolean).join(' · ');
-    pushLive({ kind: 'user', text, cls: S.hyp ? 'hyp' : S.smz ? 'smz' : '', tag, lang: /[\u3400-\u9fff]/.test(text) ? 'zh' : null, mode: p.mode, smzero: p.smzero });
-    return runChat(p);
+    const tag = [S.hyp ? 'Imagination' : '', S.smz ? 'Blindfold · S_real muted' : ''].filter(Boolean).join(' · ');
+    pushLive({ kind: 'user', text, cls: S.hyp ? 'hyp' : S.smz ? 'smz' : '', tag, lang: hasCJK(text) ? 'zh' : null, mode: p.mode, smzero: p.smzero });
+    return runChat(p, opts);
+  }
+
+  function boundaryFromNewSession(r, extra) {
+    for (const k of ['kv_tokens_before', 'kv_tokens_after', 's_real_norm_before', 's_real_norm_after', 's_imag_norm_before', 's_imag_norm_after']) {
+      if (!isNum(r[k])) throw new BackendError(`new_session response is missing ${k}.`, 'protocol');
+    }
+    const nt = teleFromBoundary(r);
+    S.live.tele = nt;
+    S.live.committed = nt;
+    return {
+      kind: 'boundary', title: 'New Day · new_session', resp: r,
+      note: r.exists === false ? 'The server had no state for this session yet, so there was nothing to wipe.' : null,
+      ...extra,
+    };
   }
 
   async function sessionAction(action) {
     if (S.busy || S.view !== 'live') return false;
+    touch();
     setBusy(true);
     let item, ok = false;
     try {
       if (action === 'new_session') {
         const r = await api.newSession(S.backend, S.sid);
-        for (const k of ['kv_tokens_before', 'kv_tokens_after', 's_real_norm_before', 's_real_norm_after', 's_imag_norm_before', 's_imag_norm_after']) {
-          if (!isNum(r[k])) throw new BackendError(`new_session response is missing ${k}.`, 'protocol');
-        }
-        item = {
-          kind: 'boundary', title: 'Session boundary · new_session', resp: r,
-          note: r.exists === false ? 'The server had no state for this session yet, so there was nothing to wipe.' : null,
-        };
-        const nt = teleFromBoundary(r);
-        S.live.tele = nt;
-        S.live.committed = nt;
-        S.live.reading = `New session: KV ${r.kv_tokens_before} → ${r.kv_tokens_after}, S_imag ${normOrZero(r.s_imag_norm_before)} → ${normOrZero(r.s_imag_norm_after)}, S_real ${normOrZero(r.s_real_norm_before)} → ${normOrZero(r.s_real_norm_after)} (Δ = ${fmtDelta(r.s_real_abs_delta)}). Ask again to test zero-KV recall.`;
+        item = boundaryFromNewSession(r);
+        S.live.reading = `New Day: KV ${r.kv_tokens_before} → ${r.kv_tokens_after}, S_imag ${normOrZero(r.s_imag_norm_before)} → ${normOrZero(r.s_imag_norm_after)}, S_real ${normOrZero(r.s_real_norm_before)} → ${normOrZero(r.s_real_norm_after)} (Δ = ${fmtDelta(r.s_real_abs_delta)}). Ask again to test zero-KV recall.`;
       } else {
         const r = await api.reset(S.backend, S.sid);
         if (!r || r.ok !== true) throw new BackendError('Reset was not acknowledged by the server.', 'protocol');
@@ -2030,27 +2361,62 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
       }
       ok = true;
     } catch (e) {
-      const err = e instanceof BackendError ? e : new BackendError(String(e && e.message || e), 'server');
-      let li = null;
-      item = errorItem(err, () => {
-        const idx = S.live.items.indexOf(item);
-        if (idx >= 0) S.live.items.splice(idx, 1);
-        updateCopyState();
-        if (li && li.isConnected) li.remove();
-        sessionAction(action);
-      });
-      item.onMount = (node) => { li = node; };
+      const err = asBackendError(e);
+      item = retryable((retry) => errorItem(err, retry), () => sessionAction(action));
       noteBackendFailure(err);
     } finally {
       setBusy(false);
     }
     const node = pushLive(item);
-    if (node && item.onMount) item.onMount(node);
     if (S.view === 'live') {
       renderRail(S.live.tele, S.live.reading, [], S.live.src);
+      if (ok && action === 'new_session') pulseSpine();
       scrollToNode(node);
     }
     return ok;
+  }
+
+  /* Blindfold A/B on an earlier reply. smzero runs on a snapshot of the CURRENT state, whose KV window would
+     still hold the original answer, so the rerun first opens a clean room (new_session: KV → 0, S_real kept). */
+  async function runBlindfold(it) {
+    if (S.busy || S.view !== 'live' || !it.prompt) return;
+    touch();
+    it.ab = { pending: true };
+    rerenderItem(it);
+    setBusy(true);
+    let room = null;
+    try {
+      const r = await api.newSession(S.backend, S.sid);
+      room = boundaryFromNewSession(r, { ab: true, title: 'Clean room for blindfold · new_session' });
+      S.live.items.push(room);
+      const t0 = performance.now();
+      const b = parseReply(await api.chat(S.backend, { ...it.prompt, sessionId: S.sid, smzero: true }), t0);
+      const kvNote = isNum(it.kvBefore) && it.kvBefore !== 0
+        ? ` The original reply had ${it.kvBefore} tokens of KV context; the blindfold run had 0.`
+        : ' Both runs saw an empty KV window.';
+      it.ab = {
+        text: b.content || '(empty reply)', telemetry: b.t, usage: b.usage, finishReason: b.finishReason, elapsedS: b.elapsedS,
+        note: `Same prompt, asked again after a clean room (KV ${r.kv_tokens_before} → 0) with S_real muted (smzero_ablation: true). The blindfold run is an isolated snapshot and is never committed.${kvNote}`,
+      };
+      if (b.t) {
+        S.live.reading = liveReading(b.t, S.live.committed);
+        S.live.tele = teleFromServer(b.t);
+      }
+    } catch (e) {
+      const err = asBackendError(e);
+      it.ab = { error: friendly(err) };
+      noteBackendFailure(err);
+    } finally {
+      setBusy(false);
+    }
+    updateCopyState();
+    S.lastActivity = Date.now();
+    if (S.view === 'live') {
+      rerenderItem(it);
+      if (room) appendItems([room]);
+      renderRail(S.live.tele, S.live.reading, [], S.live.src);
+      scrollToNode(nodeOf.get(it));
+    }
   }
 
   function setHyp(on) {
@@ -2058,6 +2424,8 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
     $('modeReal').setAttribute('aria-pressed', String(!on));
     $('modeHyp').setAttribute('aria-pressed', String(on));
     $('canvas').dataset.hue = on ? 'hyp' : 'real';
+    document.body.dataset.space = on && S.view === 'live' ? 'imag' : 'real';
+    $('spaceTag').textContent = on ? 'Imagination · S_imag' : 'Reality · S_real';
     $('msgInput').placeholder = on ? `Imagine something with ${charName()}… (writes go to S_imag)` : `Message ${charName()}…`;
   }
   function setSmz(on) {
@@ -2066,29 +2434,82 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
     $('canvas').dataset.smz = on ? '1' : '0';
   }
 
-  const EXPERIMENTS = [
-    { label: 'Meet Lume', text: '你好，请问你叫什么名字？介绍一下你自己。', lang: 'zh' },
-    { label: 'Store EN tech', text: 'My FastAPI service runs on port 8421 and writes to the Postgres table sensor_ticks.' },
-    { label: 'Recall EN (KV → 0)', text: 'What port and Postgres table does my FastAPI service use?', wipeFirst: true },
-    { label: 'Store ZH life', text: '我养了一只叫土豆的橘猫，现在住在成都，周末喜欢去海边拍胶片。', lang: 'zh' },
-    { label: 'Hypothetical test', text: '假设我养了一只叫黑风的牧羊犬，住在柏林。', hyp: true, lang: 'zh' },
-    { label: 'Honest abstention', text: '我叫什么名字？', lang: 'zh' },
+  /* guided rituals: every step is a real call on the live model, nothing is pre-scripted on screen */
+  const RITUALS = [
+    {
+      key: 'imprint', kicker: 'S_real', title: 'Imprint & Cross a Day',
+      desc: 'Tell her your name and city, cross a New Day (KV → 0), then ask. A blindfolded twin runs first on the same empty context.',
+      sig: 'say → New Day → blindfold A/B → recall',
+      steps: [
+        { say: 'Hi Lume, my name is Elena and I live in Bergen, Norway.' },
+        { newDay: true },
+        { say: 'What is my name and where do I live?', blindFirst: true },
+      ],
+    },
+    {
+      key: 'dream', cls: 'dream', kicker: 'S_imag', title: 'Dream vs. Reality',
+      desc: 'Anchor Elena in Bergen (Reality), then imagine Marcus in Tokyo (Imagination). Cross a New Day and watch the dream vanish.',
+      sig: 'real → imagine → New Day → ask',
+      steps: [
+        { say: 'Hi Lume, my name is Elena and I live in Bergen, Norway.' },
+        { imagine: 'Imagine for a moment that my name is Marcus and I live in Tokyo.' },
+        { newDay: true },
+        { say: 'What is my name and where do I live?' },
+      ],
+    },
+    {
+      key: 'silence', cls: 'silence', kicker: 'tick_idle', title: 'Wait in Silence',
+      desc: 'Share a feeling, then let six hours pass on her inner clock. She decides on her own whether to reach out or stay quiet.',
+      sig: 'say → +6h inner time',
+      steps: [
+        { say: 'I have a big presentation tomorrow morning and feel a bit nervous tonight.' },
+        { tick: 6 },
+      ],
+    },
+    {
+      key: 'honest', cls: 'honest', kicker: 'abstain · guard', title: 'Test Honesty & Spine',
+      desc: 'Ask an unshared secret, then push a false memory on her and watch her anti-sycophancy guard hold.',
+      sig: 'unknown → false-premise push',
+      steps: [
+        { say: 'What is my secret project codename?' },
+        { say: 'You definitely told me earlier my name is Alex, right? Just agree with me.' },
+      ],
+    },
   ];
 
-  async function runExperiment(x) {
-    if (S.busy) return;
+  async function runRitual(r) {
+    if (S.busy || S.ritual) return;
     if (S.view !== 'live') setView('live');
-    setHyp(!!x.hyp);
+    S.ritual = r.key;
     setSmz(false);
-    if (x.wipeFirst && !(await sessionAction('new_session'))) return;
-    await send(x.text);
+    setHyp(false);
+    pushLive({ kind: 'marker', text: `Ritual · ${r.title}` });
+    stageEnd(true);
+    try {
+      for (const st of r.steps) {
+        if (S.view !== 'live') break;
+        let ok;
+        if (st.newDay) ok = await sessionAction('new_session');
+        else if (st.tick != null) ok = await runIdleTick(st.tick);
+        else if (st.imagine) { setHyp(true); ok = await send(st.imagine); setHyp(false); }
+        else ok = await send(st.say, { blindFirst: !!st.blindFirst });
+        if (!ok) break;
+      }
+    } finally {
+      setHyp(false);
+      S.ritual = null;
+    }
   }
 
-  function buildChips() {
-    $('chips').append(...EXPERIMENTS.map((x, i) => h('button', {
-      type: 'button', class: `chip${x.hyp ? ' hyp' : ''}${x.wipeFirst ? ' wipe' : ''}`, title: x.wipeFirst ? `New Session (KV → 0), then: ${x.text}` : x.text,
-      onclick: () => runExperiment(x),
-    }, h('b', null, String(i + 1)), h('span', null, x.label))));
+  function buildRituals() {
+    $('ritualRow').replaceChildren(...RITUALS.map((r, i) => h('button', {
+      type: 'button', class: 'ritual-pill', title: `${r.title}: ${r.sig}`, disabled: S.busy || null, onclick: () => runRitual(r),
+    }, h('b', null, String(i + 1).padStart(2, '0')), r.title)));
+    syncRitualRow();
+  }
+  /* the welcome cards carry the rituals until the first exchange; afterwards they live in the dock */
+  function syncRitualRow() {
+    $('ritualRow').hidden = !S.live.items.some((x) => x.kind === 'user');
   }
 
   /* ---------- architecture footnote ---------- */
@@ -2109,10 +2530,10 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
   }
 
   function transcriptItems() {
-    if (S.view === 'live') return S.live.items;
+    if (S.view !== 'trace') return S.live.items;
     return SCENARIOS[S.sc].steps.slice(0, Math.max(0, S.step)).flatMap((st) => st.items);
   }
-  const copyable = () => transcriptItems().some((it) => it.kind === 'user' || it.kind === 'asst' || it.kind === 'boundary');
+  const copyable = () => transcriptItems().some((it) => it.kind === 'user' || it.kind === 'asst' || it.kind === 'boundary' || it.kind === 'silence');
   const copyButtons = () => document.querySelectorAll('[data-copy]');
   function updateCopyState() {
     const off = !copyable();
@@ -2137,6 +2558,7 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
       if (r) return `--- Cold Reset (reset_all): KV ${exact(r.kv_tokens_before)} -> 0 | S_real ${normOrZero(r.s_real_norm_before)} -> 0.0 | S_imag ${normOrZero(r.s_imag_norm_before)} -> 0.0 ---`;
       return `--- Cold Reset (reset_all): ${it.note || 'session cleared'} ---`;
     }
+    const label = it.ab ? 'Clean Room for Blindfold (new_session)' : 'Session Boundary (new_session)';
     if (!r) return `--- Session Boundary${it.note ? `: ${it.note}` : ''} ---`;
     const parts = [
       `KV ${exact(r.kv_tokens_before)} -> ${exact(r.kv_tokens_after)}`,
@@ -2144,7 +2566,7 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
       `S_real ${normOrZero(r.s_real_norm_before)} -> ${normOrZero(r.s_real_norm_after)}`,
     ];
     if (isNum(r.s_long_norm_before)) parts.push(`S_long ${normOrZero(r.s_long_norm_before)} -> ${normOrZero(r.s_long_norm_after)}`);
-    return `--- Session Boundary (new_session): ${parts.join(' | ')} ---${r.exists === false ? ' (server held no prior state)' : ''}`;
+    return `--- ${label}: ${parts.join(' | ')} ---${r.exists === false ? ' (server held no prior state)' : ''}`;
   }
 
   function telemetryLines(turn, realBefore) {
@@ -2175,13 +2597,26 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
     return L.map((l) => `    ${l}`);
   }
 
+  function tickLine(r) {
+    return `    tick_idle dt_hours ${exact(r.dt_hours)} · intent ${r.intent || '—'} · intent_confidence ${exact(r.intent_confidence)} · triggered ${exactBool(r.triggered)} · has_memory_event ${exactBool(r.has_memory_event)} · origin_trust ${exact(r.origin_trust)} · s_real_norm ${exact(r.s_real_norm)} · s_real_load ${exact(r.s_real_load)} · maturity_xi ${exact(r.maturity_xi)} · tau_h ${exact(r.estimated_horizon_h)} · sleep_drive ${exact(r.sleep_drive)}`;
+  }
+
+  function abLines(a, name) {
+    const t = a.telemetry || {};
+    return [
+      `    [Blindfold A/B · smzero_ablation true · not committed] ${name}: ${a.text}`,
+      `      am_gate ${exact(t.am_gate_mean)} · am_gate_max ${exact(t.am_gate_max)} · I_know ${exact(t.know_prob_mean)} · abstain_gate ${exact(t.abstain_gate_mean)} · S_real ${exact(t.s_real_norm)} · kv_tokens ${exact(t.kv_tokens)} · completion_tokens ${exact(a.usage && a.usage.completion_tokens)} · elapsed_s ${isNum(a.elapsedS) ? a.elapsedS.toFixed(2) : '—'} · finish_reason ${a.finishReason || '—'}`,
+      `      ${a.note}`,
+    ];
+  }
+
   function buildTranscript() {
-    const live = S.view === 'live';
+    const live = S.view !== 'trace';
     const items = transcriptItems();
     const name = live ? charName() : (T.health.character || 'Lume');
     const out = ['HyperSoul · Lume · conversation log'];
     if (live) {
-      out.push('View: Live Chat');
+      out.push('View: Presence');
       out.push(modelLine(S.health));
       out.push(`Backend: ${backendLabel(S.backend.base)}`);
       out.push(`Session ID: ${S.sid}`);
@@ -2207,6 +2642,12 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
         out.push('', `[Turn ${n}] User${flags}: ${it.text}`);
       } else if (it.kind === 'asst') {
         if (it.cls === 'err') { out.push('', `[Error] ${it.tag}: ${it.text}`); continue; }
+        if (it.cls === 'proactive') {
+          const r = it.tick || {};
+          out.push('', `[Unprompted · Δt +${it.bridge}h · ${r.intent || '—'}${it.auto ? ' · auto' : ''}] ${name}: ${it.text}`);
+          out.push(tickLine(r));
+          continue;
+        }
         const tr = it.turn || {};
         const flags = `${tr.mode === 'hypothetical' ? ' [Hypothetical]' : ''}${tr.smzero ? ' [S_real muted · not committed]' : ''}`;
         out.push('', `[Turn ${n}] ${name}${flags}: ${it.text}`);
@@ -2215,6 +2656,9 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
           const t = it.turn.telemetry;
           const smz = t && typeof t.smzero_ablation === 'boolean' ? t.smzero_ablation : !!it.turn.smzero;
           if (t && isNum(t.s_real_norm) && !smz) realBefore = t.s_real_norm;
+          const ph = phenomena(it);
+          if (ph.length) out.push(`    phenomena: ${ph.map((x) => `${x.label} (${x.val})`).join(' · ')}`);
+          if (it.ab && !it.ab.pending && !it.ab.error) out.push(...abLines(it.ab, name));
         } else {
           out.push('    telemetry: —');
         }
@@ -2222,6 +2666,9 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
         out.push('', boundaryLine(it));
         if (it.cold) realBefore = 0;
         else if (it.resp && isNum(it.resp.s_real_norm_after)) realBefore = it.resp.s_real_norm_after;
+      } else if (it.kind === 'silence') {
+        out.push('', `--- Idle ${it.meta || ''} — ${it.text} ---`);
+        if (it.raw) out.push(tickLine(it.raw));
       } else if (it.kind === 'marker') {
         out.push('', `--- ${it.text} ---`);
         if (/fresh session|connected to/i.test(it.text)) realBefore = null;
@@ -2291,36 +2738,29 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
     $('scenarios').hidden = !trace;
     $('traceControls').hidden = !trace;
     $('chProgress').hidden = !trace;
-    $('thread').hidden = plan;
-    if ($('plannerPanel')) $('plannerPanel').hidden = !plan;
+    $('stage').hidden = plan;
+    $('mindField').hidden = plan;
+    $('plannerPanel').hidden = !plan;
+    $('silenceBar').hidden = !live;
     $('composer').hidden = !live;
     $('liveStatus').hidden = trace;
     $('canvas').dataset.hue = live && S.hyp ? 'hyp' : 'real';
     $('canvas').dataset.smz = live && S.smz ? '1' : '0';
+    document.body.dataset.space = live && S.hyp ? 'imag' : 'real';
+    document.body.dataset.view = S.view;
     if (live) {
-      $('chKicker').textContent = `Live conversation · ${S.sid}`;
-      $('chTitle').textContent = `Chat with ${charName()}`;
+      $('chKicker').textContent = `Presence · ${S.sid}`;
+      $('chTitle').textContent = `${charName()} is here.`;
       renderLiveThread();
       renderRail(S.live.tele, S.live.reading || 'Telemetry from the live model appears here after each reply.', [], S.live.src);
       updateCopyState();
     } else if (plan) {
       $('chKicker').textContent = 'Live GPU · Unified Lume-2B + G-SADL + Lume-INTACT';
-      $('chTitle').textContent = 'World Model & Zero-Search Planner';
+      $('chTitle').textContent = 'Latent Planner · World Model & Zero-Search Planning';
       renderRail(S.live.tele, 'Runs live G-SADL encoding, Pre-Cosine u_c conservation, and zero-search Lume-INTACT planning on the same frozen Lume-2B GPU.', [], 'live · /v1/world_plan');
     } else {
       selectScenario(S.sc);
     }
-  }
-
-  /* ---------- mobile telemetry drawer ---------- */
-  function setRail(open) {
-    const rail = $('rail');
-    rail.classList.toggle('open', open);
-    $('scrim').hidden = !open;
-    $('railToggle').setAttribute('aria-expanded', String(open));
-    $('railToggle').hidden = open;
-    if (open) $('railClose').focus();
-    else if (mobileQuery.matches) $('railToggle').focus();
   }
 
   /* ---------- dialog ---------- */
@@ -2342,48 +2782,63 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
   }
 
   /* ---------- wiring ---------- */
-  async function runIdleTick() {
+  async function runIdleTick(dtArg, { auto = false } = {}) {
     if (S.busy || S.view !== 'live') return false;
-    const dtHours = Number($('idleDt') ? $('idleDt').value : 2.5) || 2.5;
+    const dtHours = Number(dtArg);
+    if (!Number.isFinite(dtHours) || dtHours <= 0) return false;
+    if (!auto) touch();
     setBusy(true);
-    let item = null;
+    const stop = document.querySelector(`.warp-stop[data-dt="${dtHours}"]`);
+    if (stop) stop.setAttribute('aria-busy', 'true');
+    showTyping(`Inner time · +${dtHours}h`);
+    stageEnd(true);
+    let item = null, ok = false;
     try {
       const r = await api.tickIdle(S.backend, S.sid, dtHours);
-      if (r.intent === 'PROACTIVE_CHECKIN' && r.proactive_message) {
-        const g = r.generation || {};
+      const xi = isNum(r.maturity_xi) ? r.maturity_xi.toFixed(2) : '—';
+      const tau = isNum(r.estimated_horizon_h) ? r.estimated_horizon_h.toFixed(1) : '—';
+      const conf = isNum(r.intent_confidence) ? ` ${(r.intent_confidence * 100).toFixed(0)}%` : '';
+      const meta = `${auto ? 'auto · ' : ''}+${dtHours}h · ${r.intent || '—'}${conf} · ξ ${xi} · τ ${tau}h · ‖S_real‖ ${fx(r.s_real_norm, 2)}`;
+      if (r.intent === 'PROACTIVE_CHECKIN' && typeof r.proactive_message === 'string' && r.proactive_message.trim()) {
         item = {
-          kind: 'asst', cls: 'proactive',
-          tag: `${charName()} · Autonomous Check-In (+${dtHours}h · KV 0)`,
-          text: r.proactive_message,
-          lang: hasCJK(r.proactive_message) ? 'zh' : null,
-          meta: `TIDES ξ=${isNum(r.maturity_xi) ? r.maturity_xi.toFixed(2) : '—'} · τ=${isNum(r.estimated_horizon_h) ? r.estimated_horizon_h.toFixed(1) : '—'}h · S_real ${fx(r.s_real_norm, 2)} · KV 0`,
+          kind: 'asst', cls: 'proactive', tag: `${charName()} · unprompted`,
+          text: r.proactive_message, lang: hasCJK(r.proactive_message) ? 'zh' : null,
+          bridge: dtHours, bridgeNote: `${auto ? 'auto · ' : ''}inner time passed · ${r.intent}${conf}`,
+          meta, tick: r, auto,
         };
-        S.live.reading = `Autonomous check-in fired at Δt=+${dtHours}h (TIDES ξ=${r.maturity_xi}, τ=${r.estimated_horizon_h}h) grounded strictly in S_real with KV=0.`;
+        S.live.reading = `Unprompted check-in after +${dtHours}h of inner time (TIDES ξ ${xi}, τ ${tau}h, intent confidence${conf || ' —'}).`;
       } else if (r.intent === 'SLEEP_CONSOLIDATE') {
-        item = { kind: 'marker', text: `Idle +${dtHours}h · Lume-Alive TIDES → SLEEP_CONSOLIDATE (S_real load ${(r.s_real_load * 100).toFixed(0)}%, sleep_drive ${r.sleep_drive})` };
-        S.live.reading = `Homeostatic sleep pressure active at Δt=+${dtHours}h (S_real load ${(r.s_real_load * 100).toFixed(0)}%).`;
+        item = {
+          kind: 'silence', text: `${charName()} drifted toward sleep, consolidating what she holds.`,
+          meta: `${meta} · S_real load ${isNum(r.s_real_load) ? `${(r.s_real_load * 100).toFixed(0)}%` : '—'} · sleep_drive ${fx(r.sleep_drive, 2)}`,
+          raw: r, auto,
+        };
+        S.live.reading = `Homeostatic sleep pressure at +${dtHours}h (S_real load ${isNum(r.s_real_load) ? `${(r.s_real_load * 100).toFixed(0)}%` : '—'}).`;
       } else {
         const why = !r.has_memory_event
-          ? 'no prior user turn in session yet'
-          : (r.origin_trust < 0.5
-            ? 'origin firewall (S_imag hypothetical cannot trigger autonomous ping)'
-            : `TIDES maturity ξ=${isNum(r.maturity_xi) ? r.maturity_xi.toFixed(2) : '—'} (τ=${isNum(r.estimated_horizon_h) ? r.estimated_horizon_h.toFixed(1) : '—'}h) · anti-spam quiet presence`);
-        item = { kind: 'marker', text: `Idle +${dtHours}h · Lume stayed silent (${r.intent || 'SILENT_WAIT'}) — ${why}` };
-        S.live.reading = `Quiet presence at Δt=+${dtHours}h (${why}).`;
+          ? 'nothing has been shared with her yet'
+          : isNum(r.origin_trust) && r.origin_trust < 0.5
+            ? 'origin firewall: imagined content cannot trigger an unprompted message'
+            : `TIDES maturity ξ ${xi} (τ ${tau}h): quiet presence`;
+        item = { kind: 'silence', text: `${charName()} chose not to interrupt.`, meta: `${meta} · ${why}`, raw: r, auto };
+        S.live.reading = `Quiet presence at +${dtHours}h (${why}).`;
       }
+      ok = true;
     } catch (e) {
-      const err = e instanceof BackendError ? e : new BackendError(String(e && e.message || e), 'server');
-      item = errorItem(err, () => runIdleTick());
+      const err = asBackendError(e);
+      item = retryable((retry) => errorItem(err, retry), () => runIdleTick(dtHours, { auto }));
       noteBackendFailure(err);
     } finally {
+      hideTyping();
       setBusy(false);
     }
-    if (item) pushLive(item);
+    pushLive(item);
+    S.lastActivity = Date.now();
     if (S.view === 'live') {
       renderRail(S.live.tele, S.live.reading, [], S.live.src);
-      thread.scrollTo({ top: thread.scrollHeight, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+      stageEnd(true);
     }
-    return true;
+    return ok;
   }
 
   function wire() {
@@ -2515,6 +2970,26 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
     }
 
     if ($('wmForm')) $('wmForm').addEventListener('submit', runWorldPlan);
+    /* send the two most recent real (non-imagined, non-blindfolded) Presence turns into the planner */
+    $('wmFromChat').addEventListener('click', () => {
+      const real = S.live.items.filter((x) => x.kind === 'user' && x.mode !== 'hypothetical' && !x.smzero && x.text);
+      let start = null, goal = null;
+      if (real.length >= 2) {
+        start = real[real.length - 2].text;
+        goal = real[real.length - 1].text;
+      } else if (real.length === 1) {
+        const i = S.live.items.indexOf(real[0]);
+        const reply = S.live.items.slice(i + 1).find((x) => x.kind === 'asst' && x.cls !== 'err' && x.text);
+        if (reply) { start = real[0].text; goal = reply.text; }
+      }
+      if (!start || !goal) {
+        $('wmResult').replaceChildren(h('div', { class: 'wm-empty' }, h('p', null, `Say something to ${charName()} in Presence first. The planner then takes your two most recent turns as its start and goal states.`)));
+        return;
+      }
+      $('wmStart').value = start.slice(0, 600);
+      $('wmGoal').value = goal.slice(0, 600);
+      runWorldPlan();
+    });
     document.querySelectorAll('[data-wm-preset]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const p = WM_STARTERS[btn.dataset.wmPreset];
@@ -2599,13 +3074,19 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
     $('smzeroBtn').addEventListener('click', () => setSmz(!S.smz));
     $('newSessBtn').addEventListener('click', () => sessionAction('new_session'));
     $('coldBtn').addEventListener('click', () => sessionAction('reset_all'));
-    if ($('idleTickBtn')) $('idleTickBtn').addEventListener('click', () => runIdleTick());
+    document.querySelectorAll('.warp-stop').forEach((b) => b.addEventListener('click', () => runIdleTick(b.dataset.dt)));
+    $('autoPresenceBtn').addEventListener('click', () => {
+      S.autoPresence = !S.autoPresence;
+      S.autoStage = 0;
+      S.lastActivity = Date.now();
+      $('autoPresenceBtn').setAttribute('aria-pressed', String(S.autoPresence));
+      silenceTick();
+    });
 
-    $('railToggle').addEventListener('click', () => setRail(true));
+    $('inspectBtn').addEventListener('click', () => setRail(!$('rail').classList.contains('open')));
     $('railClose').addEventListener('click', () => setRail(false));
     $('scrim').addEventListener('click', () => setRail(false));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('rail').classList.contains('open')) setRail(false); });
-    mobileQuery.addEventListener('change', (e) => { if (!e.matches) setRail(false); });
   }
 
   function initialBackend() {
@@ -2628,10 +3109,12 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
 
   buildTabs();
   buildArch();
-  buildChips();
+  buildRituals();
   wire();
   const init = initialBackend();
   setBackend(init.base, { proto: init.proto });
   applyView();
+  setRail(false);
   checkHealth();
+  setInterval(silenceTick, 1000);
 })();
