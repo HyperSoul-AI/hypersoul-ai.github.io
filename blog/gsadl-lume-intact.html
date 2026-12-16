@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>G-SADL and Lume-INTACT · HyperSoul-AI Research</title>
-<meta name="description" content="Anti-Collapse World Models and Zero-Search Conserved Planning in Frozen LLMs at 0.0755% trainable parameters (0% RAG, 0.0pp drift, 0/576 unreachable false plans).">
+<meta name="description" content="Anti-Collapse World Models and Zero-Search Conserved Planning in Frozen LLMs — verified on five official public benchmarks (mteb/banking77, STS-B, PlanBench Blocksworld/Mystery/Logistics, LongMemEval-150) and 6-pillar Lume-Alive v1 (30/30 pass, 0% RAG).">
 <meta name="theme-color" content="#010e24">
 <meta property="og:type" content="article">
 <meta property="og:title" content="G-SADL and Lume-INTACT: Anti-Collapse World Models and Zero-Search Conserved Planning in Frozen LLMs">
-<meta property="og:description" content="Two zero-parameter geometric fixes for RMSNorm LLMs: +17.5pp causal lift over SIGReg, 96.74% zero-search planning (4.03x faster than CEM-MPC), and 0/576 unreachable false plans at 0.076% params.">
+<meta property="og:description" content="Verified on 5 official public benchmarks: 0.0% vs 35–100% RMSNorm dead-zone, 98.95%/96.1% PlanBench 4-block solve vs 0/250 frozen LLM (11.6x–16.7x faster than CEM-MPC), +23.5pp Logistics k=2, and 30/30 6-pillar zero-drift gates.">
 <meta property="og:image" content="https://hypersoul.ai/blog/gsadl-lume-intact-card.png">
 <meta property="og:url" content="https://hypersoul.ai/blog/gsadl-lume-intact.html">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="G-SADL and Lume-INTACT: Fixing Raw SADL & 2π Aliasing in Frozen LLMs">
-<meta name="twitter:description" content="Anti-collapse world modeling (+17.5pp over SIGReg) + zero-search multi-step planning (96.74%, 4.03x faster than CEM-MPC, 0/576 false plans) grafted into frozen 1.88B Lume-2B at 0.076% params.">
+<meta name="twitter:title" content="G-SADL and Lume-INTACT (v2): Verified on Five Official Public Benchmarks">
+<meta name="twitter:description" content="0.0% vs 35–100% RMSNorm dead-zone across Banking77, STS-B, and PlanBench; 98.95%/96.1% 4-block PDDL solve vs 0/250 frozen 1.88B Lume-2B (11.6x–16.7x faster than CEM-MPC); 30/30 6-pillar zero-drift gates at 1.4660%.">
 <meta name="twitter:image" content="https://hypersoul.ai/blog/gsadl-lume-intact-card.png">
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -443,49 +443,49 @@
 
 <header class="hero">
   <p class="eyebrow">
-    <span class="pill">Technical Preprint · Web Edition</span>
-    <span class="pill muted"><span class="dot" aria-hidden="true"></span>arXiv Submitted · Announcement Pending</span>
+    <span class="pill">Technical Preprint (v2) · Web Edition</span>
+    <span class="pill muted"><span class="dot" aria-hidden="true"></span>5 Official Public Benchmarks · MATCH []</span>
     <span class="pill muted">Frozen 1.88B Lume-2B · 0% RAG</span>
   </p>
 
   <h1><span class="h1-a">G-SADL and Lume-INTACT:</span> <span class="h1-b">Anti-Collapse World Models and <span class="nw">Zero-Search</span> Conserved Planning in Frozen LLMs</span></h1>
 
-  <p class="dek">Two zero-parameter geometric fixes for RMSNorm LLMs: +17.5pp causal lift over SIGReg, 96.74% zero-search planning (4.03x faster than CEM-MPC), and 0/576 unreachable false plans at 0.076% params.</p>
+  <p class="dek">Verified on five official public benchmarks (<code>mteb/banking77</code>, <code>STS-B</code>, <code>PlanBench</code> Blocksworld / Mystery / Logistics, and <code>LongMemEval-150</code>): 0.0% vs 35%–100% RMSNorm dead-zone, 98.95% / 96.1% held-out 4-block PDDL solve vs 0/250 frozen 1.88B LLM (11.6×–16.7× faster than CEM-MPC), and 30/30 full 6-pillar zero-drift gates at 1.4660% graft.</p>
 
   <dl class="meta">
     <div><dt>Author</dt><dd><strong>Hao Lu</strong><small>HyperSoul-AI (次元之灵)</small></dd></div>
-    <div><dt>Published</dt><dd>December 15, 2026<small>Research Note · Web Edition</small></dd></div>
+    <div><dt>Published</dt><dd>December 16, 2026<small>v2 · Five Official Public Benchmarks</small></dd></div>
     <div><dt>Correspondence</dt><dd><a href="mailto:haolu@hypersoul.ai">haolu@hypersoul.ai</a></dd></div>
-    <div><dt>Preprint</dt><dd>Submitted to arXiv<small>Link added upon announcement</small></dd></div>
+    <div><dt>Preprint</dt><dd>arXiv v2 (submit/8534597)<small>Link added upon announcement</small></dd></div>
   </dl>
 
   <figure class="hero-fig">
     <div class="frame">
-      <img src="gsadl-lume-intact-card.png" width="1890" height="1063" fetchpriority="high" alt="G-SADL and Lume-INTACT key verified results on frozen 1.88B Lume-2B: +17.5pp causal world-model lift, 96.74% zero-search planning at 4.03x speedup, and 0/576 unreachable false plans">
+      <img src="gsadl-lume-intact-card.png" width="1890" height="1063" fetchpriority="high" alt="G-SADL and Lume-INTACT v2 verified across five official public benchmarks on frozen 1.88B Lume-2B: 0.0% vs 35-100% RMSNorm dead-zone, 98.95% and 96.1% held-out PlanBench 4-block solve vs 0/250 frozen LLM, 11.6x to 16.7x speedup over CEM-MPC, +23.5pp Logistics k=2, and 30/30 6-pillar zero-drift gates">
     </div>
-    <figcaption><span><b>Key verified results</b> · frozen 1.88B Lume-2B</span><span>Pure-stdlib rechecked · <code>MATCH []</code></span></figcaption>
+    <figcaption><span><b>Five official public benchmarks (v2)</b> · frozen 1.88B Lume-2B</span><span>Pure-stdlib rechecked · <code>MATCH []</code></span></figcaption>
   </figure>
 
   <section class="stats" aria-label="Headline verified metrics">
     <div class="stat c">
-      <p class="stat-k">World model</p>
-      <b>+17.50<small>pp</small></b>
-      <span>Causal rollout lift over SIGReg (10-seed 2B) &amp; 100% causal with Dual-Cone</span>
+      <p class="stat-k">RMSNorm dead-zone</p>
+      <b>0.0<small>%</small></b>
+      <span>vs 35%–100% dead-zone in Raw SADL; 2.2×–9.6× pre-norm rank &amp; +23.5pp Logistics k=2</span>
     </div>
     <div class="stat m">
-      <p class="stat-k">Zero-search planning</p>
-      <b>96.74<small>%</small></b>
-      <span>Zero-search multi-step planning (97.14% closed-loop, 99.22% peak)</span>
+      <p class="stat-k">PlanBench 4-block</p>
+      <b>98.95<small>%</small></b>
+      <span>Held-out Blocksworld (96.1% anti-mem Mystery) vs 0/250 (0.00%) frozen 1.88B LLM</span>
     </div>
     <div class="stat c">
       <p class="stat-k">Speed vs CEM-MPC</p>
-      <b>4.03<small>×</small></b>
-      <span>H100 wall-clock speedup over CEM-MPC (2.20ms vs 8.87ms; 3 vs 960 steps)</span>
+      <b>16.7<small>×</small></b>
+      <span>Peak speedup (11.6×–16.7×) &amp; +5.6pp to +46.2pp solve gain on PlanBench PDDL</span>
     </div>
     <div class="stat m">
-      <p class="stat-k">Unreachable goals</p>
-      <b>0 / 576</b>
-      <span>False plans (0.00% FPR, 1.0000 AUROC) on unreachable &amp; Noisy-TV goals</span>
+      <p class="stat-k">6-pillar unified</p>
+      <b>30 / 30</b>
+      <span>Zero-drift gates PASS at 1.4660% graft; Pre-Cosine 0/576 (0.00%) unreachable FPR</span>
     </div>
   </section>
 </header>
@@ -500,13 +500,13 @@
         <li><a href="#fig1"><span class="n">F1</span>Architecture</a></li>
         <li><a href="#s2"><span class="n">02</span>Method</a></li>
         <li class="sub"><a href="#s2-1"><span class="n">2.1</span>G-SADL geometry</a></li>
-        <li class="sub"><a href="#s2-2"><span class="n">2.2</span>Dual-Cone &amp; pre-cosine law</a></li>
-        <li><a href="#s3"><span class="n">03</span>Verified experiments</a></li>
-        <li class="sub"><a href="#s3-1"><span class="n">3.1</span>Raw SADL vs G-SADL</a></li>
-        <li class="sub"><a href="#s3-2"><span class="n">3.2</span>5-arm verification</a></li>
-        <li class="sub"><a href="#s3-3"><span class="n">3.3</span>Zero-search planning</a></li>
-        <li class="sub"><a href="#s3-4"><span class="n">3.4</span>Unreachable goals</a></li>
-        <li><a href="#s4"><span class="n">04</span>Unified composition</a></li>
+        <li class="sub"><a href="#s2-2"><span class="n">2.2</span>Dual-Cone, IQE &amp; u_c</a></li>
+        <li><a href="#s3"><span class="n">03</span>Five public benchmarks</a></li>
+        <li class="sub"><a href="#s3-1"><span class="n">3.1</span>Banking77 + STS-B</a></li>
+        <li class="sub"><a href="#s3-2"><span class="n">3.2</span>PlanBench world models</a></li>
+        <li class="sub"><a href="#s3-3"><span class="n">3.3</span>PlanBench PDDL planning</a></li>
+        <li class="sub"><a href="#s3-4"><span class="n">3.4</span>LongMemEval-150</a></li>
+        <li><a href="#s4"><span class="n">04</span>Ablations &amp; 6-pillar v1</a></li>
         <li><a href="#s5"><span class="n">05</span>Limitations &amp; scope</a></li>
         <li><a href="#live"><span class="n">→</span>Talk to Lume live</a></li>
       </ol>
@@ -526,8 +526,8 @@
           <li><a href="#s1"><span class="n">01</span>Introduction</a></li>
           <li><a href="#fig1"><span class="n">F1</span>Architecture</a></li>
           <li><a href="#s2"><span class="n">02</span>Method</a></li>
-          <li><a href="#s3"><span class="n">03</span>Verified experiments</a></li>
-          <li><a href="#s4"><span class="n">04</span>Unified composition</a></li>
+          <li><a href="#s3"><span class="n">03</span>Five public benchmarks</a></li>
+          <li><a href="#s4"><span class="n">04</span>Ablations &amp; 6-pillar v1</a></li>
           <li><a href="#s5"><span class="n">05</span>Limitations &amp; scope</a></li>
           <li><a href="#live"><span class="n">→</span>Talk to Lume live</a></li>
         </ol>
@@ -536,17 +536,17 @@
 
     <section class="abstract" id="abstract" aria-label="Abstract">
       <p class="ab-lbl">Abstract</p>
-      <p>Joint-Embedding Predictive Architectures (JEPAs) promise token-free latent world modeling and search-free planning, yet transferring recent BatchNorm supply-demand regularizers (<code>SADL</code>) and amortized inverse-dynamics planners (<code>INTACT</code>) into frozen modern Large Language Models exposes two fundamental geometric failures. First, on <code>RMSNorm</code> hyperspheres without batch mean subtraction, naive <code>SADL</code> hits a saturation dead-zone (<code>q_reg = 0</code>) and shared-cone blind spot, regressing multi-step causal rollout accuracy by <strong>−4.58pp</strong> under weak isotropy stress (<code>71.25% → 66.67%</code> across 10 seeds). Second, search-free latent planners lack a principled mechanism to refuse unreachable, out-of-entity, or stochastic Noisy-TV goals, while post-Bochner periodic features suffer <code>2π</code> phase aliasing (<code>10.07%</code> false-plan rate). We introduce <strong>G-SADL</strong> (Generalized Multi-Stream and Temporal Supply-Demand Loss) and <strong>Lume-INTACT</strong>, mounted strictly behind <code>stop_grad</code> on a 100% frozen 1.88B <code>Lume-2B</code> backbone at <strong>0.0755%</strong> combined trainable parameters (1.42M total, <code>0.0pp</code> IF-20 drift, <code>0.0</code> Step-0 logit delta). Every metric below is verified on unseen domains by independent pure-stdlib recheckers (<code>MATCH []</code>); we explicitly scope these findings to frozen-LLM latent causal spaces rather than pixel-level multimodal JEPA.</p>
+      <p>Joint-Embedding Predictive Architectures (JEPAs) promise token-free latent world modeling and search-free planning, yet transferring BatchNorm supply-demand regularizers (<code>SADL</code>) and amortized inverse-dynamics planners (<code>INTACT</code>) into frozen modern Large Language Models exposes two fundamental geometric failures. First, on <code>RMSNorm</code> hyperspheres without batch mean subtraction, naive <code>SADL</code> hits a saturation dead-zone (<code>q_reg = 0</code>) and shared-cone blind spot—shutting itself off across <strong>35.0%</strong> of training steps on <code>mteb/banking77</code> and <strong>99.2%–100.0%</strong> of steps across three official <code>PlanBench</code> PDDL domains. Second, search-free latent planners lack both a Lyapunov metric for deep combinatorial horizons (<code>d ≤ 12</code>) and a zero-label mechanism to reject unreachable goals while avoiding <code>2π</code> Bochner phase aliasing. We introduce <strong>G-SADL</strong> (Generalized Multi-Stream and Temporal Supply-Demand Loss) and <strong>Lume-INTACT</strong> (extended with Interval Quasimetric Lyapunov potentials, <code>IQE</code>), mounted strictly behind <code>stop_grad</code> on a 100% frozen 1.88B <code>Lume-2B</code> backbone at <strong>0.0755%–0.1197%</strong> trainable parameters (<code>0.0</code> backbone grad, <code>0.0</code> Step-0 delta). Across <strong>five official public benchmarks</strong> verified via pure-stdlib recheckers (<code>MATCH []</code>): (1) on 10-seed <code>mteb/banking77</code> + <code>STS-B</code>, zero-parameter <code>G-SADL</code> eliminates <code>raw_sadl</code>'s 35.0% dead-zone (<code>0.0%</code>), lifting 77-class accuracy <strong>+3.10pp (&gt;10σ)</strong>, zero-shot Spearman <strong>+0.0563 (&gt;12σ)</strong>, and rank <strong>2.19×</strong> (<code>19.3×</code> cleaner <code>κ</code>); (2) across official <code>PlanBench Blocksworld</code>, anti-memorization <code>Mystery Blocksworld</code>, and 6-operator multi-city <code>Logistics</code>, <code>G-SADL</code> eliminates 99.2%–100.0% dead-zones (<code>0.0%</code>), reaching <strong>2.55×–9.58×</strong> effective rank, <strong>99.97%–100.0%</strong> stratified rollout, and <strong>+13.72pp / +23.53pp / +17.91pp</strong> Logistics lifts; (3) whereas frozen 1.88B <code>Lume-2B</code> scores <strong>0/250 (0.00%)</strong> on <code>PlanBench</code>, <code>Lume-INTACT+IQE</code> solves <strong>98.95% / 96.1%</strong> of held-out 4-block Blocksworld / Mystery (beating 960-rollout <code>CEM-MPC</code> by +5.6pp to +46.2pp at <strong>11.6×–16.7×</strong> speedup) while honestly documenting its boundary on depth-24–48 multi-package <code>Logistics</code> (<code>2.35%</code> full solve, <code>21.9%</code> per-step); (4) on <code>LongMemEval-150</code>, AM-Key <code>G-SADL</code> sets a <strong>19.17%</strong> answerable record (<code>4.60×</code> frozen Base); and (5) mounted inside full 6-pillar <code>Lume-Alive v1</code> (<code>1.4660% &lt; 1.50%</code>), all <strong>30/30</strong> zero-drift gates pass.</p>
     </section>
 
     <section class="sec" id="s1" aria-labelledby="h-s1">
       <h2 id="h-s1"><span class="sn">01</span><span>Introduction: Why BatchNorm JEPA Primitives Break Inside Frozen LLMs</span></h2>
-      <p>Embedding an internal predictive world model and a search-free goal-directed planner directly inside a frozen autoregressive LLM allows persistent virtual companions to simulate counterfactual consequences, filter irreducible stochastic noise, and select multi-step cognitive intents in <code>O(H)</code> latent passes—without generating intermediate chain-of-thought tokens or invoking external search trees. Two recent JEPA primitives point directly toward this architecture: <strong>SADL</strong> (Sun et al., 2026) showed that projector normalization masks upstream representation collapse even when endpoint isotropy losses like <code>SIGReg</code> appear healthy, and <strong>INTACT</strong> (Sun et al., 2026) amortized multi-step world-model planning into a single-pass isomorphic intent-to-action map.</p>
-      <p>Consistent with Brooks' <em>No Silver Bullet</em> (1986), naively transplanting BatchNorm visual JEPA primitives into frozen <code>RMSNorm</code> LLMs fails along three distinct geometric axes that we diagnose and fix from first principles:</p>
+      <p>Embedding an internal predictive world model and a search-free goal-directed planner directly inside a frozen autoregressive LLM allows persistent virtual companions to simulate counterfactual consequences, filter irreducible stochastic noise, and execute multi-step plans in latent space—without generating intermediate chain-of-thought tokens or invoking external search trees. Two recent JEPA advances provide crisp building blocks: <strong>SADL</strong> (Sun et al., 2026) showed that projector normalization masks upstream representation collapse even when endpoint isotropy losses like <code>SIGReg</code> appear healthy, and <strong>INTACT</strong> (Sun et al., 2026) amortized multi-step world-model planning into a single-pass isomorphic intent-to-action map.</p>
+      <p>Consistent with Brooks' <em>No Silver Bullet</em> (1987), however, naively transplanting BatchNorm visual JEPA primitives into frozen <code>RMSNorm</code> LLMs fails along three distinct geometric axes that we prove analytically and verify across both controlled real-2B ablations and five official public benchmarks:</p>
       <ol>
-        <li><strong>RMSNorm Dead-Zone &amp; Shared-Cone Masking:</strong> Unlike BatchNorm, <code>RMSNorm</code> does not subtract the batch mean. Under a collapsed constant cone <code>z_i = c</code> with <code>‖c‖_rms = 1</code>, covariance-isotropy penalties saturate above BatchNorm's reference threshold, driving vanilla <code>SADL</code>'s linear demand gate identically to <code>q_reg = 0</code> precisely when collapse is worst, while attenuating pre- and post-norm excitation equally across shared mean cones. On real 1.88B <code>Lume-2B</code>, raw single-stream <code>SADL</code> regresses causal accuracy by <strong>−4.58pp</strong> under stress.</li>
-        <li><strong>Frozen-Backbone Spectral Rank Ceiling:</strong> Deep frozen LLM layers concentrate natural-language states into a narrow ~25-dimensional linear cone. Purely linear (<code>κ = 4428</code>) and SiLU MLP (<code>κ = 1919</code>) projectors fail isotropic spectral-conditioning gates on unseen entities even with zero-collapse regularization, unless paired with a cone-damped Dual-Cone manifold.</li>
-        <li><strong>Unreachable-Goal Hallucination &amp; 2π Phase Aliasing:</strong> Search-free planners always emit an action vector <code>â = π(z_t, z_goal)</code>, even when <code>z_goal</code> belongs to an unrelated entity, an unseen transition rule, or Noisy-TV static. Measuring feasibility after dynamics rollout suffers prior drift (<code>0.9279</code> AUROC, <code>14.24%</code> FPR), whereas measuring it after periodic Bochner features <code>cos(u_c)</code> suffers <code>2π</code> phase aliasing (<code>0.9428</code> AUROC, <code>10.07%</code> FPR).</li>
+        <li><strong>RMSNorm Demand Dead-Zone &amp; Shared-Cone Blind Spot:</strong> Unlike BatchNorm, <code>RMSNorm</code> does not subtract the batch mean. Under a collapsed constant cone <code>z_i = c</code> with <code>‖c‖_rms = 1</code>, covariance-isotropy penalties saturate above BatchNorm's reference threshold, driving vanilla <code>SADL</code>'s linear demand gate identically to <code>q_reg = 0</code> precisely when collapse is worst. Empirically on frozen 1.88B <code>Lume-2B</code> hidden states, vanilla <code>SADL</code> hits <strong>35.0%</strong> dead-zone on <code>mteb/banking77</code> and <strong>99.2%–100.0%</strong> dead-zone across <code>PlanBench Blocksworld</code>, <code>Mystery Blocksworld</code>, and <code>Logistics</code> (yielding exact <code>+0.00pp</code> over <code>SIGReg</code>), while regressing −4.58pp under controlled stress.</li>
+        <li><strong>Relational Binding &amp; Horizon Drift on Combinatorial PDDL:</strong> Mean-pooled single-step policies succeed on shallow <code>H ≤ 3</code> worlds but lose relational binding on obfuscated syntax (<code>Mystery Blocksworld</code>: <em>“object a craves object b”</em>) and drift at planning depths <code>d = 6–12</code>. Pairing a shared-stem 1-layer relational self-attention encoder with an Interval Quasimetric Embedding (<code>IQE</code>, Wang &amp; Isola 2023) Lyapunov potential resolves both without multi-step tree search at <code>0.1197%</code> combined graft parameters.</li>
+        <li><strong>Unreachable-Goal Hallucination &amp; 2π Phase Aliasing:</strong> Amortized policies always emit an action vector <code>â = π(z_t, z_goal)</code>, even when <code>z_goal</code> belongs to an unrelated entity, a cyclic contradiction, or Noisy-TV static. Measuring feasibility after dynamics rollout suffers prior drift (<code>0.9279</code> AUROC, <code>14.24%</code> FPR), whereas measuring it after periodic Bochner features <code>cos(u_c)</code> suffers <code>2π</code> phase aliasing (<code>0.9428</code> AUROC, <code>10.07%</code> FPR). Reading the zero-parameter pre-cosine ray <code>u_c</code> eliminates aliasing cleanly (<code>1.0000</code> AUROC, <code>0/576 = 0.00%</code> FPR).</li>
       </ol>
 
       <figure class="fig" id="fig1">
@@ -592,7 +592,7 @@
           <text class="t-h" x="166" y="444" text-anchor="middle">Layer-22 Residual</text>
           <text class="t-m" x="166" y="469" text-anchor="middle">α<tspan dy="4" font-size="9.5">wm</tspan><tspan dy="-4"> = 0 at Step-0</tspan></text>
           <text class="t-s" x="166" y="492" text-anchor="middle">Zero IF-20 Drift (0.0pp)</text>
-          <text class="t-cy" x="166" y="515" text-anchor="middle">5-Mod Unified: 1.4227%</text>
+          <text class="t-cy" x="166" y="515" text-anchor="middle">6-Pillar Unified: 1.4660%</text>
 
           <!-- r3c2 lume-intact planner -->
           <rect x="380" y="412" width="300" height="120" rx="14" fill="url(#gHot)" stroke="#35d4ff" stroke-width="1.8"/>
@@ -708,7 +708,7 @@
           <text class="t-h" x="178" y="788" text-anchor="middle">Layer-22 Residual</text>
           <text class="t-m" x="178" y="810" text-anchor="middle">α<tspan dy="4" font-size="9.5">wm</tspan><tspan dy="-4"> = 0 at Step-0</tspan></text>
           <text class="t-s" x="178" y="831" text-anchor="middle">Zero IF-20 Drift (0.0pp)</text>
-          <text class="t-cy" x="178" y="852" text-anchor="middle">5-Mod Unified: 1.4227%</text>
+          <text class="t-cy" x="178" y="852" text-anchor="middle">6-Pillar Unified: 1.4660%</text>
 
           <line x1="40" y1="900" x2="316" y2="900" stroke="rgba(120,190,255,0.14)" stroke-width="1"/>
           <line x1="40" y1="926" x2="72" y2="926" stroke="#63b8ff" stroke-width="1.8" marker-end="url(#am)"/>
@@ -723,7 +723,7 @@
           <rect x="40" y="974" width="30" height="18" rx="5" fill="url(#mHot)" stroke="#35d4ff" stroke-width="1.4"/>
           <text class="t-leg" x="80" y="987">trainable graft</text>
         </svg>
-        <figcaption><strong>Figure 1.</strong> Architecture of <strong>G-SADL</strong> (<code>Pillar 11 v8</code>, <code>0.0694%</code>) and <strong>Lume-INTACT</strong> (<code>Pillar 11.5</code>, <code>0.0062%</code>) grafted strictly behind <code>.detach()</code> onto frozen 1.88B <code>Lume-2B</code>. All gradients stop at Layer-20 (<code>bb_grad = 0</code>); during <code>Lume-INTACT</code> training the world model is also frozen (<code>wm_grad = 0</code>). The pre-cosine context invariant <code>u_c</code> bypasses Bochner <code>2π</code> aliasing to reject impossible goals at <code>0.00%</code> FPR.</figcaption>
+        <figcaption><strong>Figure 1.</strong> Architecture of <strong>G-SADL</strong> (<code>Pillar 11 v8</code>, <code>0.0694%</code>; or Shared-Stem Relational <code>V3</code>, <code>0.1104%</code> for combinatorial PDDL) and <strong>Lume-INTACT</strong> (<code>0.0062%</code>; plus <code>66.3K</code> <code>IQE</code> Lyapunov potential for deep horizons) grafted strictly behind <code>.detach()</code> onto frozen 1.88B <code>Lume-2B</code>. All gradients stop at Layer-20 (<code>bb_grad = 0</code>), and the unified 6-pillar stack totals <code>1.4660% &lt; 1.50%</code>.</figcaption>
       </figure>
     </section>
 
@@ -777,9 +777,9 @@
         <li><strong>Δz Tangent-CKA Alignment:</strong> Aligns action vectors directly with state displacements <code>CKA(a_t, sg(z_{t+1} − z_t))</code> invariant to static entity cones.</li>
       </ul>
 
-      <h3 id="s2-2"><span class="sn">2.2</span><span>Dual-Cone Manifold (Pillar 11 v8) &amp; Pre-Cosine Context-Conservation Law</span></h3>
-      <p>At exact parameter parity (<code>1,305,095</code> params = <code>0.0694%</code> of 1.88B), our <strong>Dual-Cone</strong> projector partitions the 128D latent space into a <strong>16D learned G-SADL causal subspace</strong> and a <strong>112D training-calibrated cone-damped Bochner context manifold</strong> <code>z_c = √2 cos(u_c)</code>, paired with a <code>K = 3</code> residual dynamics ensemble with frozen zero-sum orthonormal priors whose disagreement <code>I_epi</code> cleanly isolates learnable novelty from irreducible Noisy-TV static.</p>
-      <p>Freezing both <code>Lume-2B</code> (<code>bb_grad = 0</code>) and <code>Pillar 11 v8</code> (<code>wm_grad = 0</code>), <strong>Lume-INTACT</strong> (<code>116,529</code> params = <code>0.0062%</code>) amortizes multi-step continuous planning into a single-pass policy <code>π_φ(z_t, z_goal) → (â_t ∈ R^128, p_stop)</code> trained through differentiable rollouts of frozen <code>f_WM</code>.</p>
+      <h3 id="s2-2"><span class="sn">2.2</span><span>Dual-Cone Manifold, Shared-Stem Relational IQE, &amp; Pre-Cosine Conservation Law</span></h3>
+      <p>We evaluate two lightweight frozen-LLM world-model manifolds behind <code>stop_grad</code>: (i) <strong>Dual-Cone (Pillar 11 v8, <code>1,305,095</code> params = <code>0.0694%</code>)</strong> partitioning <code>128D</code> into a <strong>16D learned G-SADL causal slice</strong> and a <strong>112D cone-damped Bochner context slice</strong> <code>z_c = √2 cos(u_c)</code>, paired with a <code>K = 3</code> orthonormal-prior dynamics ensemble whose disagreement <code>I_epi</code> isolates Noisy-TV static; and (ii) <strong>Shared-Stem Relational Multi-Slot (V3 for combinatorial PDDL, <code>2,077,325</code> params = <code>0.1104%</code>)</strong> projecting Layer-20 tokens <code>2048 → 256</code> into one 4-head bidirectional self-attention block shared between state and action streams (binding ordered clauses like <em>“object a craves object b”</em>) with hybrid <code>[Mean; M-Slot]</code> pooling + 2-layer SiLU MLP → <code>128D RMSNorm</code>, trained with hard-sibling legal-action InfoNCE plus zero-parameter <code>G-SADL</code>.</p>
+      <p>Freezing both <code>Lume-2B</code> (<code>bb_grad = 0</code>) and the world model (<code>wm_grad = 0</code>), <strong>Lume-INTACT</strong> (<code>108.8K–116.5K</code> params = <code>0.006%</code>) amortizes continuous planning into a single-pass policy <code>π_φ(z_t, z_goal) → (â_t, p_stop)</code>. For deep combinatorial horizons (<code>d ≤ 12</code>) on <code>PlanBench</code>, we pair <code>Lume-INTACT</code> with a <strong>66.3K-parameter Interval Quasimetric Embedding head (<code>IQE</code>, Wang &amp; Isola 2023)</strong> enforcing asymmetric triangle-inequality distance <code>d_IQE(z_t, z_goal)</code> trained via training-graph Bellman backups (strictly zero test access), guiding 1-step batched world-model selection without any multi-step tree expansion (<code>0.1197%</code> = <code>2,252,431</code> combined PDDL graft params).</p>
 
       <div class="thm">
         <div class="thm-h"><span class="thm-k">Proposition 1</span><span class="thm-t">Pre-Cosine Context-Conservation Law (Eliminating 2π Phase Aliasing)</span></div>
@@ -796,115 +796,119 @@
     </section>
 
     <section class="sec" id="s3" aria-labelledby="h-s3">
-      <h2 id="h-s3"><span class="sn">03</span><span>Verified Experiments on Frozen 1.88B Lume-2B</span></h2>
-      <p>All experiments run on real 1.88B <code>Lume-2B</code> backbones (production <code>v4d s6505</code> and <code>v4c.3 s6033</code>) on NVIDIA H100 GPUs with <strong>zero train/eval text overlap</strong> (<code>0/230</code>) and <strong>zero entity overlap</strong> (<code>0/44</code> unseen entities). Every number below is independently recomputed from raw per-episode JSON records by zero-dependency Python stdlib recheckers (<code>MATCH []</code>).</p>
+      <h2 id="h-s3"><span class="sn">03</span><span>Experiments on Five Official Public Benchmarks</span></h2>
+      <p>All experiments run on a 100% frozen 1.88B <code>Lume-2B</code> backbone on NVIDIA H100 GPUs with <strong>strict zero train/test overlap</strong> and deterministic public evaluators. Every number below is independently recomputed from raw per-episode JSON records by zero-dependency Python stdlib recheckers (<code>MATCH []</code>).</p>
       <p class="legend" aria-label="Row legend">
         <span><i class="lw"></i>Ours · verified</span>
-        <span><i class="lf"></i>Raw baseline failure</span>
-        <span><i class="lk"></i>Arm failing gates</span>
+        <span><i class="lf"></i>Raw baseline failure / dead-zone</span>
+        <span><i class="lk"></i>Honest scope boundary</span>
         <span><i class="lc"></i>Negative control</span>
         <span><i class="lb"></i>Reference baseline</span>
       </p>
 
-      <h3 id="s3-1"><span class="sn">3.1</span><span>10-Seed Real-2B Collapse Ablations: Raw SADL vs. G-SADL</span></h3>
+      <h3 id="s3-1"><span class="sn">3.1</span><span>Public Benchmark 1: 10-Seed <code>mteb/banking77</code> &amp; Zero-Shot <code>STS-B</code></span></h3>
+      <p>To test Theorem 1 on standard public NLP benchmarks without any custom simulator, we train a <code>128D RMSNorm</code> JEPA projector on frozen Layer-20 states of <code>mteb/banking77</code> (Casanueva et al., 2020; <code>9,993</code> train / <code>3,076</code> test, 77 intent classes, <code>0</code> overlap) across 10 seeds and evaluate both 77-class linear probing and zero-shot Spearman correlation on official <code>sentence-transformers/stsb</code> (Cer et al., 2017; <code>1,379</code> test pairs). Under weak isotropy stress (<code>λ = 0.10</code>), <code>raw_sadl</code> hits a <strong>35.0% dead-zone</strong> and adds only +0.17pp over <code>SIGReg</code>, whereas zero-parameter <code>G-SADL</code> holds <strong>0.0% dead-zone</strong> and lifts Banking77 <strong>+3.10pp (&gt;10σ)</strong>, STS-B Spearman <strong>+0.0563 (&gt;12σ)</strong>, pre-norm rank <strong>2.19×</strong>, and condition number <code>κ</code> <strong>19.3× cleaner</strong>.</p>
       <figure class="tbl">
-        <figcaption class="tbl-cap"><strong>Table 1.</strong> 10-seed real <code>Lume-2B v4d</code> pure-linear 128D ablations (zero Bochner features, zero extra parameters; unseen 44-entity evaluation). Raw <code>sadl_enc</code> regresses −4.58pp under stress; <code>G-SADL</code> yields +17.50pp over SIGReg and 4.13×–5.19× pre-norm effective rank.</figcaption>
+        <figcaption class="tbl-cap"><strong>Table 1.</strong> Official 10-seed <code>mteb/banking77</code> (77-class, <code>3,076</code> test) and zero-shot <code>STS-B</code> (<code>1,379</code> pairs) on frozen <code>Lume-2B</code> Layer-20 (<code>2048D</code> raw ref: B77 <code>90.47%</code>, STS-B <code>0.5010</code>, erank <code>126.55</code>; <code>MATCH [] checked=148</code>).</figcaption>
         <div class="tbl-scroll" tabindex="0" role="region" aria-label="Table 1, scrollable">
           <table>
             <thead>
               <tr>
-                <th>Regime</th><th>Mode</th><th class="num">Causal Acc</th><th class="num">CF Acc</th><th class="num">NTV AUROC</th><th class="num">Pre-Norm erank_r</th><th class="num">κ_active</th><th class="num">k_supply</th>
+                <th>Regime</th><th>Method (Exact 0 Extra Params)</th><th class="num">B77 Acc (%)</th><th class="num">STS-B Spearman</th><th class="num">Pre-Norm erank</th><th class="num">Pre-Norm κ</th><th class="num">q_reg Dead-Zone</th>
               </tr>
             </thead>
             <tbody>
-              <tr class="base"><td>Stress (λ=0.25)</td><td><code>none</code> (SIGReg only)</td><td class="num">71.25 ± 15.97%</td><td class="num">77.50%</td><td class="num">1.0000</td><td class="num">0.0270</td><td class="num">42,539</td><td class="num">0.0722</td></tr>
-              <tr class="fail"><td>Stress (λ=0.25)</td><td><code>sadl_enc</code> (raw SADL)</td><td class="num">66.67 ± 11.93%</td><td class="num">100.00%</td><td class="num">0.9995</td><td class="num">0.1015</td><td class="num">10,827</td><td class="num">0.2824</td></tr>
-              <tr class="win"><td>Stress (λ=0.25)</td><td><strong>G-SADL (ours)</strong></td><td class="num">77.08 ± 10.08%</td><td class="num">100.00%</td><td class="num">0.9995</td><td class="num">0.1401 (5.19×)</td><td class="num">5,107</td><td class="num">0.3421</td></tr>
-              <tr class="base"><td>Standard (λ=2.50)</td><td><code>none</code> (SIGReg only)</td><td class="num">65.42 ± 10.38%</td><td class="num">67.50%</td><td class="num">0.9688</td><td class="num">0.0391</td><td class="num">18,887</td><td class="num">0.0854</td></tr>
-              <tr class="base"><td>Standard (λ=2.50)</td><td><code>sadl_enc</code> (raw SADL)</td><td class="num">78.75 ± 10.45%</td><td class="num">96.67%</td><td class="num">0.9531</td><td class="num">0.1318</td><td class="num">5,218</td><td class="num">0.3223</td></tr>
-              <tr class="win"><td>Standard (λ=2.50)</td><td><strong>G-SADL (ours)</strong></td><td class="num">82.92 ± 10.94%</td><td class="num">97.50%</td><td class="num">1.0000</td><td class="num">0.1615 (4.13×)</td><td class="num">3,611</td><td class="num">0.3494</td></tr>
+              <tr class="fail"><td>Stress (λ=0.10)</td><td><code>jepa_only</code> (no isotropy)</td><td class="num">17.97 ± 0.95%</td><td class="num">0.3255 ± 0.0110</td><td class="num">4.44</td><td class="num tag-bad">23,508.8</td><td class="num">—</td></tr>
+              <tr class="base"><td>Stress (λ=0.10)</td><td><code>sigreg_only</code></td><td class="num">83.28 ± 0.42%</td><td class="num">0.3983 ± 0.0049</td><td class="num">45.60</td><td class="num">5,650.0</td><td class="num">—</td></tr>
+              <tr class="fail"><td>Stress (λ=0.10)</td><td><code>raw_sadl</code> (Sun et al., 2026)</td><td class="num">83.45 ± 0.39%</td><td class="num">0.3984 ± 0.0051</td><td class="num">46.50</td><td class="num">5,462.3</td><td class="num tag-bad">35.0%</td></tr>
+              <tr class="win"><td>Stress (λ=0.10)</td><td><strong><code>gsadl</code> (ours)</strong></td><td class="num"><strong>86.38 ± 0.28%</strong></td><td class="num"><strong>0.4546 ± 0.0043</strong></td><td class="num"><strong>99.93 (2.19×)</strong></td><td class="num tag-pass"><strong>292.0 (19.3×)</strong></td><td class="num tag-pass"><strong>0.0%</strong></td></tr>
+              <tr class="base"><td>Standard (λ=1.00)</td><td><code>sigreg_only</code></td><td class="num"><strong>87.19 ± 0.37%</strong></td><td class="num">0.4521 ± 0.0028</td><td class="num">117.20</td><td class="num">17.9</td><td class="num">—</td></tr>
+              <tr class="base"><td>Standard (λ=1.00)</td><td><code>raw_sadl</code> (Sun et al., 2026)</td><td class="num">87.19 ± 0.37%</td><td class="num">0.4521 ± 0.0028</td><td class="num">117.20</td><td class="num">17.9</td><td class="num">6.6%</td></tr>
+              <tr class="win"><td>Standard (λ=1.00)</td><td><strong><code>gsadl</code> (ours)</strong></td><td class="num">86.89 ± 0.40%</td><td class="num"><strong>0.4582 ± 0.0030</strong></td><td class="num"><strong>118.14</strong></td><td class="num tag-pass"><strong>10.5 (1.70×)</strong></td><td class="num tag-pass"><strong>0.0%</strong></td></tr>
             </tbody>
           </table>
         </div>
         <p class="scroll-hint">Swipe horizontally to see all columns →</p>
       </figure>
 
-      <h3 id="s3-2"><span class="sn">3.2</span><span>Spectral-Ceiling Progression &amp; 5-Arm Causal Verification (Pillar 11 v8)</span></h3>
+      <h3 id="s3-2"><span class="sn">3.2</span><span>Public Benchmarks 2–4 (Part A): Official <code>PlanBench</code> World-Model Anti-Collapse</span></h3>
+      <p>We evaluate across <strong>1,285 official PlanBench problems</strong> (Valmeekam et al., NeurIPS 2023; <code>tasksource/planbench</code>), verified 100% by deterministic IPC PDDL simulators: (i) <code>Blocksworld</code> (500 problems, depths 2–16, chronological <code>350 → 95</code> 4-blk + <code>55</code> unseen-<code>white</code> 5-blk OOD and stratified 0-overlap <code>350/150</code>); (ii) anti-memorization <code>Mystery Blocksworld</code> (500 obfuscated problems replacing block physics with <em>province, planet, craves, feast, overcome, attack</em>); and (iii) 6-operator multi-city <code>Logistics</code> (285 problems, <code>200/85</code> split, depths 3–48, <code>73,965</code> states, <code>2,121</code> held-out transitions). Across all five splits (15 independent seed trios), <code>raw_sadl</code> triggers a catastrophic <strong>99.2%–100.0% RMSNorm dead-zone</strong> (exact <code>+0.00pp</code> over <code>SIGReg</code>), whereas zero-parameter <code>G-SADL</code> holds <strong>0.0% dead-zone</strong>, expands rank <strong>1.61×–9.58×</strong>, hits <strong>100.00%</strong> on stratified Blocksworld and <strong>99.97% / 99.78% / 99.77%</strong> on Mystery, and lifts Logistics by <strong>+13.72pp (1-step), +23.53pp (k=2), and +17.91pp (k=4)</strong>.</p>
       <figure class="tbl">
-        <figcaption class="tbl-cap"><strong>Table 2.</strong> Official 5-arm causal, Noisy-TV, and strict spectral-isotropy verification (<code>MATCH [] checked=172</code>, <code>0.0pp</code> IF-20 drift). Only <strong>Dual-Cone + G-SADL + Δz CKA</strong> clears all 5/5 gates at exact <code>0.0694%</code> parameter parity.</figcaption>
+        <figcaption class="tbl-cap"><strong>Table 2.</strong> Official <code>PlanBench</code> Part A world-model anti-collapse (3 seeds each, exact 0 extra params for <code>G-SADL</code>, <code>MATCH [] checked=84×4 + 33</code>). Because vanilla <code>raw_sadl</code> hits 99.2%–100.0% dead-zone on every domain, its accuracy and rank equal <code>sigreg_only</code> identically (<code>+0.00pp</code>).</figcaption>
         <div class="tbl-scroll" tabindex="0" role="region" aria-label="Table 2, scrollable">
           <table>
             <thead>
               <tr>
-                <th>Backbone</th><th>Architecture / Arm</th><th class="num">Params</th><th class="num">Causal</th><th class="num">CF</th><th class="num">NTV AUROC</th><th class="num">False Ret.</th><th class="num">κ_active</th><th class="num">erank_r</th>
+                <th>Domain / Split</th><th>Arm (3s)</th><th class="num">1-Step</th><th class="num">k=2</th><th class="num">k=4</th><th class="num">erank</th><th class="num">Dead-Zone</th>
               </tr>
             </thead>
             <tbody>
-              <tr class="base"><td>Lume-2B v4d</td><td>Base-Frozen (no WM)</td><td class="num">0.0000%</td><td class="num">12.50%</td><td class="num">25.00%</td><td class="num">0.0000</td><td class="num">0.00%</td><td class="num">357.69</td><td class="num">0.2844</td></tr>
-              <tr class="kill"><td>Lume-2B v4d</td><td>Linear + G-SADL (4/5 killed)</td><td class="num">0.0694%</td><td class="num">100.00%</td><td class="num">100.00%</td><td class="num">1.0000</td><td class="num">0.00%</td><td class="num tag-bad">4428.14</td><td class="num">0.1906</td></tr>
-              <tr class="kill"><td>Lume-2B v4d</td><td>SiLU MLP-2 + G-SADL (4/5 killed)</td><td class="num">0.0764%</td><td class="num">100.00%</td><td class="num">100.00%</td><td class="num">1.0000</td><td class="num tag-bad">18.75%</td><td class="num tag-bad">1919.32</td><td class="num">0.2068</td></tr>
-              <tr class="kill"><td>Lume-2B v4d</td><td>SIREN + G-SADL (4/5 partial)</td><td class="num">0.0764%</td><td class="num">95.83%</td><td class="num">100.00%</td><td class="num">1.0000</td><td class="num">0.00%</td><td class="num">90.15</td><td class="num">0.4446</td></tr>
-              <tr class="win"><td>Lume-2B v4d</td><td><strong>P11 v8 Dual-Cone + G-SADL (5/5)</strong></td><td class="num">0.0694%</td><td class="num">87.50%</td><td class="num">100.00%</td><td class="num">1.0000</td><td class="num">0.00%</td><td class="num">18.51</td><td class="num">0.6393</td></tr>
-              <tr class="win sub"><td>Lume-2B v4d</td><td>↳ 3-Seed Mean ± SD (s15/16/17)</td><td class="num">0.0694%</td><td class="num">94.44 ± 6.36%</td><td class="num">100.00%</td><td class="num">0.9965</td><td class="num">0.00%</td><td class="num">19.08</td><td class="num">0.6432</td></tr>
-              <tr class="ctrl sub"><td>Lume-2B v4d</td><td>↳ NC-W1 Action-Shuffled</td><td class="num">0.0694%</td><td class="num">29.17%</td><td class="num">41.67%</td><td class="num">0.7344</td><td class="num">0.00%</td><td class="num">18.68</td><td class="num">0.6366</td></tr>
-              <tr class="ctrl sub"><td>Lume-2B v4d</td><td>↳ NC-W2 Naive Total-PE Gate</td><td class="num">0.0694%</td><td class="num">87.50%</td><td class="num">100.00%</td><td class="num">0.5260</td><td class="num">93.75%</td><td class="num">18.51</td><td class="num">0.6393</td></tr>
-              <tr class="ctrl sub"><td>Lume-2B v4d</td><td>↳ NC-W3 No-Rollout (H=0)</td><td class="num">0.0694%</td><td class="num">12.50%</td><td class="num">25.00%</td><td class="num">1.0000</td><td class="num">0.00%</td><td class="num">18.75</td><td class="num">0.6404</td></tr>
-              <tr class="win"><td>Lume-2B v4c.3</td><td><strong>P11 v8 Dual-Cone + G-SADL (5/5)</strong></td><td class="num">0.0694%</td><td class="num">100.00%</td><td class="num">100.00%</td><td class="num">1.0000</td><td class="num">0.00%</td><td class="num">17.03</td><td class="num">0.6519</td></tr>
+              <tr class="fail"><td>BW Chrono (95+55 OOD)</td><td><code>SIGReg / Raw</code></td><td class="num">86.21%</td><td class="num">77.33%</td><td class="num">72.73%</td><td class="num">6.08</td><td class="num tag-bad">100.0%</td></tr>
+              <tr class="win"><td>BW Chrono</td><td><strong><code>G-SADL</code></strong></td><td class="num"><strong>93.46% (+7.3)</strong></td><td class="num"><strong>81.11% (+3.8)</strong></td><td class="num"><strong>80.89% (+8.2)</strong></td><td class="num"><strong>58.27 (9.6×)</strong></td><td class="num tag-pass"><strong>0.0%</strong></td></tr>
+              <tr class="fail"><td>BW Strat (4+5-blk)</td><td><code>SIGReg / Raw</code></td><td class="num">97.32%</td><td class="num">95.56%</td><td class="num">95.31%</td><td class="num">9.66</td><td class="num tag-bad">100.0%</td></tr>
+              <tr class="win"><td>BW Strat</td><td><strong><code>G-SADL</code></strong></td><td class="num"><strong>100.0% (+2.7)</strong></td><td class="num"><strong>100.0% (+4.4)</strong></td><td class="num"><strong>100.0% (+4.7)</strong></td><td class="num"><strong>30.33 (3.1×)</strong></td><td class="num tag-pass"><strong>0.0%</strong></td></tr>
+              <tr class="fail"><td>Mystery Chrono (OOD)</td><td><code>SIGReg / Raw</code></td><td class="num">92.04%</td><td class="num">79.78%</td><td class="num">76.46%</td><td class="num">7.10</td><td class="num tag-bad">99.2%</td></tr>
+              <tr class="win"><td>Mystery Chrono</td><td><strong><code>G-SADL</code></strong></td><td class="num"><strong>94.14% (+2.1)</strong></td><td class="num"><strong>81.33% (+1.6)</strong></td><td class="num"><strong>79.72% (+3.3)</strong></td><td class="num"><strong>57.72 (8.1×)</strong></td><td class="num tag-pass"><strong>0.0%</strong></td></tr>
+              <tr class="fail"><td>Mystery Strat (4+5-blk)</td><td><code>SIGReg / Raw</code></td><td class="num">99.17%</td><td class="num">97.11%</td><td class="num">95.78%</td><td class="num">12.06</td><td class="num tag-bad">100.0%</td></tr>
+              <tr class="win"><td>Mystery Strat</td><td><strong><code>G-SADL</code></strong></td><td class="num"><strong>99.97% (+0.8)</strong></td><td class="num"><strong>99.78% (+2.7)</strong></td><td class="num"><strong>99.77% (+4.0)</strong></td><td class="num"><strong>30.79 (2.6×)</strong></td><td class="num tag-pass"><strong>0.0%</strong></td></tr>
+              <tr class="fail"><td>Logistics 6-Op (2,121)</td><td><code>SIGReg / Raw</code></td><td class="num">56.45%</td><td class="num">58.04%</td><td class="num">45.42%</td><td class="num">22.46</td><td class="num tag-bad">100.0%</td></tr>
+              <tr class="win"><td>Logistics 6-Op</td><td><strong><code>G-SADL</code></strong></td><td class="num"><strong>70.17% (+13.7)</strong></td><td class="num"><strong>81.57% (+23.5)</strong></td><td class="num"><strong>63.33% (+17.9)</strong></td><td class="num"><strong>36.06 (1.6×)</strong></td><td class="num tag-pass"><strong>0.0%</strong></td></tr>
             </tbody>
           </table>
         </div>
         <p class="scroll-hint">Swipe horizontally to see all columns →</p>
       </figure>
 
-      <h3 id="s3-3"><span class="sn">3.3</span><span>Lume-INTACT Zero-Search Multi-Step Planning (Pillar 11.5)</span></h3>
+      <h3 id="s3-3"><span class="sn">3.3</span><span>Public Benchmarks 2–4 (Part B): Official <code>PlanBench</code> Closed-Loop Planning &amp; Honest Boundaries</span></h3>
+      <p>Directly prompting the frozen 1.88B <code>Lume-2B</code> backbone solves <strong>0/250 (0.00%)</strong> across <code>Blocksworld</code> (<code>0/150</code>, <code>5.56s</code>), <code>Mystery</code> (<code>0/50</code>, <code>9.33s</code>), and <code>Logistics</code> (<code>0/50</code>, <code>18.44s</code>). Grafting <code>Lume-INTACT+IQE</code> (<code>0.1197%</code> params, zero multi-step tree search) solves <strong>98.95% (94/95 × 3)</strong> of held-out 4-block <code>Blocksworld</code> and <strong>96.1%</strong> of anti-memorization 4-block <code>Mystery</code> instances, climbing to <strong>68.22% (peak 70.67%)</strong> and <strong>72.89% (peak 76.00%, 61.1% at depth 12)</strong> on stratified 4+5-block splits—beating 960-rollout <code>CEM-MPC+IQE</code> by <strong>+5.55pp to +46.22pp</strong> at <strong>11.6×–16.7×</strong> faster latency (<code>335×–525×</code> faster than LLM text generation) while negative controls collapse (<code>NC1</code> 0.4%–9.3%, <code>NC2</code> 0.0%–1.8%, <code>NC3</code> 1.1%–2.2%). Zero-label impossible-goal detection (150 reachable vs 50 cyclic + 50 mutual-exclusion + 50 OOD) achieves <code>0.78–0.86</code> AUROC (<code>1.000</code> on OOD swap). Crucially, on depth-24–48 multi-package <code>Logistics</code>, monolithic 128D <code>Lume-INTACT</code> achieves <code>21.88%</code> per-step legal action accuracy (vs <code>9.52%</code> shuffled WM) and <code>2.35%</code> full solve (<code>2/85</code> vs <code>0/50</code> frozen LLM)—honestly marking where conjunctive multi-package plans require hierarchical subgoal decomposition.</p>
       <figure class="tbl">
-        <figcaption class="tbl-cap"><strong>Table 3.</strong> 3-seed zero-search planning (<code>256</code> unseen episodes/seed, <code>116.5K = 0.0062%</code> params, <code>MATCH [] checked=251 × 2</code>). Firewalls on both backbones: <code>bb_grad = 0.0</code>, <code>wm_grad = 0.0</code>, Step-0 delta = <code>0.0</code>, P11 causal drift = <code>0.0pp</code>.</figcaption>
+        <figcaption class="tbl-cap"><strong>Table 3.</strong> Official <code>PlanBench</code> Part B closed-loop IPC PDDL solve rate (3 seeds, <code>0.1197%</code> graft on frozen 1.88B <code>Lume-2B</code>, <code>MATCH []</code>). Negative controls (NC1 GoalOnly / NC2 ShuffledWM / NC3 OpenLoop) collapse to <code>0.0%–9.3%</code> across all BW &amp; Mystery splits (and <code>NC2 9.5%</code> step acc on Logistics); depth-24–48 <code>Logistics</code> is reported transparently as a structural boundary.</figcaption>
         <div class="tbl-scroll" tabindex="0" role="region" aria-label="Table 3, scrollable">
           <table>
             <thead>
               <tr>
-                <th>Backbone</th><th>Arm</th><th class="num">Imag. Acc</th><th class="num">Closed-Loop</th><th class="num">d=2,3 Imag.</th><th class="num">WM Steps</th><th class="num">H100 ms/ep</th><th class="num">Speedup</th><th>Status</th>
+                <th>PlanBench Suite</th><th class="num">2B Text</th><th class="num">CEM-MPC</th><th class="num">INTACT</th><th class="num">INTACT+IQE</th><th class="num">4-Blk / 5-Blk</th><th class="num">Latency</th>
               </tr>
             </thead>
             <tbody>
-              <tr class="win"><td>Lume-2B v4d</td><td><strong>Lume-INTACT (ours)</strong></td><td class="num">96.74 ± 1.37%</td><td class="num">97.14%</td><td class="num">92.71%</td><td class="num">3</td><td class="num">2.20</td><td class="num">4.03×</td><td><span class="chip pass">6/6 PASS</span></td></tr>
-              <tr class="base"><td>Lume-2B v4d</td><td>Continuous CEM-MPC</td><td class="num">100.00%</td><td class="num">—</td><td class="num">100.00%</td><td class="num">960</td><td class="num">8.87</td><td class="num">1.00×</td><td><span class="chip">Baseline</span></td></tr>
-              <tr class="base"><td>Lume-2B v4d</td><td>Discrete Tree-MPC</td><td class="num">100.00%</td><td class="num">—</td><td class="num">100.00%</td><td class="num">39</td><td class="num">4.08</td><td class="num">1.85×</td><td><span class="chip">Baseline</span></td></tr>
-              <tr class="ctrl"><td>Lume-2B v4d</td><td>NC-I1 GoalOnly / NC-I3 OpenLoop</td><td class="num">—</td><td class="num">—</td><td class="num">0.00% / 0.00%</td><td class="num">3</td><td class="num">—</td><td class="num">—</td><td><span class="chip ctl">Control</span></td></tr>
-              <tr class="ctrl"><td>Lume-2B v4d</td><td>NC-I2 BrokenWM</td><td class="num">66.80%</td><td class="num">—</td><td class="num">—</td><td class="num">3</td><td class="num">—</td><td class="num">—</td><td><span class="chip ctl">Control</span></td></tr>
-              <tr class="win"><td>Lume-2B v4c.3</td><td><strong>Lume-INTACT (ours)</strong></td><td class="num">94.01 ± 1.26%</td><td class="num">92.45%</td><td class="num">86.46%</td><td class="num">3</td><td class="num">2.22</td><td class="num">4.10×</td><td><span class="chip pass">6/6 PASS</span></td></tr>
+              <tr class="win"><td>BW Chrono (150)</td><td class="num tag-bad">0.0% (5.6s)</td><td class="num">58.7%</td><td class="num">44.9%</td><td class="num"><strong>67.3 ± 1.3%</strong></td><td class="num"><strong>98.95%</strong> / 12.7%</td><td class="num tag-pass"><strong>16.6ms (11.6×)</strong></td></tr>
+              <tr class="win"><td>BW Strat (150)</td><td class="num">—</td><td class="num">22.0%</td><td class="num">12.7%</td><td class="num"><strong>68.2 ± 2.7%</strong></td><td class="num">74.4% / 19.6%</td><td class="num tag-pass"><strong>16.8ms (16.3×)</strong></td></tr>
+              <tr class="win"><td>Mystery Chrono</td><td class="num tag-bad">0.0% (9.3s)</td><td class="num">58.7%</td><td class="num">47.8%</td><td class="num"><strong>64.2 ± 0.8%</strong></td><td class="num"><strong>96.1%</strong> / 9.1%</td><td class="num tag-pass"><strong>17.8ms (12.2×)</strong></td></tr>
+              <tr class="win"><td>Mystery Strat</td><td class="num">—</td><td class="num">30.7%</td><td class="num">22.4%</td><td class="num"><strong>72.9 ± 4.3%</strong></td><td class="num">79.7% / 19.6%</td><td class="num tag-pass"><strong>16.2ms (16.7×)</strong></td></tr>
+              <tr class="kill"><td>Logistics (d≤48)</td><td class="num tag-bad">0.0% (18.4s)</td><td class="num">—</td><td class="num">2.35%</td><td class="num">1.18%</td><td class="num">21.9% step</td><td class="num">0.4ms (limit)</td></tr>
             </tbody>
           </table>
         </div>
         <p class="scroll-hint">Swipe horizontally to see all columns →</p>
       </figure>
 
-      <h3 id="s3-4"><span class="sn">3.4</span><span>Pre-Cosine Context-Conservation Ablation on Unreachable Goals</span></h3>
+      <h3 id="s3-4"><span class="sn">3.4</span><span>Public Benchmark 5: Official <code>LongMemEval-150</code> AM-Key <code>G-SADL</code> Transfer</span></h3>
+      <p>Auditing the Delta-Rule associative memory keys <code>W_k(x)</code> of <code>Lume-2B</code> exposed normalization-masked cone crowding (Layer 8: <code>13.3/256</code> effective dims; Layer 12: <code>17.4/256</code>, <code>66.0%</code> shared-cone energy). Applying zero-parameter AM-Key <code>G-SADL</code> during balanced from-scratch training (<code>v4f s6853</code>) sets a new native <code>S_real</code> answerable record on official <code>LongMemEval-150</code> (Wu et al., ICLR 2025; <code>MATCH [] checked=40</code>): <strong>19.17% (23/120, 4.60× frozen Base 4.17%)</strong>, <strong>+14.6%</strong> mean F1 (<code>0.0738 → 0.0846</code>), <strong>+6.98pp on multi-session</strong> (<code>13.95% → 20.93%</code>, +50% relative), and <strong>+5.13pp on temporal-reasoning</strong> (<code>30.77% → 35.90%</code>), tying overall at <code>21.33%</code> (32/150). Transparently, <code>v4f</code> traded off <code>knowledge-update</code> (<code>24.0% → 8.0%</code>) and 70-episode open-domain exact recall (<code>52.5% → 45.0%</code>), so live production retains <code>v4d</code> while AM-Key multi-objective balancing remains active research.</p>
+    </section>
+
+    <section class="sec" id="s4" aria-labelledby="h-s4">
+      <h2 id="h-s4"><span class="sn">04</span><span>Controlled Real-2B Ablations &amp; Full 6-Pillar <code>Lume-Alive v1</code> Composition</span></h2>
+      <p>Alongside the five public benchmarks, Table 4 summarizes our controlled 44-unseen-entity real-2B ablations, our Pre-Cosine Context-Conservation ablation (<code>10.07%</code> post-Bochner <code>2π</code> aliasing FPR → <strong>0/576 = 0.00% FPR, 1.0000 AUROC</strong> across 6 seeds), and full 6-pillar <code>Lume-Alive v1</code> non-interference. Mounting all six orthogonal pillars simultaneously on ONE frozen 1.88B <code>Lume-2B</code>—<code>P1</code> Awake Memory (<code>v4d</code>), <code>P2</code> <code>HOPE-CMS</code> 10-Cycle Sleep, <code>P3B</code> Prospective Autonomy, <code>P4</code> Dual-Cone <code>G-SADL + Lume-INTACT</code>, <code>P5</code> Information-Geometric Affect &amp; Empowerment (<code>Pillar 12</code>), and <code>P6</code> Continuous-Time <code>Lume-Alive</code>—totals <strong>27,587,651 / 1,881,825,088 trainable parameters (1.4660% &lt; 1.50%)</strong> and passes <strong>30/30 hard gates</strong> across 3 independent seeds (<code>s7701/s7702/s7703</code>, <code>MATCH [] checked=94 × 3</code>) with exact <code>0.00000</code> post-sleep cross-pillar drift.</p>
       <figure class="tbl">
-        <figcaption class="tbl-cap"><strong>Table 4.</strong> Zero-parameter unreachable-goal abstention ablation (3 seeds × 96 unreachable + 192 reachable goals per backbone; threshold calibrated strictly on training domains).</figcaption>
+        <figcaption class="tbl-cap"><strong>Table 4.</strong> Controlled 10-seed real-2B collapse ablations, Dual-Cone <code>Pillar 11 v8</code>, <code>Lume-INTACT</code> Pre-Cosine law, and full 6-pillar <code>Lume-Alive v1</code> unified non-interference (<code>1.4660% &lt; 1.50%</code>, <code>30/30 PASS</code>, all pure-stdlib <code>MATCH []</code>).</figcaption>
         <div class="tbl-scroll" tabindex="0" role="region" aria-label="Table 4, scrollable">
           <table>
             <thead>
               <tr>
-                <th>Backbone</th><th>Conservation Feature (0 Extra Params)</th><th class="num">Overall AUROC</th><th class="num">Reachable TPR</th><th class="num">Unreachable FPR</th><th class="num">Noisy-TV</th><th class="num">Novel-Rule</th><th class="num">Cross-Entity</th>
+                <th>Suite</th><th>Config</th><th class="num">Params</th><th class="num">Primary</th><th class="num">Baseline / Drift</th><th>Safety / Check</th>
               </tr>
             </thead>
             <tbody>
-              <tr class="fail"><td>v4c.3</td><td>v1: Post-Rollout Terminal Energy</td><td class="num">0.9279</td><td class="num">78.30%</td><td class="num tag-bad">14.24%</td><td class="num">1.0000</td><td class="num">1.0000</td><td class="num">0.7838</td></tr>
-              <tr class="fail"><td>v4c.3</td><td>v2: Post-Bochner <code>cos(u_c)</code></td><td class="num">0.9428</td><td class="num">79.69%</td><td class="num tag-bad">10.07%</td><td class="num">1.0000</td><td class="num">0.9985</td><td class="num">0.8300</td></tr>
-              <tr class="win"><td>v4c.3</td><td><strong>v4: Pre-Cosine Linear u_c (ours)</strong></td><td class="num">1.0000</td><td class="num">100.00%</td><td class="num tag-pass">0.00% (0/288)</td><td class="num">1.0000</td><td class="num">1.0000</td><td class="num">1.0000</td></tr>
-              <tr class="win"><td>v4d</td><td><strong>v4: Pre-Cosine Linear u_c (ours)</strong></td><td class="num">1.0000</td><td class="num">100.00%</td><td class="num tag-pass">0.00% (0/288)</td><td class="num">1.0000</td><td class="num">1.0000</td><td class="num">1.0000</td></tr>
+              <tr class="win"><td>10s 2B Stress</td><td><code>G-SADL</code> vs Raw</td><td class="num">0.069%</td><td class="num"><strong>77.1%</strong> (5.2× r)</td><td class="num tag-bad">66.7% (−4.6pp)</td><td><span class="chip pass">NTV 0.9995</span></td></tr>
+              <tr class="win"><td>10s 2B Std</td><td><code>G-SADL</code> vs SIGReg</td><td class="num">0.069%</td><td class="num"><strong>82.9%</strong> (4.1× r)</td><td class="num">65.4% (+17.5pp)</td><td><span class="chip pass">NTV 1.000</span></td></tr>
+              <tr class="win"><td>P11 v8 (v4d/c3)</td><td>Dual-Cone + G-SADL</td><td class="num">0.069%</td><td class="num">94.4 / <strong>100%</strong></td><td class="num">NC-W1 29.2%</td><td><span class="chip pass">MATCH 172</span></td></tr>
+              <tr class="win"><td>INTACT (v4d, 3s)</td><td>Zero-Search + u_c</td><td class="num">0.006%</td><td class="num"><strong>96.7%</strong> (4.0×)</td><td class="num">NC-I1/I3 0.0%</td><td><span class="chip pass">0/576 FPR</span></td></tr>
+              <tr class="win"><td><strong>6-Pillar v1</strong></td><td>P1–P6 Unified (3s)</td><td class="num"><strong>1.466%</strong></td><td class="num tag-pass"><strong>30/30 PASS</strong></td><td class="num">10C drift <strong>0.0000</strong></td><td><span class="chip pass">MATCH 94×3</span></td></tr>
             </tbody>
           </table>
         </div>
         <p class="scroll-hint">Swipe horizontally to see all columns →</p>
       </figure>
-    </section>
-
-    <section class="sec" id="s4" aria-labelledby="h-s4">
-      <h2 id="h-s4"><span class="sn">04</span><span>Cross-Module AM-Key Transfer &amp; Unified 5-Module Composition</span></h2>
-      <p><strong>AM-Key G-SADL Transfer:</strong> Auditing the Delta-Rule associative memory keys <code>W_k(x)</code> (rank 256) of production <code>Lume-2B v4d</code> revealed severe normalization-masked cone crowding: Layer 8 uses only <code>13.3/256</code> effective dimensions (<code>erank_r = 0.052</code>, condition number masked <code>3.27×</code> by unit normalization) and Layer 12 uses <code>17.4/256</code> (<code>erank_r = 0.068</code>, <code>66.0%</code> shared-cone energy). Adding zero-parameter AM-Key <code>G-SADL</code> expands post-norm effective key rank by <strong>+15.7% to +21.3%</strong>, cuts pre-norm condition number by 17.2%–21.4%, and lifts unseen late-turn recall by <strong>+12.50pp</strong> (<code>62.5% → 75.0%</code>).</p>
-      <p><strong>Unified Sub-1.5% Composition:</strong> Mounting <code>Pillar 11 v8</code> (<code>0.0694%</code>) and <code>Lume-INTACT</code> (<code>0.0062%</code>) simultaneously with <code>Lume-2B</code> awake memory (<code>1.1051%</code>), <code>HOPE-CMS</code> sleep consolidation (<code>0.1048%</code>), and prospective autonomy (<code>0.1372%</code>) totals <code>26,772,447 / 1,881,825,088</code> trainable parameters (<strong>1.4227% &lt; 1.50%</strong>). Across 3 independent seeds (<code>s6705/6706/6707</code>, <code>8/8 × 3 PASS</code>), 10 full sleep cycles induce exact <code>0.0pp</code> causal world-model drift (<code>100.0% → 100.0%</code>) and <code>0.0pp</code> <code>IF-20</code> degradation.</p>
     </section>
 
     <section class="sec" id="s5" aria-labelledby="h-s5">
@@ -913,14 +917,15 @@
         <div class="thm-h"><span class="thm-k">Scope</span><span class="thm-t">What This Work Explicitly Does Not Claim (Brooks' No Silver Bullet)</span></div>
         <div class="thm-b">
           <ol>
-            <li><strong>Not Pixel-Level Multimodal JEPA:</strong> All experiments operate on hidden representations of a frozen 1.88B text LLM (<code>Lume-2B</code>) over structured causal text domains (horizons <code>H ≤ 3</code>). We make no claim of solving pixel-level video, audio, or robotic JEPA.</li>
-            <li><strong>Dual-Cone Spectral Trade-Off:</strong> Purely linear/MLP/SIREN projectors remain spectrally bounded by frozen Layer-20 rank; achieving <code>κ ≤ 20</code> alongside 95%–100% causal fidelity currently relies on the Dual-Cone split combining learned G-SADL causal coordinates with cone-damped Bochner context features.</li>
-            <li><strong>Open-Domain Long-Horizon Scaling:</strong> Extending zero-search planning to open-ended, continuous-time multi-session virtual life requires coupling latent world models with continuous-time semigroup dynamics and real-time epistemic/empowerment guards—which are now live inside Lume's chat core.</li>
+            <li><strong>Not Pixel-Level Multimodal JEPA:</strong> All experiments operate on hidden representations of a frozen 1.88B text LLM (<code>Lume-2B</code>). We make no claim of solving pixel-level video, audio, or robotic JEPA.</li>
+            <li><strong>Conjunctive Long-Horizon Scaling (<code>Logistics</code> Boundary):</strong> On depth-24–48 multi-package <code>PlanBench Logistics</code>, monolithic 128D <code>Lume-INTACT</code> solves only <code>2.35%</code> end-to-end (<code>21.88%</code> per-step legal accuracy) despite <code>+13.7pp</code> to <code>+23.5pp</code> <code>G-SADL</code> world-model gains—confirming that hierarchical subgoal decomposition is required for long conjunctive multi-object plans.</li>
+            <li><strong>Zero-Shot Unseen Object Scaling:</strong> On chronological <code>Blocksworld</code> / <code>Mystery</code>, held-out 4-block solve rate reaches <code>96.1%–98.95%</code>, whereas completely unseen 5th-object instances drop to <code>9.1%–12.7%</code> (<code>19.6%</code> when the 5th object is in-vocabulary).</li>
+            <li><strong>AM-Key Multi-Objective Trade-Off:</strong> Retaining production <code>v4d</code>'s <code>knowledge-update</code> (<code>24%</code>) and 70-ep open-domain exact recall (<code>52.5%</code>) alongside <code>v4f</code>'s record <code>LongMemEval-150</code> answerable score (<code>19.17%</code>) remains open work.</li>
           </ol>
         </div>
       </div>
 
-      <p class="status"><span class="dot" aria-hidden="true"></span><span><b>Preprint status.</b> The full preprint has been submitted to arXiv. The arXiv URL will be linked here upon announcement.</span></p>
+      <p class="status"><span class="dot" aria-hidden="true"></span><span><b>Preprint status (v2).</b> The updated v2 preprint (with all five official public benchmarks and 6-pillar <code>30/30</code> verification) is ready for arXiv <code>submit/8534597</code>; the arXiv link will be added here upon announcement.</span></p>
 
       <section class="cta" id="live" aria-label="Try Lume live">
         <img src="../logo.jpg" width="72" height="72" alt="">
