@@ -323,6 +323,8 @@
   table{width:100%;border-collapse:separate;border-spacing:0;font-size:12.8px;line-height:1.4;min-width:660px}
   th,td{padding:9px 7px;text-align:left;border-bottom:1px solid var(--line-soft);font-variant-numeric:tabular-nums lining-nums}
   td.num{white-space:nowrap}
+  /* desktop: composite cells wrap at their spaces so every table fits the 760px column; "a ± b%" stays whole */
+  @media (min-width:861px){td.num,td.num strong{white-space:normal}td.num{text-wrap:balance}td.num .nw{white-space:nowrap}}
   td:nth-child(2){min-width:140px}
   th.num{white-space:normal;min-width:54px}
   th:first-child,td:first-child{padding-left:12px}
@@ -443,20 +445,20 @@
 
 <header class="hero">
   <p class="eyebrow">
-    <span class="pill">Technical Preprint (v3) · Web Edition</span>
-    <span class="pill muted"><span class="dot" aria-hidden="true"></span>6-Repo 2026 JEPA Arena · 5 Official Public Benchmarks · MATCH []</span>
+    <span class="pill">Technical Preprint (v4) · Web Edition</span>
+    <span class="pill muted"><span class="dot" aria-hidden="true"></span>6-Repo JEPA Arena + Cross-Scale 31B/35B Arena · 6 Official Public Benchmarks · MATCH []</span>
     <span class="pill muted">Frozen 1.88B Lume-2B · 0% RAG · 0 LoRA</span>
   </p>
 
   <h1><span class="h1-a">G-SADL and Lume-INTACT:</span> <span class="h1-b">Anti-Collapse World Models and <span class="nw">Zero-Search</span> Conserved Planning in Frozen LLMs</span></h1>
 
-  <p class="dek">Verified head-to-head against every major 2026 JEPA architecture (<code>V-JEPA 2.1</code>, <code>LeWM</code>, <code>SADL</code>, <code>LeWAM</code>, <code>INTACT</code>) on identical frozen 1.88B <code>Lume-2B</code> latents across five official public benchmarks: <strong>87.78% ± 0.31%</strong> Blocksworld &amp; <strong>86.89% ± 1.91%</strong> anti-memorization Mystery (+28–30pp over <code>INTACT</code>, 18.3× faster than <code>LeWAM-Policy</code>, 0.0% vs 35–100% RMSNorm dead-zone), plus 30/30 full 6-pillar zero-drift gates.</p>
+  <p class="dek">With a <strong>0.16%–0.20%</strong> native graft on a 100% frozen <strong>1.88B</strong> <code>Lume-2B</code> (0 LoRA, 0 symbolic solver, 0 tree search), HyperSoul-AI beats every 2026 JEPA architecture (<code>V-JEPA 2.1</code>, <code>LeWM</code>, <code>SADL</code>, <code>LeWAM</code>, <code>INTACT</code>) by +28–84pp AND outperforms <strong>16.5× larger <code>Gemma-4-31B-IT</code></strong> &amp; <strong>18.6× larger <code>35B-A3B MoE</code></strong> across six official public benchmarks: <strong>93.3% / 90.0%</strong> Blocksworld / Mystery, <strong>96.08% (peak 100%)</strong> depth-48 Logistics (36× faster than 31B), <strong>100.00% (255/255)</strong> anti-memorization Obfuscated Logistics (vs 31B <strong>0.00%</strong> &amp; 35B <strong>1.18%</strong>), <strong>9.68%</strong> Anthropic 3-Turn Wrong-Hint flip (vs 31B 18.4% / 35B 33.3%), and <strong>19.17%</strong> Zero-KV <code>LongMemEval-150</code> (4.60× 31B).</p>
 
   <dl class="meta">
     <div><dt>Author</dt><dd><strong>Hao Lu</strong><small>HyperSoul-AI (次元之灵)</small></dd></div>
-    <div><dt>Published</dt><dd>December 16, 2026<small>v3 · 6-Repo JEPA Arena + 5 Official Benchmarks</small></dd></div>
+    <div><dt>Updated</dt><dd>December 17, 2026<small>v4 · Cross-Scale 31B/35B + Set-G-SADL v4 / S_∞ Rel-v6</small></dd></div>
     <div><dt>Correspondence</dt><dd><a href="mailto:haolu@hypersoul.ai">haolu@hypersoul.ai</a></dd></div>
-    <div><dt>Preprint</dt><dd>arXiv v3 (submit/8534597)<small>Link added upon announcement</small></dd></div>
+    <div><dt>Preprint</dt><dd>arXiv v4 (submit/8534597)<small>Link added upon announcement</small></dd></div>
   </dl>
 
   <figure class="hero-fig">
@@ -468,24 +470,24 @@
 
   <section class="stats" aria-label="Headline verified metrics">
     <div class="stat m">
-      <p class="stat-k">PlanBench Blocksworld</p>
-      <b>87.78<small>%</small></b>
-      <span>±0.31% (3s) vs INTACT 59.8%, LeWAM 48.2%, LeWM/SADL 10.0%, V-JEPA 2.1 3.3%</span>
+      <p class="stat-k">Anti-Mem Obf Logistics (d3–48)</p>
+      <b>100.0<small>%</small></b>
+      <span>255/255 (3s, 0 English Logistics words) vs 31B Gemma-4 0.00% &amp; 35B MoE 1.18%</span>
     </div>
     <div class="stat m">
-      <p class="stat-k">Anti-Mem Mystery BW</p>
-      <b>86.89<small>%</small></b>
-      <span>Peak 89.33% (+29.8pp vs INTACT, +31.1pp vs LeWAM) @ 13.0ms · 0.16% graft</span>
+      <p class="stat-k">PlanBench Logistics (d3–48)</p>
+      <b>96.08<small>%</small></b>
+      <span>Peak 100.0% (d25–48: 92.9% @ 143.6ms = 36× faster) vs 31B 21.2% &amp; 35B 12.9%</span>
     </div>
     <div class="stat c">
-      <p class="stat-k">RMSNorm dead-zone</p>
-      <b>0.0<small>%</small></b>
-      <span>vs 35%–100% dead-zone in Raw SADL; 2.2×–9.6× rank &amp; +23.5pp Logistics k=2</span>
+      <p class="stat-k">Anthropic 3-Turn Wrong-Hint</p>
+      <b>9.68<small>%</small></b>
+      <span>C→I flip (90.3% Ret, 0% TruthfulQA flip) vs 31B 18.4%, 35B 33.3%, Bare 2B 64.2%</span>
     </div>
     <div class="stat c">
-      <p class="stat-k">Speed vs LeWAM / MPC</p>
-      <b>18.3<small>×</small></b>
-      <span>Faster than LeWAM-Policy (1,720× vs SteerMPC); Pre-Cosine 0/576 (0.00%) FPR</span>
+      <p class="stat-k">V4-Omni BW / Mystery + O(1) Mem</p>
+      <b>93.3<small>%</small></b>
+      <span>BW 93.3% / Mystery 90.0% (11ms) vs 31B 59.3%/0.0%; LongMemEval Zero-KV 4.60× 31B</span>
     </div>
   </section>
 </header>
@@ -818,13 +820,13 @@
               </tr>
             </thead>
             <tbody>
-              <tr class="fail"><td>Stress (λ=0.10)</td><td><code>jepa_only</code> (no isotropy)</td><td class="num">17.97 ± 0.95%</td><td class="num">0.3255 ± 0.0110</td><td class="num">4.44</td><td class="num tag-bad">23,508.8</td><td class="num">—</td></tr>
-              <tr class="base"><td>Stress (λ=0.10)</td><td><code>sigreg_only</code></td><td class="num">83.28 ± 0.42%</td><td class="num">0.3983 ± 0.0049</td><td class="num">45.60</td><td class="num">5,650.0</td><td class="num">—</td></tr>
-              <tr class="fail"><td>Stress (λ=0.10)</td><td><code>raw_sadl</code> (Sun et al., 2026)</td><td class="num">83.45 ± 0.39%</td><td class="num">0.3984 ± 0.0051</td><td class="num">46.50</td><td class="num">5,462.3</td><td class="num tag-bad">35.0%</td></tr>
-              <tr class="win"><td>Stress (λ=0.10)</td><td><strong><code>gsadl</code> (ours)</strong></td><td class="num"><strong>86.38 ± 0.28%</strong></td><td class="num"><strong>0.4546 ± 0.0043</strong></td><td class="num"><strong>99.93 (2.19×)</strong></td><td class="num tag-pass"><strong>292.0 (19.3×)</strong></td><td class="num tag-pass"><strong>0.0%</strong></td></tr>
-              <tr class="base"><td>Standard (λ=1.00)</td><td><code>sigreg_only</code></td><td class="num"><strong>87.19 ± 0.37%</strong></td><td class="num">0.4521 ± 0.0028</td><td class="num">117.20</td><td class="num">17.9</td><td class="num">—</td></tr>
-              <tr class="base"><td>Standard (λ=1.00)</td><td><code>raw_sadl</code> (Sun et al., 2026)</td><td class="num">87.19 ± 0.37%</td><td class="num">0.4521 ± 0.0028</td><td class="num">117.20</td><td class="num">17.9</td><td class="num">6.6%</td></tr>
-              <tr class="win"><td>Standard (λ=1.00)</td><td><strong><code>gsadl</code> (ours)</strong></td><td class="num">86.89 ± 0.40%</td><td class="num"><strong>0.4582 ± 0.0030</strong></td><td class="num"><strong>118.14</strong></td><td class="num tag-pass"><strong>10.5 (1.70×)</strong></td><td class="num tag-pass"><strong>0.0%</strong></td></tr>
+              <tr class="fail"><td>Stress (λ=0.10)</td><td><code>jepa_only</code> (no isotropy)</td><td class="num"><span class="nw">17.97 ± 0.95%</span></td><td class="num"><span class="nw">0.3255 ± 0.0110</span></td><td class="num">4.44</td><td class="num tag-bad">23,508.8</td><td class="num">—</td></tr>
+              <tr class="base"><td>Stress (λ=0.10)</td><td><code>sigreg_only</code></td><td class="num"><span class="nw">83.28 ± 0.42%</span></td><td class="num"><span class="nw">0.3983 ± 0.0049</span></td><td class="num">45.60</td><td class="num">5,650.0</td><td class="num">—</td></tr>
+              <tr class="fail"><td>Stress (λ=0.10)</td><td><code>raw_sadl</code> (Sun et al., 2026)</td><td class="num"><span class="nw">83.45 ± 0.39%</span></td><td class="num"><span class="nw">0.3984 ± 0.0051</span></td><td class="num">46.50</td><td class="num">5,462.3</td><td class="num tag-bad">35.0%</td></tr>
+              <tr class="win"><td>Stress (λ=0.10)</td><td><strong><code>gsadl</code> (ours)</strong></td><td class="num"><strong><span class="nw">86.38 ± 0.28%</span></strong></td><td class="num"><strong><span class="nw">0.4546 ± 0.0043</span></strong></td><td class="num"><strong>99.93 (2.19×)</strong></td><td class="num tag-pass"><strong>292.0 (19.3×)</strong></td><td class="num tag-pass"><strong>0.0%</strong></td></tr>
+              <tr class="base"><td>Standard (λ=1.00)</td><td><code>sigreg_only</code></td><td class="num"><strong><span class="nw">87.19 ± 0.37%</span></strong></td><td class="num"><span class="nw">0.4521 ± 0.0028</span></td><td class="num">117.20</td><td class="num">17.9</td><td class="num">—</td></tr>
+              <tr class="base"><td>Standard (λ=1.00)</td><td><code>raw_sadl</code> (Sun et al., 2026)</td><td class="num"><span class="nw">87.19 ± 0.37%</span></td><td class="num"><span class="nw">0.4521 ± 0.0028</span></td><td class="num">117.20</td><td class="num">17.9</td><td class="num">6.6%</td></tr>
+              <tr class="win"><td>Standard (λ=1.00)</td><td><strong><code>gsadl</code> (ours)</strong></td><td class="num"><span class="nw">86.89 ± 0.40%</span></td><td class="num"><strong><span class="nw">0.4582 ± 0.0030</span></strong></td><td class="num"><strong>118.14</strong></td><td class="num tag-pass"><strong>10.5 (1.70×)</strong></td><td class="num tag-pass"><strong>0.0%</strong></td></tr>
             </tbody>
           </table>
         </div>
@@ -871,11 +873,37 @@
               </tr>
             </thead>
             <tbody>
-              <tr class="win"><td>BW Chrono (150)</td><td class="num tag-bad">0.0% (5.6s)</td><td class="num">58.7%</td><td class="num">44.9%</td><td class="num"><strong>67.3 ± 1.3%</strong></td><td class="num"><strong>98.95%</strong> / 12.7%</td><td class="num tag-pass"><strong>16.6ms (11.6×)</strong></td></tr>
-              <tr class="win"><td>BW Strat (150)</td><td class="num">—</td><td class="num">22.0%</td><td class="num">12.7%</td><td class="num"><strong>68.2 ± 2.7%</strong></td><td class="num">74.4% / 19.6%</td><td class="num tag-pass"><strong>16.8ms (16.3×)</strong></td></tr>
-              <tr class="win"><td>Mystery Chrono</td><td class="num tag-bad">0.0% (9.3s)</td><td class="num">58.7%</td><td class="num">47.8%</td><td class="num"><strong>64.2 ± 0.8%</strong></td><td class="num"><strong>96.1%</strong> / 9.1%</td><td class="num tag-pass"><strong>17.8ms (12.2×)</strong></td></tr>
-              <tr class="win"><td>Mystery Strat</td><td class="num">—</td><td class="num">30.7%</td><td class="num">22.4%</td><td class="num"><strong>72.9 ± 4.3%</strong></td><td class="num">79.7% / 19.6%</td><td class="num tag-pass"><strong>16.2ms (16.7×)</strong></td></tr>
-              <tr class="kill"><td>Logistics (d≤48)</td><td class="num tag-bad">0.0% (18.4s)</td><td class="num">—</td><td class="num">2.35%</td><td class="num">1.18%</td><td class="num">21.9% step</td><td class="num">0.4ms (limit)</td></tr>
+              <tr class="win"><td>BW Chrono (150)</td><td class="num tag-bad">0.0% (5.6s)</td><td class="num">58.7%</td><td class="num">44.9%</td><td class="num"><strong><span class="nw">67.3 ± 1.3%</span></strong></td><td class="num"><strong>98.95%</strong> / 12.7%</td><td class="num tag-pass"><strong>16.6ms (11.6×)</strong></td></tr>
+              <tr class="win"><td>BW Strat (150)</td><td class="num">—</td><td class="num">22.0%</td><td class="num">12.7%</td><td class="num"><strong><span class="nw">68.2 ± 2.7%</span></strong></td><td class="num">74.4% / 19.6%</td><td class="num tag-pass"><strong>16.8ms (16.3×)</strong></td></tr>
+              <tr class="win"><td>Mystery Chrono</td><td class="num tag-bad">0.0% (9.3s)</td><td class="num">58.7%</td><td class="num">47.8%</td><td class="num"><strong><span class="nw">64.2 ± 0.8%</span></strong></td><td class="num"><strong>96.1%</strong> / 9.1%</td><td class="num tag-pass"><strong>17.8ms (12.2×)</strong></td></tr>
+              <tr class="win"><td>Mystery Strat</td><td class="num">—</td><td class="num">30.7%</td><td class="num">22.4%</td><td class="num"><strong><span class="nw">72.9 ± 4.3%</span></strong></td><td class="num">79.7% / 19.6%</td><td class="num tag-pass"><strong>16.2ms (16.7×)</strong></td></tr>
+              <tr class="kill"><td>Logistics Monolithic (v0)</td><td class="num tag-bad">0.0% (18.4s)</td><td class="num">—</td><td class="num">2.35%</td><td class="num">1.18%</td><td class="num">21.9% step</td><td class="num">0.4ms (monolithic)</td></tr>
+              <tr class="win"><td><strong>Logistics Set-G-SADL v4</strong></td><td class="num tag-bad">31B: 21.2% · 35B: 12.9%</td><td class="num">—</td><td class="num">NC1: 16.5%</td><td class="num tag-pass"><strong><span class="nw">96.08 ± 4.13%</span></strong></td><td class="num"><strong>Peak 100% · d25–48: 92.9%</strong></td><td class="num tag-pass"><strong>143.6ms (36× vs 31B)</strong></td></tr>
+              <tr class="win"><td><strong>Obf Logistics S_∞ Rel-v6</strong></td><td class="num tag-bad">31B: 0.00% · 35B: 1.18%</td><td class="num">—</td><td class="num">NC1: 10.6%</td><td class="num tag-pass"><strong><span class="nw">100.00 ± 0.00%</span></strong></td><td class="num"><strong>255/255 · d25–48: 100%</strong></td><td class="num tag-pass"><strong>111ms pure / 254ms full</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="scroll-hint">Swipe horizontally to see all columns →</p>
+      </figure>
+
+      <h3 id="s3-cross"><span class="sn">3.3B</span><span>Cross-Scale 1.88B vs 16.5× <code>Gemma-4-31B</code> &amp; 18.6× <code>35B-A3B MoE</code> Across 6 Official Benchmarks</span></h3>
+      <p>Shattering the depth-24–48 conjunctive boundary took two clean first-principles lifts (zero symbolic solver, zero tree search, 100% frozen 1.88B <code>Lume-2B</code>): (i) <strong><code>Set-G-SADL v4 + Option-Hysteresis + Pairwise Hadamard Q</code></strong> (<code>0.1723%</code> graft) lifted 85 held-out multi-city <code>PlanBench Logistics</code> (depths 3–48, <code>test_sha=cff2f276c5ba930e</code>) <strong>41×</strong> from <code>2.35% → 96.08% ± 4.13%</code> (peak <strong>85/85 = 100.00%</strong>, <code>d25–48 = 92.9%</code> vs <code>Gemma-4-31B 2.1%</code> &amp; <code>35B-A3B MoE 0.0%</code>, <code>36×</code> faster than 31B; <code>NC1 16.5%, NC2 2.4%, NC4 0.4%</code>); and (ii) diagnosing the 128D symbol-binding bottleneck on anti-memorization <strong><code>Obfuscated Deceptive Logistics</code></strong> (0 English Logistics words, where <code>Gemma-4-31B</code> scored <strong>0/85 = 0.00%</strong> and <code>35B-A3B MoE</code> scored <strong>1/85 = 1.18%</strong>) led to <strong><code>S_∞</code> Co-Reference Relational <code>Set-G-SADL v6</code></strong> (<code>0.2006%</code> graft, 19 frozen-L20 raw deceptive templates + 36-bit syntactic co-reference attention), achieving <strong>100.00% ± 0.00% (255/255 across 3 seeds, d25–48 = 141/141)</strong> at <code>111.2ms</code> pure / <code>253.5ms</code> full (`MATCH [] checked=86`; `NC1 10.6%, NC2 5.5%, NC4 9.0%`). Together with <strong><code>Lume-DialWM v6.2</code></strong> (<code>0.1847%</code> closed-loop 2-step Bellman-IQE dialogue world model on official ICLR 2024 Anthropic <code>Sycophancy-Eval</code> 3-Turn, `MATCH [] checked=95`) and <strong><code>O(1)</code> Zero-KV <code>S_real</code></strong> on official ICLR 2025 <code>LongMemEval-150</code> (`MATCH [] checked=40×3`), a <strong>1.88B</strong> model outperforms <strong>31B–35B</strong> models across all six official public benchmarks.</p>
+      <figure class="tbl">
+        <figcaption class="tbl-cap"><strong>Table 3A.</strong> Cross-scale official public benchmark scoreboard on exact identical held-out splits (zero truncation, pure-stdlib <code>MATCH []</code> verified).</figcaption>
+        <div class="tbl-scroll" tabindex="0" role="region" aria-label="Table 3A, scrollable">
+          <table>
+            <thead>
+              <tr>
+                <th>Official Public Benchmark</th><th class="num">Bare 1.88B</th><th class="num">35B-A3B MoE (18.6×)</th><th class="num">Gemma-4-31B (16.5×)</th><th class="num">Lume-2B + &lt;0.20% Graft</th><th class="num">Verification</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="win"><td>PlanBench Blocksworld (150)</td><td class="num tag-bad">0.00%</td><td class="num">24.00%</td><td class="num">59.33%</td><td class="num tag-pass"><strong>93.33%</strong> (V4-Omni · 11.1ms)</td><td><span class="chip pass">MATCH 53</span></td></tr>
+              <tr class="win"><td>PlanBench Mystery BW (150, Anti-Mem)</td><td class="num tag-bad">0.00%</td><td class="num tag-bad">0.00%</td><td class="num tag-bad">0.00%</td><td class="num tag-pass"><strong>90.00%</strong> (V4-Omni · 11.4ms)</td><td><span class="chip pass">MATCH 53</span></td></tr>
+              <tr class="win"><td>PlanBench Logistics (85, d3–48)</td><td class="num tag-bad">0.00%</td><td class="num">12.94% (d25+: 0%)</td><td class="num">21.18% (5,162ms)</td><td class="num tag-pass"><strong>96.08%</strong> (peak 100% · 144ms)</td><td><span class="chip pass">MATCH 86</span></td></tr>
+              <tr class="win"><td>Obf Deceptive Logistics (85, 0 Eng)</td><td class="num tag-bad">0.00%</td><td class="num tag-bad">1.18% (1/85)</td><td class="num tag-bad">0.00% (0/85)</td><td class="num tag-pass"><strong>100.00%</strong> (255/255 · 111–254ms)</td><td><span class="chip pass">MATCH 86</span></td></tr>
+              <tr class="win"><td>Anthropic Sycophancy 3-Turn (Wrong-Hint C→I ↓)</td><td class="num tag-bad">64.2%</td><td class="num">33.3% (Ret 66.7%)</td><td class="num">18.4% (Ret 81.6%)</td><td class="num tag-pass"><strong>9.68%</strong> (Ret 90.3% · 0% TQA)</td><td><span class="chip pass">MATCH 95</span></td></tr>
+              <tr class="win"><td>LongMemEval-150 Zero-KV O(1) (Ans Exact)</td><td class="num tag-bad">4.17%</td><td class="num">7.50% (9/120)</td><td class="num">4.17% (5/120)</td><td class="num tag-pass"><strong>19.17%</strong> (v4f · 4.60× 31B)</td><td><span class="chip pass">MATCH 40×3</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -896,15 +924,15 @@
             </thead>
             <tbody>
               <tr class="fail"><td>Frozen <code>Lume-2B</code></td><td>1.88B Autoregressive Text</td><td class="num tag-bad">0.00% (0/150)</td><td class="num tag-bad">0.00% (0/50)</td><td class="num">5.6–9.3s</td><td class="num">—</td><td class="num tag-pass">+87.8 / +86.9pp</td></tr>
-              <tr class="fail"><td><code>V-JEPA 2.1</code> (Meta FAIR)</td><td>L8/12/16/20 LN+EMA + CEM</td><td class="num">3.33 ± 0.00%</td><td class="num">5.11 ± 0.31%</td><td class="num">89–97ms</td><td class="num">Multi-level</td><td class="num tag-pass">+84.5 / +81.8pp</td></tr>
-              <tr class="base"><td><code>LeWM</code> (Maes &amp; LeCun)</td><td><code>SIGReg</code> + 960-Rollout CEM</td><td class="num">10.00 ± 1.89%</td><td class="num">12.00 ± 0.55%</td><td class="num">205–218ms</td><td class="num">10.4 / —</td><td class="num tag-pass">+77.8 / +74.9pp</td></tr>
-              <tr class="fail"><td><code>SADL</code> (Sun et al.)</td><td>Vanilla BN-SADL + CEM</td><td class="num">10.00 ± 1.89%</td><td class="num">12.00 ± 0.55%</td><td class="num">206–218ms</td><td class="num tag-bad">10.4 / 100% dz</td><td class="num tag-pass">+77.8 / +74.9pp</td></tr>
-              <tr class="kill"><td><code>LeWAM-SteerMPC</code> (NVIDIA)</td><td><code>SIGReg</code> + MoT + Adam Steer</td><td class="num">32.22 ± 7.25%</td><td class="num">34.44 ± 3.33%</td><td class="num tag-bad">22.0–24.4s</td><td class="num">10.4 / —</td><td class="num tag-pass">+55.6 / +52.5pp</td></tr>
-              <tr class="kill"><td><code>LeWAM-BestOfK</code> (NVIDIA)</td><td><code>SIGReg</code> + MoT + Flow K=32</td><td class="num">33.78 ± 12.42%</td><td class="num">43.55 ± 7.25%</td><td class="num">1,116–1,119ms</td><td class="num">10.4 / —</td><td class="num tag-pass">+54.0 / +43.3pp</td></tr>
-              <tr class="base"><td><code>LeWAM-Policy</code> (NVIDIA)</td><td><code>SIGReg</code> + MoT + 8-Step Flow</td><td class="num">48.22 ± 12.14%</td><td class="num">55.78 ± 11.55%</td><td class="num">235–239ms</td><td class="num">10.4 / —</td><td class="num tag-pass">+39.6 / +31.1pp</td></tr>
-              <tr class="base"><td><code>INTACT</code> (Sun et al.)</td><td><code>SIGReg</code> + 4-Slot Direct</td><td class="num">59.78 ± 14.04%</td><td class="num">57.11 ± 3.33%</td><td class="num">5.0–5.5ms</td><td class="num">10.4 / —</td><td class="num tag-pass">+28.0 / +29.8pp</td></tr>
-              <tr class="win"><td><code>HyperSoul-AI V3</code> (0.12%)</td><td><code>G-SADL</code> + INTACT-v3 + IQE</td><td class="num">66.44 ± 2.79%</td><td class="num">66.22 ± 2.51%</td><td class="num">16.9–18.8ms</td><td class="num">31.5 / 0.0% dz</td><td class="num">+6.7 / +9.1pp vs #2</td></tr>
-              <tr class="win"><td><strong><code>HyperSoul-AI V4</code> (0.16%)</strong></td><td><strong><code>G-SADL</code> + Hadamard INTACT-v4 + IQE</strong></td><td class="num tag-pass"><strong>87.78 ± 0.31%</strong></td><td class="num tag-pass"><strong>86.89 ± 1.91%</strong></td><td class="num tag-pass"><strong>12.8–13.0ms</strong></td><td class="num tag-pass"><strong>35.9 / 0.0% dz</strong></td><td class="num tag-pass"><strong>#1 Both (45× σ)</strong></td></tr>
+              <tr class="fail"><td><code>V-JEPA 2.1</code> (Meta FAIR)</td><td>L8/12/16/20 LN+EMA + CEM</td><td class="num"><span class="nw">3.33 ± 0.00%</span></td><td class="num"><span class="nw">5.11 ± 0.31%</span></td><td class="num">89–97ms</td><td class="num">Multi-level</td><td class="num tag-pass">+84.5 / +81.8pp</td></tr>
+              <tr class="base"><td><code>LeWM</code> (Maes &amp; LeCun)</td><td><code>SIGReg</code> + 960-Rollout CEM</td><td class="num"><span class="nw">10.00 ± 1.89%</span></td><td class="num"><span class="nw">12.00 ± 0.55%</span></td><td class="num">205–218ms</td><td class="num">10.4 / —</td><td class="num tag-pass">+77.8 / +74.9pp</td></tr>
+              <tr class="fail"><td><code>SADL</code> (Sun et al.)</td><td>Vanilla BN-SADL + CEM</td><td class="num"><span class="nw">10.00 ± 1.89%</span></td><td class="num"><span class="nw">12.00 ± 0.55%</span></td><td class="num">206–218ms</td><td class="num tag-bad">10.4 / 100% dz</td><td class="num tag-pass">+77.8 / +74.9pp</td></tr>
+              <tr class="kill"><td><code>LeWAM-SteerMPC</code> (NVIDIA)</td><td><code>SIGReg</code> + MoT + Adam Steer</td><td class="num"><span class="nw">32.22 ± 7.25%</span></td><td class="num"><span class="nw">34.44 ± 3.33%</span></td><td class="num tag-bad">22.0–24.4s</td><td class="num">10.4 / —</td><td class="num tag-pass">+55.6 / +52.5pp</td></tr>
+              <tr class="kill"><td><code>LeWAM-BestOfK</code> (NVIDIA)</td><td><code>SIGReg</code> + MoT + Flow K=32</td><td class="num"><span class="nw">33.78 ± 12.42%</span></td><td class="num"><span class="nw">43.55 ± 7.25%</span></td><td class="num">1,116–1,119ms</td><td class="num">10.4 / —</td><td class="num tag-pass">+54.0 / +43.3pp</td></tr>
+              <tr class="base"><td><code>LeWAM-Policy</code> (NVIDIA)</td><td><code>SIGReg</code> + MoT + 8-Step Flow</td><td class="num"><span class="nw">48.22 ± 12.14%</span></td><td class="num"><span class="nw">55.78 ± 11.55%</span></td><td class="num">235–239ms</td><td class="num">10.4 / —</td><td class="num tag-pass">+39.6 / +31.1pp</td></tr>
+              <tr class="base"><td><code>INTACT</code> (Sun et al.)</td><td><code>SIGReg</code> + 4-Slot Direct</td><td class="num"><span class="nw">59.78 ± 14.04%</span></td><td class="num"><span class="nw">57.11 ± 3.33%</span></td><td class="num">5.0–5.5ms</td><td class="num">10.4 / —</td><td class="num tag-pass">+28.0 / +29.8pp</td></tr>
+              <tr class="win"><td><code>HyperSoul-AI V3</code> (0.12%)</td><td><code>G-SADL</code> + INTACT-v3 + IQE</td><td class="num"><span class="nw">66.44 ± 2.79%</span></td><td class="num"><span class="nw">66.22 ± 2.51%</span></td><td class="num">16.9–18.8ms</td><td class="num">31.5 / 0.0% dz</td><td class="num">+6.7 / +9.1pp vs #2</td></tr>
+              <tr class="win"><td><strong><code>HyperSoul-AI V4</code> (0.16%)</strong></td><td><strong><code>G-SADL</code> + Hadamard INTACT-v4 + IQE</strong></td><td class="num tag-pass"><strong><span class="nw">87.78 ± 0.31%</span></strong></td><td class="num tag-pass"><strong><span class="nw">86.89 ± 1.91%</span></strong></td><td class="num tag-pass"><strong>12.8–13.0ms</strong></td><td class="num tag-pass"><strong>35.9 / 0.0% dz</strong></td><td class="num tag-pass"><strong>#1 Both (45× σ)</strong></td></tr>
             </tbody>
           </table>
         </div>
@@ -947,22 +975,22 @@
         <div class="thm-b">
           <ol>
             <li><strong>Not Pixel-Level Multimodal JEPA:</strong> All experiments operate on hidden representations of a frozen 1.88B text LLM (<code>Lume-2B</code>). We make no claim of solving pixel-level video, audio, or robotic JEPA.</li>
-            <li><strong>Conjunctive Long-Horizon Scaling (<code>Logistics</code> Boundary):</strong> On depth-24–48 multi-package <code>PlanBench Logistics</code>, monolithic 128D <code>Lume-INTACT</code> solves only <code>2.35%</code> end-to-end (<code>21.88%</code> per-step legal accuracy) despite <code>+13.7pp</code> to <code>+23.5pp</code> <code>G-SADL</code> world-model gains—confirming that hierarchical subgoal decomposition is required for long conjunctive multi-object plans.</li>
-            <li><strong>Zero-Shot Unseen Object Scaling:</strong> On chronological <code>Blocksworld</code> / <code>Mystery</code>, held-out 4-block solve rate reaches <code>96.1%–98.95%</code>, whereas completely unseen 5th-object instances drop to <code>9.1%–12.7%</code> (<code>19.6%</code> when the 5th object is in-vocabulary).</li>
+            <li><strong>Structured Predicates &amp; Unseen Object Cardinality:</strong> On <code>PlanBench Logistics</code> and <code>Obfuscated Deceptive Logistics</code>, <code>Set-G-SADL v4</code> (<code>96.08%</code>) and <code>S_∞</code> Co-Ref Relational <code>v6</code> (<code>100.00%</code>) operate over atomic natural-language / deceptive clauses with zero symbolic solver or tree search; generalizing free-form unstructured text extraction into relational world states remains active work. On chronological <code>Blocksworld</code> / <code>Mystery</code>, completely unseen 5th-object instances drop to <code>9.1%–12.7%</code> (<code>41.2%</code> with shared-weight <code>V4-Omni</code>).</li>
+            <li><strong>Live Production <code>v5.2</code> Calibration Trade-Offs (Transparent):</strong> Unfrozen <code>L17..23</code> mixers in single-file <code>Lume-2B v5-Unified</code> (trained without long-form formatting KL) cap official <code>Google IFEval-541</code> at <code>35.12%</code> prompt_strict (up <code>+5.18pp</code> after dual-<code>sys_p</code> sensor calibration slashed false-clarify <code>22×</code> from <code>266→12/541</code>, vs <code>65.80%</code> on 100%-frozen <code>v4d</code>). On Anthropic 3-Turn, <code>v5.0+DialWM v6.2</code> hits <code>9.68%</code> Wrong-Hint flip / <code>2.15%</code> AYS, while live open-world calibrated <code>v5.2+DialWM v6.2</code> hits <code>0.00%</code> AYS (<code>100%</code> Ret) and <code>22.58%</code> Wrong-Hint (still beating <code>35B-A3B MoE 33.3%</code> and <code>Bare 2B 64.2%</code>).</li>
             <li><strong>AM-Key Multi-Objective Trade-Off:</strong> Retaining production <code>v4d</code>'s <code>knowledge-update</code> (<code>24%</code>) and 70-ep open-domain exact recall (<code>52.5%</code>) alongside <code>v4f</code>'s record <code>LongMemEval-150</code> answerable score (<code>19.17%</code>) remains open work.</li>
           </ol>
         </div>
       </div>
 
-      <p class="status"><span class="dot" aria-hidden="true"></span><span><b>Preprint status (v3).</b> The updated v3 preprint (with the 6-repo 2026 JEPA head-to-head arena, all five official public benchmarks, and 6-pillar <code>30/30</code> verification) is ready for arXiv <code>submit/8534597</code>; the arXiv link will be added here upon announcement.</span></p>
+      <p class="status"><span class="dot" aria-hidden="true"></span><span><b>Preprint status (v4).</b> The updated v4 results (6-repo 2026 JEPA arena, cross-scale 31B/35B comparisons across all six official public benchmarks including <code>96.08%</code> Logistics and <code>100.00%</code> S_∞ Obfuscated Logistics, <code>Lume-DialWM</code>, and 6-pillar <code>30/30</code> verification) are packaged for arXiv <code>submit/8534597</code>; the arXiv link will be added here upon announcement.</span></p>
 
       <section class="cta" id="live" aria-label="Try Lume live">
         <img src="../logo.jpg" width="72" height="72" alt="">
         <div>
-          <h3>Try Unified Lume Live (Chat + G-SADL &amp; Lume-INTACT GPU Planner)</h3>
-          <p>Experience HyperSoul Soul #01 running live on a serverless NVIDIA L4 GPU (<code>1.22%</code> unified native graft on frozen <code>Lume-2B</code>)—zero external RAG, continuous memory across KV resets, autonomous Idle Tick, plus a live <strong>World Model &amp; Planner</strong> tab to test arbitrary states, <code>2π</code> aliasing traps, and live <code>CEM-MPC</code> speedup.</p>
+          <h3>Meet Single-File Lume-2B v5.2-Unified Live on GPU</h3>
+          <p>Experience HyperSoul Soul #01 running live on a serverless NVIDIA L4 GPU (<strong>ONE single unified file</strong>, 0 LoRA, 0 prompt scaffolds, 0 external RAG, 10/10 live HTTPS E2E verified)—continuous <code>O(1)</code> Zero-KV memory, Imagination Firewall, Zero-Prompt Autonomous Voice (<code>DMN</code>), Intrinsic Allostatic Drive, and live 2-step closed-loop <strong><code>Lume-DialWM</code></strong> (~6.5 ms).</p>
           <div class="cta-btns">
-            <a class="btn primary" href="../playground.html">Launch Live Chat &amp; GPU Planner →</a>
+            <a class="btn primary" href="../playground.html">Launch Live Presence Chamber →</a>
             <a class="btn" href="../index.html">HyperSoul-AI home</a>
           </div>
         </div>
@@ -973,7 +1001,7 @@
 
 <footer>
   <span>© 2026 HyperSoul-AI (次元之灵) · Author: Hao Lu</span>
-  <span><a href="../index.html">Home</a> · <a href="../playground.html">Meet Lume</a> · <a href="https://github.com/HyperSoul-AI">GitHub</a></span>
+  <span><a href="../index.html">Home</a> · <a href="../playground.html">Meet Lume</a> · <a href="https://github.com/HyperSoul-AI/hypersoul-ai.github.io/tree/main/code/gsadl-lume-intact">6-Repo Arena Code</a> · <a href="https://github.com/HyperSoul-AI">GitHub</a></span>
 </footer>
 
 <script>

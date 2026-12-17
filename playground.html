@@ -16,8 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
-<link rel="stylesheet" href="playground.css?v=20261216-v5pure">
-<script src="playground.js?v=20261216-v5pure" defer></script>
+<link rel="stylesheet" href="playground.css?v=20261217-dialwm">
+<script src="playground.js?v=20261217-dialwm" defer></script>
 </head>
 <body data-mode="live" data-space="real">
 <a class="skip" href="#stage">Skip to the stage</a>
@@ -76,6 +76,12 @@
             <circle class="mf-ring" r="34"/><circle class="mf-ring" r="48"/><circle class="mf-ring" r="62"/><circle class="mf-ring" r="76"/><circle class="mf-ring" r="90"/>
           </g>
           <g class="mf-guard-w"><circle class="mf-guard" r="100"/></g>
+          <g class="mf-fore-w" transform="scale(1 .95)"><g class="mf-fore">
+            <circle class="mf-fore-hz" r="104"/>
+            <circle class="mf-fore-arc" id="mfForeArc" r="104"/>
+            <circle class="mf-fore-b0" cx="104" cy="0" r="2.4"/>
+            <circle class="mf-fore-b2" id="mfForeB2" cx="0" cy="104" r="3.4"/>
+          </g></g>
           <g id="mfOrbitTilt" transform="rotate(-12)">
             <g transform="scale(1 0.32)">
               <circle class="mf-orbit" r="150"/>
@@ -107,6 +113,7 @@
         <li><b>Needle</b> points at the affect angle <code>va_angle_deg</code>; <b>harmonic rings</b> light up with <code>empowerment_nats</code>.</li>
         <li><b>Orbiting sparks</b> speed up with <code>wundt_curiosity</code>; the <b>tilted orbit</b> leans as <code>cos(u_c)</code> drops (world shift).</li>
         <li><b>Outer shimmer</b> turns amber when native <code>g_honest</code> (0 prompt tokens, 0 Python <code>if</code>) or <code>a_epi</code> engages via 4-layer <code>W_intero</code>.</li>
+        <li><b>Foresight horizon</b> (a mint arc just outside the shimmer) appears only on turns where <code>Lume-DialWM</code> engaged (<code>g_plan ≥ 0.5</code>): its arc length follows the 2-step free-energy gain <code>ΔEFE₂</code>, planned at <code>L16–22</code> with 0 prompt tokens.</li>
         <li><b>Core</b> grows with <code>‖S_real‖</code>; the <b>violet haze</b> is <code>‖S_imag‖</code> and evaporates on a New Day.</li>
         <li><b>Alive in silence</b> runs zero-prompt <code>Lume-v5-DMN</code> (<code>KV = 0</code>, <code>0</code> user/system tokens): Lume natively emits <code>&lt;|im_end|&gt;</code> silence or speaks straight from <code>S_real</code>.</li>
       </ul>
@@ -327,6 +334,14 @@
     <div class="metric">
       <div class="m-head"><span class="m-name">Ensemble epistemic</span><span class="m-sym">I<sub>epi</sub></span><output class="m-val mono" id="v-wm-epi">—</output></div>
       <div class="bar gate soft"><i id="b-wm-epi"></i></div>
+    </div>
+    <div class="metric">
+      <div class="m-head"><span class="m-name">2-Step dialogue gate</span><span class="m-sym">g<sub>plan</sub></span><output class="m-val mono" id="v-dwm-g">—</output></div>
+      <div class="bar gate"><i id="b-dwm-g"></i></div>
+    </div>
+    <div class="metric">
+      <div class="m-head"><span class="m-name">2-Step EFE gain</span><span class="m-sym">ΔEFE<sub>2</sub></span><output class="m-val mono" id="v-dwm-efe">—</output></div>
+      <div class="bar real"><i id="b-dwm-efe"></i></div>
     </div>
     <p class="m-sub mono" id="s-wm"></p>
   </section>

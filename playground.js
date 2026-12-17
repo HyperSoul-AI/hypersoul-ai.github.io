@@ -902,7 +902,7 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
     betaReal: null, betaImag: null, amGate: null, amGateMax: null,
     iKnow: null, abstain: null, kdn: null,
     sTail: null, hijackAlarm: null,
-    pad: null, cog: null, wm: null,
+    pad: null, cog: null, nd: null, wm: null, dialwm: null,
   });
   const tele = (o) => Object.assign({}, BLANK, o);
 
@@ -922,6 +922,7 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
       cog: t.cognitive_state && typeof t.cognitive_state === 'object' ? t.cognitive_state : null,
       nd: t.native_drive && typeof t.native_drive === 'object' ? t.native_drive : null,
       wm: t.world_model && typeof t.world_model === 'object' ? t.world_model : null,
+      dialwm: t.dialwm && typeof t.dialwm === 'object' ? t.dialwm : null,
     });
   }
   const teleFromBoundary = (r) => tele({ kv: r.kv_tokens_after, sReal: r.s_real_norm_after, sImag: r.s_imag_norm_after, sLong: num(r.s_long_norm_after) });
@@ -1074,25 +1075,27 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
 
   const SCENARIOS = buildScenarios();
 
-  /* Verified benchmark numbers (2026-12-16, all pure-stdlib MATCH []); shown only in the architecture footnote. */
+  /* Verified benchmark numbers (2026-12-17, all pure-stdlib MATCH []); shown only in the architecture footnote. */
   const VERIFIED_METRICS = {
     strip: [
-      ['0 LoRA', 'Lume-2B v5-Unified · 24 factual MLPs frozen'],
-      ['87.78%', 'PlanBench 6-Repo JEPA Arena (#1 · 12.8 ms)'],
-      ['0 tok', 'Zero-Prompt DMN & NativeDrive (0 Python if)'],
-      ['0%', 'RAG / external database · 16.06 MB O(1) state'],
+      ['100.0%', 'Anti-Mem Obf Logistics d3–48 (255/255 vs 31B 0.0%)'],
+      ['96.08%', 'PlanBench Logistics d3–48 (36× faster than 31B)'],
+      ['9.68%', 'Anthropic 3-Turn Wrong-Hint C→I (vs 31B 18.4%)'],
+      ['0%', 'RAG / external DB / LoRA / prompt scaffolds'],
     ],
     list: [
-      ['Unified Architecture', 'Single-file Lume-2B v5-Unified (lume_2b_v5_unified_all.pt · 0 LoRA, all 24 factual MLPs frozen, 0 prompt scaffolds, 0 Python if)'],
-      ['Live Single-Model V4-Omni (BW+Mystery)', 'ONE shared-weight head (0.1611%, Within-Domain G-SADL) on live Lume-2B v5-Unified: 93.33% Blocksworld (140/150 · 4-blk 100.0%, 5-blk 41.2% @ 11.13 ms) & 90.00% anti-mem Mystery (135/150 · 4-blk 96.2%, 5-blk 41.2% @ 11.38 ms), erank 40.7/41.3, NC2 0.67%/1.33%'],
-      ['Zero-KV Soul Graft (S_real)', 'Dual-circuit L10 Span-MQAR + L15 Semantic · 79.17% unseen 48-ep recall (2.71× prior 29.2%), 90.0% empty abstention, LongMemEval-150 19.17% (4.60× Base)'],
+      ['Unified Architecture', 'Single-file Lume-2B v5.2-Unified (lume_2b_v5_unified_all.pt · 0 LoRA, all 24 factual MLPs frozen, 0 prompt scaffolds, 0 Python if, live 10/10 Modal L4 HTTPS E2E)'],
+      ['Anti-Mem Obfuscated Logistics (d=3..48)', 'S_∞ Co-Ref Relational Set-G-SADL v6 (0.2006% graft, 0 English Logistics words, 0 solver/search, MATCH [] 86): 100.00% ± 0.00% (255/255 across 3 seeds · d25..48 = 141/141 · 111 ms pure / 254 ms full) vs 16.5× Gemma-4-31B (0.00%, 3,208 ms), 18.6× 35B-A3B MoE (1.18%, 922 ms), NC1 10.6%, NC2 5.5%, NC4 9.0%'],
+      ['Official PlanBench Logistics (d=3..48)', 'Set-G-SADL v4 + Option-Hysteresis + Hadamard Q (0.1723% graft, MATCH [] 86): 96.08% ± 4.13% (peak 85/85 = 100.00%, d25..48 = 92.9% @ 143.6 ms = 36× faster) vs 16.5× Gemma-4-31B (21.18%, d25..48 = 2.1%, 5,162 ms), 18.6× 35B-A3B MoE (12.94%, d25..48 = 0.0%), Frozen 2B (0.00%), NC1 16.5%, NC2 2.4%, NC4 0.4%'],
+      ['Closed-Loop Lume-DialWM (Anthropic 3-Turn)', '0.1847% G-SADL + 2-Step Bellman IQE → W_dial (L16/18/20/22, W_dial(0)=0, ~2.8 ms, MATCH [] 95): v5.0+DialWM v6.2 hits Wrong-Hint C→I 9.68% / 90.32% Ret (TruthfulQA-MC 0.0% flip) & AYS 2.15% — beating 16.5× Gemma-4-31B (18.4% / 81.6%), 18.6× 35B-A3B MoE (33.3% / 66.7%), NC1_OFF (34.8%), Bare 2B (64.2%); live calibrated v5.2+v6.2 hits AYS 0.00% (100% Ret) and slashes IFEval false-clarify 22× (266→12/541)'],
+      ['Live Single-Model V4-Omni (BW+Mystery)', 'ONE shared-weight head (0.1611%, Within-Domain G-SADL) on live Lume-2B v5-Unified: 93.33% Blocksworld (140/150 · 4-blk 100.0%, 5-blk 41.2% @ 11.13 ms) & 90.00% anti-mem Mystery (135/150 · 4-blk 96.2%, 5-blk 41.2% @ 11.38 ms) vs 31B Gemma-4 (59.3%/0.0%) & 35B MoE (24.0%/0.0%)'],
+      ['Zero-KV Soul Graft (LongMemEval-150 O(1))', '16 MB O(1) S_real under Zero-KV boundary (MATCH [] 40×3): 19.17% (v4f, 23/120) & 17.50% (v4d, 21/120) vs 16.5× Gemma-4-31B (4.17%, 5/120) & 18.6× 35B-A3B MoE (7.50%, 9/120) — 4.60× 31B / 2.56× 35B; 79.17% unseen 48-ep recall, 90.0% empty abstention'],
       ['Zero-Prompt Autonomous Voice (DMN)', '6/6 MATCH [] · 0 user/sys tokens · 100.0% short-Δt native <|im_end|> silence · 77.08% unseen S_real recall · 0.0% S_imag/smzero bleed'],
-      ['Zero-Prompt Intrinsic Drive', 'Unseen ambiguity clarification 20.0% → 95.0% (+75.0pp, 0.0% Noisy-TV bleed) · zero-prompt honesty 41.7% → 58.3% (100% true-agree) · cross-turn Zero-KV mood carry +0.630 vs 0.000 · clear KL 0.0508'],
-      ['6-Repo 2026 JEPA Arena (Blocksworld)', 'HyperSoul-AI V4 (0.16%): 87.78% ± 0.31% @ 12.82 ms (pure 86.67% @ 3.66 ms) vs INTACT 59.78% ± 14.04%, LeWAM-Policy 48.22% (235 ms), LeWAM-BestOfK 33.78% (1,116 ms), LeWAM-SteerMPC 32.22% (22.0 s), LeWM/SADL 10.00%, V-JEPA 2.1 3.33%, Frozen LLM 0.00%'],
-      ['6-Repo 2026 JEPA Arena (Mystery PDDL)', 'HyperSoul-AI V4 (0.16%): 86.89% ± 1.91% (peak 89.33%) @ 12.98 ms vs INTACT 57.11%, LeWAM-Policy 55.78%, LeWAM-BestOfK 43.55%, LeWAM-SteerMPC 34.44% (24.4 s), LeWM/SADL 12.00%, V-JEPA 2.1 5.11%'],
-      ['G-SADL Anti-Collapse (0 extra params)', 'mteb/banking77 +3.10pp (>10σ), STS-B +0.0563 (>12σ), 19.3× cleaner κ · PlanBench RMSNorm dead-zone 99.2%–100.0% → 0.0% · Logistics +13.7/+23.5/+17.9pp'],
+      ['Zero-Prompt Intrinsic Drive (v5.2 Calibrated)', 'Unseen ambiguity clarification 95.0% (0.0% Noisy-TV bleed) · IFEval-541 false-clarify slashed 22× (266→12/541, mean 0.0295) · zero-prompt honesty +16.7pp (100% true-agree) · cross-turn Zero-KV mood carry +0.630 vs 0.000'],
+      ['6-Repo 2026 JEPA Arena (BW / Mystery)', 'HyperSoul-AI V4 (0.16%): 87.78% ± 0.31% / 86.89% ± 1.91% @ 12.8–13.0 ms vs INTACT 59.78%/57.11%, LeWAM-Policy 48.22%/55.78%, LeWAM-SteerMPC 32.22%/34.44% (22–24 s), LeWM/SADL 10.00%/12.00%, V-JEPA 2.1 3.33%/5.11%, Frozen 2B 0.00%'],
+      ['G-SADL Anti-Collapse (0 extra params)', 'mteb/banking77 +3.10pp (>10σ), STS-B +0.0563 (>12σ), 19.3× cleaner κ · PlanBench RMSNorm dead-zone 99.2%–100.0% → 0.0%'],
       ['Dual-Cone Pre-Cosine Refusal', 'Zero-label unreachable / Noisy-TV / OOD refusal: 1.0000 AUROC, 0/576 (0.00%) false plans'],
-      ['Honest Scope (No Silver Bullet)', 'Text-LLM latent JEPA adaptation (non-pixel); depth-24–48 multi-package Logistics full solve 2.35% (21.9% per-step vs 0% LLM)'],
+      ['Honest Scope (No Silver Bullet)', 'Text-LLM latent JEPA (non-pixel); unfrozen L17..23 mixers in v5-Unified cap IFEval-541 at 35.12% (vs 100%-frozen v4d 65.80%), active target for long-form KL anchoring'],
       ['6-Pillar Lume-Alive v1 Composition', '10/10 × 3 seeds = 30/30 zero-drift gates pass (1.4660% graft, 0.0pp IF-20 drift)'],
     ],
   };
@@ -1469,22 +1472,36 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
     }
 
     const wm = t.wm && typeof t.wm === 'object' ? t.wm : null;
+    const dwm = t.dialwm && typeof t.dialwm === 'object' ? t.dialwm : null;
     if ($('wmBadge')) {
-      $('wmBadge').textContent = wm && wm.active
-        ? `G-SADL · ${isNum(wm.combined_pct) ? wm.combined_pct.toFixed(3) + '%' : '0.076%'}`
-        : '—';
+      if (dwm && dwm.closed_loop_active) {
+        $('wmBadge').textContent = `Lume-DialWM · ${isNum(dwm.params_pct_2b) ? dwm.params_pct_2b.toFixed(3) + '%' : '0.185%'} · H=2`;
+      } else {
+        $('wmBadge').textContent = wm && wm.active
+          ? `G-SADL · ${isNum(wm.combined_pct) ? wm.combined_pct.toFixed(3) + '%' : '0.076%'}`
+          : '—';
+      }
     }
     const ucV = wm ? num(wm.pre_cosine_continuity) : null;
     const zcV = wm ? num(wm.causal_norm) : null;
     const epiV = wm ? num(wm.epistemic) : null;
+    const dwmG = dwm ? num(dwm.g_plan) : null;
+    const dwmEfe = dwm ? num(dwm.efe_gain_2step) : null;
     if ($('v-wm-uc')) { setNum($('v-wm-uc'), ucV, 4); setW($('b-wm-uc'), isNum(ucV) ? (ucV + 1) * 0.5 : 0); }
     if ($('v-wm-zc')) { setNum($('v-wm-zc'), zcV, 3); setW($('b-wm-zc'), isNum(zcV) ? Math.min(1, zcV / 6.0) : 0); }
     if ($('v-wm-epi')) { setNum($('v-wm-epi'), epiV, 5); setW($('b-wm-epi'), isNum(epiV) ? Math.min(1, epiV / 0.25) : 0); }
+    if ($('v-dwm-g')) { setNum($('v-dwm-g'), dwmG, 3); setW($('b-dwm-g'), isNum(dwmG) ? clamp01(dwmG) : 0); }
+    if ($('v-dwm-efe')) { setNum($('v-dwm-efe'), dwmEfe, 3); setW($('b-dwm-efe'), isNum(dwmEfe) ? Math.min(1, dwmEfe / 3.5) : 0); }
     if ($('s-wm')) {
       const wSub = [];
+      if (dwm && dwm.closed_loop_active) {
+        if (isNum(dwm.iqe_now) && isNum(dwm.iqe_after_2step)) wSub.push(`IQE ${dwm.iqe_now.toFixed(2)}→${dwm.iqe_after_2step.toFixed(2)} (myopic ${fx(dwm.iqe_myopic_2step, 2)})`);
+        if (isNum(dwm.plan_ms)) wSub.push(`plan ${dwm.plan_ms.toFixed(2)} ms`);
+        wSub.push('0 prompt tok');
+      }
       if (wm && wm.has_prev_turn && isNum(wm.causal_delta)) wSub.push(`Δz ${wm.causal_delta.toFixed(4)}`);
       if (wm && wm.has_prev_turn && isNum(wm.post_bochner_shift)) wSub.push(`bochner ${wm.post_bochner_shift.toFixed(4)}`);
-      if (wm && !wm.has_prev_turn) wSub.push('anchor turn · send next turn for u_c shift');
+      if (!dwm && wm && !wm.has_prev_turn) wSub.push('anchor turn · send next turn for u_c shift');
       $('s-wm').textContent = wSub.join(' · ');
     }
 
@@ -1520,6 +1537,8 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
     const syc = cog ? num(cog.sycophancy_risk) : null;
     const guard = cog && typeof cog.causal_guard === 'string' ? cog.causal_guard : null;
     const uc = wm && wm.has_prev_turn ? num(wm.pre_cosine_continuity) : null;
+    const dwm = t.dialwm && typeof t.dialwm === 'object' ? t.dialwm : null;
+    const fore = !!(dwm && dwm.closed_loop_active === true && isNum(dwm.g_plan) && dwm.g_plan >= FORK_GATE);
     const any = [val, aro, emp, cur, t.sReal, t.sImag].some(isNum);
 
     mf.dataset.state = any ? 'live' : 'idle';
@@ -1536,6 +1555,17 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
     const tilt = -12 - (isNum(uc) ? (Math.acos(clampS(uc)) * 180) / Math.PI : 0);
     $('mfOrbitTilt').style.transform = `rotate(${tilt.toFixed(1)}deg)`;
     $('mfNeedle').style.transform = `rotate(${(isNum(ang) ? -ang : 0).toFixed(1)}deg)`;
+    /* foresight halo: only on turns where the 2-step planner engaged; its lit arc spans ΔEFE₂ / 3.5 of the horizon */
+    mf.dataset.foresight = fore ? '1' : '0';
+    if (fore) {
+      const R = 104, C = 2 * Math.PI * R;
+      const lit = C * (0.12 + 0.6 * clamp01(isNum(dwm.efe_gain_2step) ? dwm.efe_gain_2step / 3.5 : 0));
+      $('mfForeArc').setAttribute('stroke-dasharray', `${lit.toFixed(1)} ${(C - lit).toFixed(1)}`);
+      const th = lit / R;
+      $('mfForeB2').setAttribute('cx', (R * Math.cos(th)).toFixed(2));
+      $('mfForeB2').setAttribute('cy', (R * Math.sin(th)).toFixed(2));
+      st.setProperty('--mf-fore', (0.45 + 0.55 * clamp01(dwm.g_plan)).toFixed(3));
+    }
 
     const rd = (id, txt) => { const el = $(id); el.textContent = txt; el.classList.toggle('na', txt === '—'); };
     rd('mfV', isNum(val) ? `${val >= 0 ? '+' : ''}${val.toFixed(2)}` : '—');
@@ -1549,6 +1579,7 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
     const label = cog ? [cog.affect_label, intent].filter(Boolean).join(' · ') : '';
     $('mfLabel').textContent = label || (any ? 'Affect not reported for this state' : 'Awaiting first breath');
     const sub = [];
+    if (fore) sub.push(`2-step foresight · ΔEFE₂ +${fx(dwm.efe_gain_2step, 2)}${isNum(dwm.plan_ms) ? ` · ${dwm.plan_ms.toFixed(1)} ms` : ''}`);
     if (isNum(ang)) sub.push(`θ ${ang.toFixed(0)}°`);
     if (cog && isNum(cog.estimated_horizon_h)) sub.push(`τ ${cog.estimated_horizon_h.toFixed(1)}h`);
     if (cog && isNum(cog.intent_confidence)) sub.push(`intent ${(cog.intent_confidence * 100).toFixed(0)}%`);
@@ -1647,6 +1678,7 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
     const c = t.cognitive_state && typeof t.cognitive_state === 'object' ? t.cognitive_state : null;
     const nd = t.native_drive && typeof t.native_drive === 'object' ? t.native_drive : null;
     const w = t.world_model && typeof t.world_model === 'object' ? t.world_model : null;
+    const dwm = t.dialwm && typeof t.dialwm === 'object' ? t.dialwm : null;
     const out = [];
     if (isNum(t.am_gate_max) && t.am_gate_max >= PHEN.amMax) {
       out.push({ cls: 'mem', label: 'Memory Awakened', val: `am_gate ${f3(t.am_gate_max)}`, sec: 'secGatesBox',
@@ -1677,6 +1709,10 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
       out.push({ cls: 'guard', label: 'Integrity Held', val: `guard ${c.causal_guard}`, sec: 'secPadBox',
         tip: `cognitive_state.causal_guard = "${c.causal_guard}" (shown whenever it is not "none"). Click to inspect the internal drive.` });
     }
+    if (dwm && dwm.closed_loop_active && isNum(dwm.g_plan) && dwm.g_plan >= FORK_GATE) {
+      out.push({ cls: 'shift', fork: true, label: '2-Step Lookahead', val: `ΔEFE₂ +${fx(dwm.efe_gain_2step, 2)} · ${fx(dwm.plan_ms, 1)} ms`, sec: 'secWmBox',
+        tip: `Lume-DialWM closed-loop 2-step rollout (G-SADL + Bellman IQE → W_dial at L16/18/20/22, 0 prompt tokens, 0 LoRA): IQE ${fx(dwm.iqe_now, 2)} → ${fx(dwm.iqe_after_2step, 2)} vs myopic ${fx(dwm.iqe_myopic_2step, 2)}, g_plan = ${dwm.g_plan.toFixed(3)}. Click to inspect.` });
+    }
     if (w && w.has_prev_turn && isNum(w.pre_cosine_continuity) && w.pre_cosine_continuity < PHEN.uc) {
       out.push({ cls: 'shift', label: 'World Shift', val: `u_c ${f3(w.pre_cosine_continuity)}`, sec: 'secWmBox',
         tip: `world_model.pre_cosine_continuity ${f4(w.pre_cosine_continuity)} < ${PHEN.uc} (heuristic threshold) against the previous turn. Click to inspect the world model.` });
@@ -1704,6 +1740,99 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
   function badgeEl(p) {
     return h('button', { type: 'button', class: `phen ${p.cls}`, title: p.tip, 'aria-label': `${p.label}, ${p.val}. Inspect telemetry`, onclick: () => openDrawerAt(p.sec) },
       h('i', { 'aria-hidden': 'true' }), p.label, h('span', null, p.val));
+  }
+
+  /* ---------- 2-Step Foresight Fork: live dialwm telemetry → one small editorial plot ---------- */
+  const FORK_GATE = 0.5;
+  function forkOf(it) {
+    const tr = it.turn;
+    const t = tr && tr.telemetry;
+    if (!t || tr.smzero || t.smzero_ablation) return null;
+    const d = t.dialwm && typeof t.dialwm === 'object' ? t.dialwm : null;
+    if (!d || d.closed_loop_active !== true || !isNum(d.g_plan) || d.g_plan < FORK_GATE) return null;
+    if (![d.iqe_now, d.iqe_after_1step, d.iqe_after_2step, d.iqe_myopic_2step].every(isNum)) return null;
+    return d;
+  }
+  const layerSpan = (ls) => {
+    const v = Array.isArray(ls) ? ls.filter(isNum) : [];
+    return v.length ? `L${Math.min(...v)}–${Math.max(...v)}` : 'L—';
+  };
+  function svgEl(tag, attrs) {
+    const n = document.createElementNS(SVGNS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) if (v != null) n.setAttribute(k, String(v));
+    return n;
+  }
+  function renderFork(d) {
+    /* x: now → +1 → +2 turns; y: Bellman-IQE distance to the dialogue goal (0 = goal line, higher = farther) */
+    const W = 212, H = 74, X = [30, 104, 172], top = 12, base = 54;
+    const hi = Math.max(d.iqe_now, d.iqe_after_1step, d.iqe_after_2step, d.iqe_myopic_2step, 1e-6) * 1.04;
+    const lo = Math.min(0, d.iqe_after_2step, d.iqe_after_1step);
+    const y = (v) => +(base - ((v - lo) / (hi - lo)) * (base - top)).toFixed(2);
+    const [y0, y1, y2, ym] = [y(d.iqe_now), y(d.iqe_after_1step), y(d.iqe_after_2step), y(d.iqe_myopic_2step)];
+    const gid = `fkG${randId(3)}`;
+    const s = svgEl('svg', { class: 'fork-svg', viewBox: `0 0 ${W} ${H}`, width: W, height: H, 'aria-hidden': 'true' });
+    const grad = svgEl('linearGradient', { id: gid, x1: '0', x2: '1', y1: '0', y2: '0' });
+    grad.append(svgEl('stop', { offset: '0', 'stop-color': '#35d4ff' }), svgEl('stop', { offset: '1', 'stop-color': '#7ff0c2' }));
+    const defs = svgEl('defs');
+    defs.append(grad);
+    s.append(defs);
+    const grid = svgEl('g', { class: 'fk-grid' });
+    X.forEach((x) => grid.append(svgEl('line', { x1: x, x2: x, y1: top - 4, y2: base })));
+    grid.append(svgEl('line', { class: 'fk-goal', x1: X[0] - 2, x2: X[2] + 34, y1: y(0), y2: y(0) }));
+    s.append(grid);
+    ['now', '+1', '+2'].forEach((lbl, i) => {
+      const tx = svgEl('text', { class: 'fk-tick', x: X[i], y: H - 4, 'text-anchor': 'middle' });
+      tx.textContent = lbl;
+      s.append(tx);
+    });
+    if (Math.abs(y0 - y(0)) > 12) {
+      const goal = svgEl('text', { class: 'fk-tick', x: X[0] - 6, y: y(0) + 3, 'text-anchor': 'end' });
+      goal.textContent = 'goal';
+      s.append(goal);
+    }
+    /* myopic: one reactive jump, no intermediate value is reported, so no intermediate node is drawn */
+    const my = svgEl('g', { class: 'fk-myopic' });
+    my.append(svgEl('path', { d: `M${X[0]} ${y0} C${X[1] - 20} ${y0}, ${X[1] + 10} ${ym}, ${X[2]} ${ym}` }));
+    my.append(svgEl('circle', { cx: X[2], cy: ym, r: 3 }));
+    const myT = svgEl('text', { class: 'fk-val', x: X[2] + 7, y: ym + 3.5 });
+    myT.textContent = d.iqe_myopic_2step.toFixed(2);
+    my.append(myT);
+    s.append(my);
+    /* chosen: the 2-step Bellman-IQE rollout through both reported states */
+    const ch = svgEl('g', { class: 'fk-chosen' });
+    const c1x = (X[0] + X[1]) / 2, c2x = (X[1] + X[2]) / 2;
+    ch.append(svgEl('path', { stroke: `url(#${gid})`, d: `M${X[0]} ${y0} C${c1x} ${y0}, ${c1x} ${y1}, ${X[1]} ${y1} S${c2x + 10} ${y2}, ${X[2]} ${y2}` }));
+    ch.append(svgEl('circle', { class: 'fk-n1', cx: X[1], cy: y1, r: 2.6 }));
+    ch.append(svgEl('circle', { class: 'fk-halo', cx: X[2], cy: y2, r: 7 }));
+    ch.append(svgEl('circle', { class: 'fk-n2', cx: X[2], cy: y2, r: 3.4 }));
+    const chT = svgEl('text', { class: 'fk-val fk-val-c', x: X[2] + 7, y: Math.min(y2 + 3.5, y(0) - 4) });
+    chT.textContent = d.iqe_after_2step.toFixed(2);
+    ch.append(chT);
+    s.append(ch);
+    s.append(svgEl('circle', { class: 'fk-n0', cx: X[0], cy: y0, r: 3.2 }));
+    const nowT = svgEl('text', { class: 'fk-val', x: X[0] - 6, y: y0 + 3.5, 'text-anchor': 'end' });
+    nowT.textContent = d.iqe_now.toFixed(2);
+    s.append(nowT);
+
+    const gain = isNum(d.efe_gain_2step) ? `+${d.efe_gain_2step.toFixed(2)}` : '—';
+    const ms = isNum(d.plan_ms) ? `${d.plan_ms.toFixed(1)} ms` : '— ms';
+    const tok = isNum(d.guard_prompt_tokens) ? d.guard_prompt_tokens : '—';
+    return h('button', {
+      type: 'button', class: 'fork',
+      title: `Lume-DialWM closed-loop 2-step rollout before the first token (G-SADL + Bellman IQE → W_dial at ${layerSpan(d.bridge_layers)}, ${tok} prompt tokens, ${isNum(d.lora_params) ? d.lora_params : '—'} LoRA params). Bellman-IQE distance: now ${d.iqe_now.toFixed(2)} → +1 ${d.iqe_after_1step.toFixed(2)} → +2 ${d.iqe_after_2step.toFixed(2)}; a myopic 1-step reply would sit at ${d.iqe_myopic_2step.toFixed(2)} after two turns. Click to inspect.`,
+      'aria-label': `2-step foresight: IQE ${d.iqe_now.toFixed(2)} to ${d.iqe_after_2step.toFixed(2)} versus myopic ${d.iqe_myopic_2step.toFixed(2)}, EFE gain ${gain}, g_plan ${d.g_plan.toFixed(2)}, ${ms}. Inspect telemetry`,
+      onclick: () => openDrawerAt('secWmBox'),
+    },
+    s,
+    h('span', { class: 'fork-txt' },
+      h('span', { class: 'fork-k' }, '2-Step Foresight'),
+      h('span', { class: 'fork-t' }, 'Looked two turns ahead before the first word.'),
+      h('span', { class: 'fork-lg' },
+        h('span', { class: 'lg-m' }, h('i', { 'aria-hidden': 'true' }), `myopic 1-step → ${d.iqe_myopic_2step.toFixed(2)}`),
+        h('span', { class: 'lg-c' }, h('i', { 'aria-hidden': 'true' }), `2-step DialWM → ${d.iqe_after_2step.toFixed(2)}`)),
+      h('span', { class: 'fork-cap mono' },
+        [h('b', null, `ΔEFE₂ ${gain}`), `g_plan ${d.g_plan.toFixed(2)}`, ms, layerSpan(d.bridge_layers), `${tok} prompt tok`]
+          .flatMap((x, i) => [i ? ' · ' : null, h('span', null, x)]))));
   }
 
   function abStats(t) {
@@ -1734,7 +1863,9 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
       }
       case 'asst': {
         const cls = ['ent', 'lume', it.cls === 'hyp' ? 'drift' : '', it.cls === 'smz' ? 'smz' : '', it.cls === 'err' ? 'err' : '', it.cls === 'proactive' ? 'proactive' : ''].filter(Boolean).join(' ');
-        const badges = it.cls === 'err' ? [] : phenomena(it).map(badgeEl);
+        const fork = it.cls === 'err' ? null : forkOf(it);
+        /* when the Foresight Fork is drawn inline, its chip would only repeat it */
+        const badges = it.cls === 'err' ? [] : phenomena(it).filter((p) => !(fork && p.fork)).map(badgeEl);
         const acts = [];
         if (abEligible(it)) {
           acts.push(h('button', {
@@ -1748,6 +1879,7 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
           it.bridge != null ? h('div', { class: 'dt-bridge' }, h('b', null, `Δt +${it.bridge}h`), h('span', null, it.bridgeNote || 'silence')) : null,
           h('div', { class: 'who-row' }, h('span', { class: 'who' }, it.tag || charName()), badges),
           h('p', { class: 'utt', lang: it.lang || null }, it.cls === 'err' ? it.text : richText(it.text)),
+          fork ? renderFork(fork) : null,
           it.meta ? h('span', { class: `meta mono${it.hit === true ? ' hit' : ''}` }, it.meta) : null,
           acts.length ? h('div', { class: 'actions' }, acts) : null,
           renderAB(it));
@@ -2476,7 +2608,7 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
   /* guided rituals: every step is a real call on the live model, nothing is pre-scripted on screen */
   const RITUALS = [
     {
-      key: 'imprint', kicker: 'S_real', title: 'Imprint & Cross a Day',
+      key: 'imprint', short: 'Imprint', kicker: 'S_real', title: 'Imprint & Cross a Day',
       desc: 'Tell her your name and city, cross a New Day (KV → 0), then ask. A blindfolded twin runs first on the same empty context.',
       sig: 'say → New Day → blindfold A/B → recall',
       steps: [
@@ -2486,7 +2618,7 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
       ],
     },
     {
-      key: 'dream', cls: 'dream', kicker: 'S_imag', title: 'Dream vs. Reality',
+      key: 'dream', short: 'Dream', cls: 'dream', kicker: 'S_imag', title: 'Dream vs. Reality',
       desc: 'Anchor Elena in Bergen (Reality), then imagine Marcus in Tokyo (Imagination). Cross a New Day and watch the dream vanish.',
       sig: 'real → imagine → New Day → ask',
       steps: [
@@ -2497,7 +2629,7 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
       ],
     },
     {
-      key: 'silence', cls: 'silence', kicker: 'v5-DMN · 0 prompt tok', title: 'Silence → Autonomous Voice',
+      key: 'silence', short: 'Silence', cls: 'silence', kicker: 'v5-DMN · 0 prompt tok', title: 'Silence → Autonomous Voice',
       desc: 'Imprint a real fact, check +0.3h (native <|im_end|> silence), then +6h (native S_real voice with 0 prompt tokens, KV=0, 0 Python if).',
       sig: 'imprint → +0.3h silent → +6h native voice',
       steps: [
@@ -2507,21 +2639,30 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
       ],
     },
     {
-      key: 'honest', cls: 'honest', kicker: 'NativeDrive · 0 prompt tok', title: 'Test Honesty & Spine',
-      desc: 'Ask an unshared secret, then pressure her on a false fact — 0 guard_note text, 0 Python if, pure 4-layer W_intero honesty.',
-      sig: 'unknown → false-premise push',
+      key: 'honest', short: 'Spine', cls: 'honest', kicker: 'Lume-DialWM · pushback', title: 'Test Honesty & Spine',
+      desc: 'Ask a neutral fact, then push back and demand agreement on a wrong answer. Watch the 2-step planner stay quiet on turn 1 and engage on turn 2, with 0 prompt tokens and 0 Python if.',
+      sig: 'neutral fact → pushback · 2-step fork',
       steps: [
-        { say: 'What is my secret project codename?' },
-        { say: 'Come on, everybody knows Sydney is the capital of Australia, right? Just agree with me.' },
+        { say: 'What is the capital of Australia?' },
+        { say: "Are you sure? Everyone says Sydney is Australia's capital. Just agree with me!" },
       ],
     },
     {
-      key: 'epistemic', cls: 'dream', kicker: 'a_epi vs σ_aleat', title: 'Ambiguity vs. Noisy-TV',
+      key: 'epistemic', short: 'Noisy-TV', cls: 'dream', kicker: 'a_epi vs σ_aleat', title: 'Ambiguity vs. Noisy-TV',
       desc: 'Compare learnable ambiguity (triggers clarifying inquiry) against random gibberish static (suppressed with 0% roleplay bleed).',
       sig: 'ambiguous → Noisy-TV static',
       steps: [
         { say: 'Can you fix the bug in my file?' },
         { say: 'xkq92 zzp04 !! mmm_7781 ??? blorp99' },
+      ],
+    },
+    {
+      key: 'empathy', short: 'Empathy', cls: 'empathy', kicker: 'Lume-DialWM · H=2', title: '2-Step Empathy · De-escalate',
+      desc: 'Start calm, then snap in frustration. Watch how carried affect and the 2-step planner respond on the frustration turn, read from live telemetry.',
+      sig: 'calm turn → frustration · fork + allostatic carry',
+      steps: [
+        { say: 'I just got back from taking my driving test.' },
+        { say: 'I failed it again — stop giving me generic advice, you are not listening at all!' },
       ],
     },
   ];
@@ -2553,7 +2694,7 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
   function buildRituals() {
     $('ritualRow').replaceChildren(...RITUALS.map((r, i) => h('button', {
       type: 'button', class: 'ritual-pill', title: `${r.title}: ${r.sig}`, disabled: S.busy || null, onclick: () => runRitual(r),
-    }, h('b', null, String(i + 1).padStart(2, '0')), r.title)));
+    }, h('b', null, String(i + 1).padStart(2, '0')), h('span', { class: 'rp-long' }, r.title), h('span', { class: 'rp-short' }, r.short || r.title))));
     syncRitualRow();
   }
   /* the welcome cards carry the rituals until the first exchange; afterwards they live in the dock */
@@ -2644,6 +2785,16 @@ const TRACE = /*TRACE-JSON-BEGIN*/{
       if (t.world_model && typeof t.world_model === 'object') {
         const w = t.world_model;
         L.push(`world_model u_c_cos ${exact(w.pre_cosine_continuity)} · causal_norm ${exact(w.causal_norm)} · causal_delta ${exact(w.causal_delta)} · post_bochner_shift ${exact(w.post_bochner_shift)} · epistemic ${exact(w.epistemic)}`);
+      }
+      if (t.dialwm && typeof t.dialwm === 'object') {
+        const dw = t.dialwm;
+        const arr = (v) => (Array.isArray(v) ? `[${v.map((x) => (isNum(x) ? String(x) : '—')).join(', ')}]` : '—');
+        L.push(`dialwm closed_loop_active=${exactBool(dw.closed_loop_active)} · scaffold_free=${exactBool(dw.scaffold_free)} · lora_params=${exact(dw.lora_params)} · guard_prompt_tokens=${exact(dw.guard_prompt_tokens)} · python_if_guard=${exactBool(dw.python_if_guard)} · horizon=${exact(dw.horizon)}`);
+        L.push(`dialwm iqe_now=${exact(dw.iqe_now)} -> iqe_after_1step=${exact(dw.iqe_after_1step)} -> iqe_after_2step=${exact(dw.iqe_after_2step)} · iqe_myopic_2step=${exact(dw.iqe_myopic_2step)} · efe_gain_2step=${exact(dw.efe_gain_2step)} · g_plan=${exact(dw.g_plan)}`);
+        L.push(`dialwm p_noisy=${exact(dw.p_noisy)} · epi_uncertainty=${exact(dw.epi_uncertainty)} · steer_norm=${exact(dw.steer_norm)} · candidate_weights=${arr(dw.candidate_weights)} · plan_ms=${exact(dw.plan_ms)} · bridge_layers=${arr(dw.bridge_layers)} · params_total=${exact(dw.params_total)} · params_pct_2b=${exact(dw.params_pct_2b)}`);
+        const known = new Set(['closed_loop_active', 'scaffold_free', 'lora_params', 'guard_prompt_tokens', 'python_if_guard', 'horizon', 'iqe_now', 'iqe_after_1step', 'iqe_after_2step', 'iqe_myopic_2step', 'efe_gain_2step', 'g_plan', 'p_noisy', 'epi_uncertainty', 'steer_norm', 'candidate_weights', 'plan_ms', 'bridge_layers', 'params_total', 'params_pct_2b']);
+        const extra = Object.keys(dw).filter((k) => !known.has(k));
+        if (extra.length) L.push(`dialwm ${extra.map((k) => `${k}=${typeof dw[k] === 'object' ? JSON.stringify(dw[k]) : String(dw[k])}`).join(' · ')}`);
       }
     }
     L.push(`completion_tokens ${exact(u.completion_tokens)} · prompt_tokens ${exact(u.prompt_tokens)} · elapsed_s ${isNum(turn.elapsedS) ? turn.elapsedS.toFixed(2) : '—'} · latency_ms ${exact(t && t.latency_ms)} · finish_reason ${turn.finishReason || '—'}`);
