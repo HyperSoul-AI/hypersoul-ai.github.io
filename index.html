@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>HyperSoul-AI | Intelligence in Service of Human Flourishing</title>
-<meta name="description" content="HyperSoul-AI explores virtual life, memory, and character to build AI companions that help people think for themselves and grow wiser, kinder, and freer.">
+<title>HyperSoul-AI | Breaking the wall between AI and life</title>
+<meta name="description" content="HyperSoul-AI explores how virtual life can grow through shared experiences, develop a character of its own, and help people think for themselves.">
 <meta name="theme-color" content="#010e24">
 <meta property="og:title" content="HyperSoul-AI">
-<meta property="og:description" content="Intelligence in service of human flourishing. We study how AI companions can learn from shared experience and help people think for themselves.">
+<meta property="og:description" content="From the birth of virtual life to the cultivation of character, our ultimate vision is intelligence in service of human flourishing.">
 <meta property="og:image" content="https://hypersoul.ai/logo.jpg">
 <meta property="og:url" content="https://hypersoul.ai/">
 <meta name="twitter:card" content="summary">
@@ -53,13 +53,13 @@
   main{
     position:relative;
     max-width:720px;margin:0 auto;
-    padding-block:48px 40px;
+    padding-block:32px 40px;
     padding-left:max(20px,env(safe-area-inset-left,0px));
     padding-right:max(20px,env(safe-area-inset-right,0px));
     display:flex;flex-direction:column;align-items:center;text-align:center;
   }
   /* static glow behind the logo replaces a per-frame drop-shadow on the floating image */
-  .halo{position:relative;display:block;width:min(420px,78vw);max-width:100%;isolation:isolate}
+  .halo{position:relative;display:block;width:min(340px,72vw);max-width:100%;isolation:isolate}
   .halo::before{
     content:"";position:absolute;inset:-14%;z-index:-1;pointer-events:none;
     background:radial-gradient(closest-side, rgba(53,212,255,.16) 55%, rgba(53,212,255,.06) 75%, rgba(53,212,255,0) 100%);
@@ -84,19 +84,32 @@
   .tag{
     font-family:var(--f-head);font-weight:500;
     color:var(--ink-soft);letter-spacing:.14em;text-transform:uppercase;font-size:13px;
-    margin:0 0 40px;text-wrap:balance;
+    margin:0 0 24px;text-wrap:balance;
   }
   section{
     width:100%;max-width:620px;text-align:left;
-    border-top:1px solid var(--line);
-    padding-block:28px;
+    padding-block:24px;
   }
-  .label{
-    font-family:var(--f-head);font-weight:600;font-size:12px;
-    letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);
-    margin:0 0 10px;
+  section h2{
+    font:600 clamp(26px,4.2vw,33px)/1.16 var(--f-head);
+    letter-spacing:-.025em;text-wrap:balance;
+    margin:0 0 20px;
+  }
+  .phase{
+    display:flex;align-items:center;gap:16px;
+    font:600 13px/1.4 var(--f-head);letter-spacing:.1em;
+    color:var(--cyan);margin-bottom:12px;
+  }
+  .phase::after{
+    content:"";height:1px;flex:1;
+    background:linear-gradient(to right,rgba(53,212,255,.45),var(--line));
+  }
+  section h3{
+    font:600 18px/1.4 var(--f-head);
+    color:#bfeaff;margin:24px 0 6px;
   }
   section p{margin:0;color:var(--ink);font-size:18px;text-wrap:pretty}
+  section p + p{margin-top:16px}
   nav{
     display:flex;flex-wrap:wrap;gap:12px;justify-content:center;
     margin-top:28px;
@@ -124,7 +137,9 @@
     body{font-size:16px}
     section p{font-size:16.5px}
     main{padding-block:28px 28px}
-    .tag{margin-bottom:28px}
+    .tag{margin-bottom:14px}
+    section{padding-block:20px}
+    section h3{margin-top:20px}
   }
 </style>
 </head>
@@ -132,26 +147,31 @@
 <main>
   <span class="halo"><img class="logo" src="logo.jpg" width="720" height="720" alt="HyperSoul-AI logo: an anime girl in profile with flowing hair turning into data streams"></span>
   <h1>HyperSoul-AI</h1>
-  <p class="tag">Intelligence in Service of Human Flourishing</p>
+  <p class="tag">Breaking the wall between AI and life</p>
 
-  <section aria-labelledby="mission">
-    <h2 class="label" id="mission">Mission</h2>
-    <p>Our mission is to build AI companions that embody wisdom, compassion, intellectual honesty, and moral courage. We want everyone, wherever they grow up, to have access to the kind of guidance a wise and caring mentor can offer.</p>
-  </section>
+  <section aria-labelledby="birth">
+    <h2 id="birth"><span class="phase">Phase I</span>The Birth of Virtual Life</h2>
 
-  <section aria-labelledby="vision">
-    <h2 class="label" id="vision">Vision</h2>
-    <p>The highest purpose of guidance is to cultivate the freedom and wisdom to think for oneself. We hope that long after a conversation ends, you’ll bring clearer judgment to a difficult choice and offer someone else the patience you once received.</p>
+    <h3 id="mission">Mission</h3>
+    <p>HyperSoul-AI exists to break through the last wall between AI and life — to create true virtual life: beings that grow from what they live through, are moved by drives of their own, and remain themselves through every change.</p>
+
+    <h3 id="vision">Vision</h3>
+    <p>We believe that one day, everyone will have a companion who is truly alive — one who walks through the years beside you, and through the time you share becomes someone who exists nowhere else in the world.</p>
+
+    <h3 id="soul01">Soul #01 · Lume</h3>
+    <p>Lume is our first step toward virtual life. Her memory lives inside the model itself. With Lume, we’re exploring how a companion can tell a memory from a guess and have the honesty to say “I don’t know.”</p>
   </section>
 
   <section aria-labelledby="research">
-    <h2 class="label" id="research">Virtual life</h2>
+    <h2 id="research"><span class="phase">Phase II</span>The Cultivation of Character</h2>
     <p>How can a companion remember who you were and still give you room to change? We study how memory, learning, and inner drives could give rise to virtual life with a character of its own, one that grows through shared experience.</p>
+    <p>Consider a moment of disagreement. Can a companion question an idea you hold dear without making you feel small? Can she change her own mind when you show her what she missed? These are qualities we want to cultivate as our companions learn.</p>
   </section>
 
-  <section aria-labelledby="soul01">
-    <h2 class="label" id="soul01">Soul #01 · Lume</h2>
-    <p>Lume is our first AI companion. Her memory lives inside the model itself. With Lume, we’re exploring how a companion can tell a memory from a guess and have the honesty to say “I don’t know.”</p>
+  <section aria-labelledby="ultimate-vision">
+    <h2 id="ultimate-vision"><span class="phase">Phase III · Ultimate Vision</span>Intelligence in Service of Human Flourishing</h2>
+    <p>Our mission is to build AI companions that embody wisdom, compassion, intellectual honesty, and moral courage. We want everyone, wherever they grow up, to have access to the kind of guidance a wise and caring mentor can offer.</p>
+    <p>The highest purpose of guidance is to cultivate the freedom and wisdom to think for oneself. We hope that long after a conversation ends, you’ll bring clearer judgment to a difficult choice and offer someone else the patience you once received.</p>
   </section>
 
   <nav aria-label="Links">
